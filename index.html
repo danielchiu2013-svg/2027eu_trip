@@ -791,46 +791,62 @@ initGuide();renderDayTabs();renderTransportGuide();renderDays();renderPlaces();r
 
 <script>
 (function(){
- const key="__MAPS_EMBED_KEY__";
- const validKey=/^AIza[A-Za-z0-9_-]+$/.test(key);
+ const key="__MAPS_EMBED_KEY__", validKey=/^AIza[A-Za-z0-9_-]+$/.test(key);
  const dates=document.getElementById('svDate'), stops=document.getElementById('svStop'), frame=document.getElementById('svFrameBox'), note=document.getElementById('svNote'), distance=document.getElementById('svDistance');
- let list=[],serial=0;
- const url=(base,params)=>base+'?'+new URLSearchParams(params);
- const mapBase='https://www.google.com/maps/';
+ const storeKey='trip-street-calibration-v1', personalKey='trip-street-personal-maps-key';
+ let saved={},list=[],serial=0,apiPromise=null,apiKeyUsed='',dispose=()=>{},opened=false;
+ try{const x=JSON.parse(localStorage.getItem(storeKey)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))saved=x}catch{}
+ const url=(base,params)=>base+'?'+new URLSearchParams(params),mapBase='https://www.google.com/maps/';
+ const el=(tag,text)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;return x};
+ function button(text,fn){const b=el('button',text);b.type='button';b.className='photo-link';b.onclick=fn;return b}
  function build(date){return D.streetRoutes?.[date]||[]}
- function show(){
- serial++;distance.textContent='';frame.replaceChildren();
- const s=list[Number(stops.value)];if(!s){note.textContent='當日沒有實景節點。';return}
- const q=s.navCoords||s.query; const streetSeed=s.streetCoords||s.candidateCoords; const pano=s.panoId||streetSeed; const links=['svMap','svExternal','svNav']; for(const id of links){document.getElementById(id).hidden=!q;} document.getElementById('svPrev').disabled=+stops.value===0; document.getElementById('svNext').disabled=+stops.value===list.length-1; if(!q){note.textContent=s.note+' · 待確認地址';return}
- document.getElementById('svMap').href=url(mapBase+'search/',{api:'1',query:q});
- document.getElementById('svNav').href=url(mapBase+'dir/',{api:'1',destination:q});
- const ext=document.getElementById('svExternal');ext.hidden=false; ext.href=pano?url(mapBase+'@',{api:'1',map_action:'pano',...(s.panoId?{pano:s.panoId}:{viewpoint:streetSeed})}):url(mapBase+'search/',{api:'1',query:q}); ext.textContent=pano?'外部街景預覽':'在 Google Maps 尋找街景';
- document.getElementById('svPrev').disabled=+stops.value===0;
- document.getElementById('svNext').disabled=+stops.value===list.length-1;
- note.textContent=s.type+'｜'+s.note+' · '+(s.status==='candidate'?'待校準｜'+s.candidateNote+'；街景可能不存在或偏離，請核對。':pano?'街景節點（仍須核對影像）':'地址／地標參考，街景與精確入口尚未驗證。');
- if(validKey){
- const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;margin-bottom:8px';
- const mapButton=document.createElement('button'),panoButton=document.createElement('button');
- mapButton.type=panoButton.type='button';mapButton.className=panoButton.className='photo-link';mapButton.textContent='內嵌地圖';panoButton.textContent=s.status==='candidate'?'360° 街景（待校準）':'360° 街景';panoButton.disabled=!pano;
- const f=document.createElement('iframe');f.title=s.name;f.style.cssText='border:0;width:100%;height:clamp(300px,48vh,520px);border-radius:10px';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- function mode(pano){f.src=pano?url('https://www.google.com/maps/embed/v1/streetview',{key,...(s.panoId?{pano:s.panoId}:{location:streetSeed,radius:"50"}),...(Number.isFinite(s.heading)?{heading:String(s.heading)}:{}),fov:String(s.fov||90),pitch:String(s.pitch||0)}):url('https://www.google.com/maps/embed/v1/place',{key,q});mapButton.setAttribute('aria-pressed',String(!pano));panoButton.setAttribute('aria-pressed',String(pano))}
- mapButton.onclick=()=>mode(false);panoButton.onclick=()=>mode(true);controls.append(mapButton,panoButton);frame.append(controls,f);mode(false);
- }else note.textContent+=' 內嵌金鑰尚未部署，請先使用外部地圖。';
- if(s.candidateSource){const a=document.createElement('a');a.href=s.candidateSource;a.target='_blank';a.rel='noopener';a.textContent='候選座標來源 ↗';a.style.display='block';frame.append(a)}
- if(pano){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='校準資料（複製後可交回更新）';details.append(summary);const area=document.createElement('textarea');area.style.cssText='width:100%;min-height:150px;box-sizing:border-box';area.value=JSON.stringify({id:s.id,name:s.name,navCoords:s.navCoords||'',streetCoords:streetSeed||'',panoId:s.panoId||'',heading:s.heading??0,pitch:s.pitch??0,fov:s.fov??90},null,2);details.append(area);const copy=document.createElement('button');copy.type='button';copy.className='photo-link';copy.textContent='複製校準資料';copy.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);copy.textContent='已複製'}catch{area.select();copy.textContent='請手動複製'}};details.append(copy);frame.append(details)}
-
- 
+ function baseStop(){return list[Number(stops.value)]}
+ function current(){const b=baseStop();return b?{...b,...(saved[b.id]||{})}:null}
+ function coord(v){if(!v||typeof v!=='string')return null;const p=v.trim().split(',').map(Number);return p.length===2&&v.split(',').every(x=>x.trim()!=='')&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180?{lat:p[0],lng:p[1]}:null}
+ function coordText(p){return p.lat().toFixed(7)+','+p.lng().toFixed(7)}
+ function saveAll(next){localStorage.setItem(storeKey,JSON.stringify(next));saved=next}
+ function getKey(){try{return localStorage.getItem(personalKey)||''}catch{return ''}}
+ function loadMaps(k){
+ if(apiPromise){if(apiKeyUsed!==k)return Promise.reject(Error('已載入其他金鑰；請重新開啟 App。'));return apiPromise}
+ apiKeyUsed=k;
+ apiPromise=new Promise((resolve,reject)=>{const script=el('script');const cb='tripCalibrationMapsReady';let done=false;const fail=()=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();apiPromise=null;apiKeyUsed='';reject(Error('Maps JavaScript API 載入失敗，請檢查金鑰、網站限制及網路。'))};const timer=setTimeout(fail,20000);window[cb]=()=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];resolve(window.google.maps)};window.gm_authFailure=fail;script.async=true;script.onerror=fail;script.src=url('https://maps.googleapis.com/maps/api/js',{key:k,loading:'async',callback:cb,v:'weekly'});document.head.append(script)});
+ return apiPromise
  }
- function change(){list=build(dates.value);stops.replaceChildren(...list.map((s,i)=>new Option(String(i+1).padStart(2,'0')+'｜'+s.type+'｜'+s.name,i)));show()}
+ function exportAll(){
+ const records=Object.entries(saved).map(([id,x])=>({id,...x}));
+ const blob=new Blob([JSON.stringify({schema:1,trip:'2027eu_trip',exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});
+ const href=URL.createObjectURL(blob),a=el('a');a.href=href;a.download='2027eu-street-calibration.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000)
+ }
+ function show(){
+ const token=++serial;dispose();dispose=()=>{};distance.textContent='';frame.replaceChildren();const s=current(),b=baseStop();if(!s){note.textContent='當日沒有實景節點。';return}
+ const q=s.navCoords||s.query,seed=s.streetCoords||s.candidateCoords,pano=s.panoId||seed,local=!!saved[s.id];
+ for(const id of ['svMap','svExternal','svNav'])document.getElementById(id).hidden=!q;
+ document.getElementById('svPrev').disabled=+stops.value===0;document.getElementById('svNext').disabled=+stops.value===list.length-1;
+ if(q){document.getElementById('svMap').href=url(mapBase+'search/',{api:'1',query:q});document.getElementById('svNav').href=url(mapBase+'dir/',{api:'1',destination:q});const ext=document.getElementById('svExternal');ext.href=pano?url(mapBase+'@',{api:'1',map_action:'pano',...(s.panoId?{pano:s.panoId}:{viewpoint:seed})}):url(mapBase+'search/',{api:'1',query:q});ext.textContent=pano?'外部街景預覽':'在 Google Maps 尋找街景'}
+ note.textContent=s.type+'｜'+s.note+' · '+(local?'本機已儲存，未發布':s.status==='candidate'?'待校準｜'+s.candidateNote:!q?'待確認地址':'地址／地標參考，街景與精確入口尚未驗證。');
+ if(validKey&&q){const controls=el('div');controls.style.cssText='display:flex;gap:8px;margin-bottom:8px';const f=el('iframe');f.title=s.name;f.style.cssText='border:0;width:100%;height:clamp(300px,48vh,520px);border-radius:10px';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ const mb=button('內嵌地圖',()=>mode(false)),pb=button(local?'360° 街景':'360° 街景（待校準）',()=>mode(true));pb.disabled=!pano;
+ function mode(p){f.src=p?url('https://www.google.com/maps/embed/v1/streetview',{key,...(s.panoId?{pano:s.panoId}:{location:seed,radius:'50'}),...(Number.isFinite(s.heading)?{heading:String(s.heading)}:{}),fov:String(s.fov||90),pitch:String(s.pitch||0)}):url('https://www.google.com/maps/embed/v1/place',{key,q});mb.setAttribute('aria-pressed',String(!p));pb.setAttribute('aria-pressed',String(p))}
+ controls.append(mb,pb);frame.append(controls,f);mode(false)
+ }else if(q)note.textContent+=' 內嵌金鑰尚未部署。';
+ if(s.candidateSource){const a=el('a','候選座標來源 ↗');a.href=s.candidateSource;a.target='_blank';a.rel='noopener';a.style.display='block';frame.append(a)}
+ const details=el('details'),summary=el('summary','進階校準 · 本機 '+Object.keys(saved).length+' 筆');details.append(summary);frame.append(details);
+ const status=el('p');status.setAttribute('role','status');const keyInput=el('input');keyInput.type='password';keyInput.placeholder='個人 Maps JavaScript API Key';keyInput.autocomplete='off';keyInput.value=getKey();keyInput.style.cssText='width:100%;box-sizing:border-box;margin:8px 0';
+ const explain=el('p','個人金鑰只保留在此裝置，不會匯出。進階互動地圖可能計費；只有按下啟動才載入。');
+ details.append(explain,keyInput,button('儲存個人金鑰',()=>{try{const k=keyInput.value.trim();if(!/^AIza[A-Za-z0-9_-]+$/.test(k)||k===key)throw Error('請輸入獨立的進階金鑰');localStorage.setItem(personalKey,k);status.textContent='已儲存個人金鑰'}catch(e){status.textContent=e.message}}),button('清除個人金鑰',()=>{try{localStorage.removeItem(personalKey);keyInput.value='';status.textContent='金鑰已清除；重新開啟 App 可卸除已載入的 Maps API。'}catch(e){status.textContent=e.message}}),status);
+ const fields={};for(const [name,label,val] of [['navCoords','導航入口座標',s.navCoords||''],['streetCoords','街景座標',s.streetCoords||s.candidateCoords||''],['panoId','Pano ID',s.panoId||''],['heading','方向（0–360°）',s.heading??0],['pitch','仰俯角（-90–90°）',s.pitch??0],['fov','Embed 視野（10–100°）',s.fov??90]]){const l=el('label',label),input=el('input');input.value=val;input.style.cssText='display:block;width:100%;box-sizing:border-box;margin:4px 0 10px';fields[name]=input;l.append(input);details.append(l)}
+ function read(){const out={};for(const k of ['navCoords','streetCoords']){const v=fields[k].value.trim();if(v&&!coord(v))throw Error('經緯度格式錯誤：'+k);out[k]=v}out.panoId=fields.panoId.value.trim();if(out.panoId.length>512)throw Error('Pano ID 過長');for(const [k,min,max] of [['heading',0,360],['pitch',-90,90],['fov',10,100]]){const n=Number(fields[k].value);if(!fields[k].value.trim()||!Number.isFinite(n)||n<min||n>max)throw Error('角度範圍錯誤：'+k);out[k]=n}if(!out.navCoords&&!out.streetCoords&&!out.panoId)throw Error('至少設定一個座標或 Pano ID');return out}
+ const preview=el('div');details.append(button('預覽輸入的街景',()=>{try{const x=read();if(!validKey||(!x.panoId&&!x.streetCoords))throw Error('需要 Embed 金鑰及街景座標或 Pano ID');preview.replaceChildren();const f=el('iframe');f.title='校準預覽';f.style.cssText='border:0;width:100%;height:350px';f.referrerPolicy='strict-origin-when-cross-origin';f.src=url('https://www.google.com/maps/embed/v1/streetview',{key,...(x.panoId?{pano:x.panoId}:{location:x.streetCoords,radius:'50'}),heading:x.heading,pitch:x.pitch,fov:x.fov});preview.append(f);status.textContent='請確認畫面與入口相符，預覽未儲存。'}catch(e){status.textContent=e.message}}),preview);
+ const interactive=el('div');details.append(button('啟動互動地圖與街景',async()=>{try{const k=keyInput.value.trim();if(!/^AIza[A-Za-z0-9_-]+$/.test(k)||k===key)throw Error('請先設定獨立的進階金鑰');const seed=coord(fields.streetCoords.value)||coord(fields.navCoords.value);if(!seed&&!fields.panoId.value.trim())throw Error('先輸入候選座標或 Pano ID；無座標地點請在 Google Maps 查找。');status.textContent='正在載入互動街景…';const maps=await loadMaps(k);if(token!==serial)return;dispose();interactive.replaceChildren();const mapBox=el('div'),panoBox=el('div');mapBox.style.cssText='width:100%;height:260px';panoBox.style.cssText='width:100%;height:340px';interactive.append(mapBox,panoBox);const center=coord(fields.navCoords.value)||seed||{lat:0,lng:0};const map=new maps.Map(mapBox,{center,zoom:17,streetViewControl:false,mapTypeControl:false});const marker=new maps.Marker({map,position:center,draggable:true,title:'導航入口（拖曳後確認）'});const sv=new maps.StreetViewPanorama(panoBox,{visible:true,addressControl:true,fullscreenControl:false,pov:{heading:Number(fields.heading.value)||0,pitch:Number(fields.pitch.value)||0}});map.setStreetView(sv);let navTouched=false;const listeners=[];listeners.push(marker.addListener('dragend',()=>{navTouched=true;fields.navCoords.value=coordText(marker.getPosition())}));listeners.push(map.addListener('click',e=>{marker.setPosition(e.latLng);navTouched=true;fields.navCoords.value=coordText(e.latLng)}));function capture(){if(sv.getStatus()!==maps.StreetViewStatus.OK||!sv.getPosition())return false;fields.streetCoords.value=coordText(sv.getPosition());fields.panoId.value=sv.getPano()||'';const p=sv.getPov();fields.heading.value=((p.heading%360+360)%360).toFixed(2);fields.pitch.value=p.pitch.toFixed(2);return true}listeners.push(sv.addListener('status_changed',()=>{if(sv.getStatus()===maps.StreetViewStatus.OK){if(!seed&&!navTouched){map.setCenter(sv.getPosition());marker.setPosition(sv.getPosition())}status.textContent='街景可用；移動及轉向後按擷取，再儲存。'}else status.textContent='此位置沒有可用街景，請改用地圖或其他候選位置。'}));if(fields.panoId.value.trim())sv.setPano(fields.panoId.value.trim());else sv.setPosition(seed);interactive.append(button('擷取目前街景位置與方向',()=>{status.textContent=capture()?'已擷取，尚未儲存。':'目前沒有有效街景。'}));dispose=()=>{for(const l of listeners)l.remove();sv.setVisible(false);marker.setMap(null);interactive.replaceChildren()};}catch(e){if(token===serial)status.textContent=e.message}}),interactive);
+ details.append(button('儲存校準結果（本機）',()=>{try{const x=read();saveAll({...saved,[s.id]:{...x,updatedAt:new Date().toISOString()}});show();frame.querySelector('details').open=true}catch(e){status.textContent='儲存失敗：'+e.message}}),button('還原此節點的發布資料',()=>{try{const next={...saved};delete next[s.id];saveAll(next);show();frame.querySelector('details').open=true}catch(e){status.textContent=e.message}}),button('匯出全部本機校準 JSON（'+Object.keys(saved).length+' 筆）',exportAll));
+ }
+ function change(){list=build(dates.value);stops.replaceChildren(...list.map((s,i)=>new Option(String(i+1).padStart(2,'0')+'｜'+s.type+'｜'+s.name+(saved[s.id]?' ✓':''),i)));show()}
  dates.replaceChildren(...D.days.filter(d=>build(d.date).length).map(d=>new Option(d.date+' '+d.title,d.date)));
  dates.addEventListener('change',change);stops.addEventListener('change',show);
  document.getElementById('svPrev').onclick=()=>{if(stops.selectedIndex>0){stops.selectedIndex--;show()}};
  document.getElementById('svNext').onclick=()=>{if(stops.selectedIndex<list.length-1){stops.selectedIndex++;show()}};
- document.getElementById('svLocate').onclick=()=>{const s=list[+stops.value],token=++serial;if(!navigator.geolocation){distance.textContent='裝置不支援定位';return}distance.textContent='正在定位…';navigator.geolocation.getCurrentPosition(p=>{if(token!==serial)return;const {latitude,longitude}=p.coords;if(!s?.navCoords){distance.textContent='已定位；此地點尚無座標，請使用導航。';return}const [lat,lng]=s.navCoords.split(',').map(Number),r=Math.PI/180,a=Math.sin((lat-latitude)*r/2)**2+Math.cos(latitude*r)*Math.cos(lat*r)*Math.sin((lng-longitude)*r/2)**2;distance.textContent='距參考位置約 '+Math.round(6371000*2*Math.asin(Math.sqrt(Math.min(1,a))))+' 公尺（直線距離）'},()=>{if(token===serial)distance.textContent='定位失敗，請確認定位權限。'},{timeout:10000})};
- let initialized=false;
- window.addEventListener('trip-street-open',()=>{if(!initialized){initialized=true;change()}else if(!frame.firstChild)show()});
- window.addEventListener('trip-street-close',()=>{frame.replaceChildren();serial++});
- if(location.hash==='#street-view'){initialized=true;change()}
+ document.getElementById('svLocate').onclick=()=>{const s=current(),token=serial;if(!navigator.geolocation){distance.textContent='裝置不支援定位';return}distance.textContent='正在定位…';navigator.geolocation.getCurrentPosition(p=>{if(token!==serial)return;const dest=coord(s?.navCoords);if(!dest){distance.textContent='已定位；尚無確認入口座標。';return}const {latitude,longitude}=p.coords,r=Math.PI/180,a=Math.sin((dest.lat-latitude)*r/2)**2+Math.cos(latitude*r)*Math.cos(dest.lat*r)*Math.sin((dest.lng-longitude)*r/2)**2;distance.textContent='距入口約 '+Math.round(6371000*2*Math.asin(Math.sqrt(Math.min(1,a))))+' 公尺（直線距離）'},()=>{if(token===serial)distance.textContent='定位失敗，請確認權限。'},{timeout:10000})};
+ let initialized=false;window.addEventListener('trip-street-open',()=>{opened=true;if(!initialized){initialized=true;change()}else if(!frame.firstChild)show()});window.addEventListener('trip-street-close',()=>{opened=false;dispose();dispose=()=>{};frame.replaceChildren();serial++});if(location.hash==='#street-view'){opened=true;initialized=true;change()}
 })();
 </script>
 </body>
