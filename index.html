@@ -137,7 +137,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
 </header>
 <main>
   <div class="sticky-tools"><div class="tabs" id="tabs">
-    <button data-view="overview" class="active">總覽</button><button data-view="days">每日</button><button data-view="places">景點</button><button data-view="photo-map">攝影機位</button><button data-view="logistics">交通／住宿</button><button data-view="guide">文化／遊記</button><button data-view="street-view">實景</button><button data-view="checklist">清單</button>
+    <button data-view="overview" class="active">總覽</button><button data-view="days">每日</button><button data-view="places">景點</button><button data-view="photo-map">攝影機位</button><button data-view="logistics">交通／住宿</button><button data-view="guide">文化／遊記</button><button data-view="street-view">實景導覽</button><button data-view="checklist">清單</button>
   </div><nav id="dayTabs" class="day-tabs" aria-label="每日日期分頁" hidden></nav></div>
 
   <section id="overview" class="view">
@@ -145,7 +145,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
       <div class="summary-grid">
         <div class="stat"><b>13</b><span>天數</span></div><div class="stat"><b>12</b><span>晚住宿</span></div>
       </div>
-      <div class="quick"><a href="#" data-goto="days">看每日行程</a><a href="#" data-goto="places">看景點</a><a href="#photo-map" data-goto="photo-map">攝影機位地圖</a><a href="#" data-goto="logistics">航班／住宿</a><a href="#guide" data-goto="guide">文化／遊記</a><a href="#" data-goto="checklist">出發清單</a></div>
+      <div class="quick"><a href="#" data-goto="days">看每日行程</a><a href="#" data-goto="places">看景點</a><a href="#photo-map" data-goto="photo-map">攝影機位地圖</a><a href="#street-view" data-goto="street-view">實景導覽</a><a href="#" data-goto="logistics">航班／住宿</a><a href="#guide" data-goto="guide">文化／遊記</a><a href="#" data-goto="checklist">出發清單</a></div>
     </div>
     <div class="section-title">中歐總行程地圖</div>
     <figure class="card trip-map-card">
@@ -201,7 +201,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
 
   <section id="street-view" class="view hidden" aria-label="實景導覽">
 <div class="section-title">360° 實景導覽</div>
-<div class="card summary"><p>依日期選擇攝影機位預覽附近街景；飯店、車站和停車場另提供地圖查找。街景可能不在精確入口，雪季與拍攝日期不同。</p>
+<div class="card summary"><p>依每日移動順序預習車站、轉乘、飯店、停車場及步行地標。導覽與攝影機位完全獨立。未核實街景不會自動載入；入口與現場標示仍須核對。</p>
 <label>日期 <select id="svDate" style="max-width:100%"></select></label>
 <label>地點 <select id="svStop" style="display:block;width:100%;margin:8px 0"></select></label>
 <p id="svNote" role="status"></p>
@@ -794,55 +794,36 @@ initGuide();renderDayTabs();renderTransportGuide();renderDays();renderPlaces();r
  const key="__MAPS_EMBED_KEY__";
  const validKey=/^AIza[A-Za-z0-9_-]+$/.test(key);
  const dates=document.getElementById('svDate'), stops=document.getElementById('svStop'), frame=document.getElementById('svFrameBox'), note=document.getElementById('svNote'), distance=document.getElementById('svDistance');
- const extra={
- '2/4':['Vienna International Airport railway station','Wien Hauptbahnhof','Budapest Keleti station'],
- '2/5':['Szentendre HÉV station','Batthyány tér Budapest'],
- '2/6':['SIXT Budapest Keleti','M3GÁLLÓ RESTAURANT Vásárosnamény felé','Aupark Košice parking','Mestský úrad Spišské Podhradie'],
- '2/7':['Štrbské Pleso parking','Gubałówka lower funicular station Zakopane'],
- '2/8':['Kasprowy Wierch cable car lower station Kuźnice','Jaszczurówka Chapel Zakopane','Pęksowy Brzyzek cemetery Zakopane'],
- '2/9':['Holiday Inn Krakow City Centre parking'],
- '2/10':['Budapest'],
- '2/11':['SIXT Budapest Keleti'],
- '2/12':['Budapest Keleti station','Wien Hauptbahnhof'],
- '2/14':['Vienna International Airport']};
  let list=[],serial=0;
  const url=(base,params)=>base+'?'+new URLSearchParams(params);
  const mapBase='https://www.google.com/maps/';
- function hotelDates(h){let a=h.date.match(/\d+\/\d+/g)||[];a=a.map(x=>x.split('/').map(Number).join('/'));if(a.length===2&&a[0].split('/')[0]===a[1].split('/')[0]){let m=+a[0].split('/')[0],lo=+a[0].split('/')[1],hi=+a[1].split('/')[1];return Array.from({length:hi-lo+1},(_,i)=>m+'/'+(lo+i))}return a}
- function build(date){
- const a=(D.photoSpots||[]).filter(s=>s.dates.includes(date)).map(s=>({name:s.name,coords:s.lat+','+s.lng,note:s.direction,access:s.access}));
- const b=(extra[date]||[]).map(q=>({name:q,query:q}));
- const h=(D.hotels||[]).filter(h=>hotelDates(h).includes(date)).map(h=>({name:h.hotel,query:new URL(h.map).searchParams.get('query')||h.hotel}));
- const p=(D.places||[]).filter(p=>D.days[p.day-1]?.date===date).map(p=>({name:p.name,query:p.en||p.name}));
- return [...b,...h,...a,...p];
- }
+ function build(date){return D.streetRoutes?.[date]||[]}
  function show(){
  serial++;distance.textContent='';frame.replaceChildren();
  const s=list[Number(stops.value)];if(!s){note.textContent='當日沒有實景節點。';return}
- const q=s.coords||s.query;
+ const q=s.navCoords||s.query; const pano=s.panoId||s.streetCoords; const links=['svMap','svExternal','svNav']; for(const id of links){document.getElementById(id).hidden=!q;} document.getElementById('svPrev').disabled=+stops.value===0; document.getElementById('svNext').disabled=+stops.value===list.length-1; if(!q){note.textContent=s.note+' · 待確認地址';return}
  document.getElementById('svMap').href=url(mapBase+'search/',{api:'1',query:q});
  document.getElementById('svNav').href=url(mapBase+'dir/',{api:'1',destination:q});
- const ext=document.getElementById('svExternal');ext.hidden=!s.coords;
- if(s.coords)ext.href=url(mapBase+'@',{api:'1',map_action:'pano',viewpoint:s.coords});
+ const ext=document.getElementById('svExternal');ext.hidden=false; ext.href=pano?url(mapBase+'@',{api:'1',map_action:'pano',...(s.panoId?{pano:s.panoId}:{viewpoint:s.streetCoords})}):url(mapBase+'search/',{api:'1',query:q}); ext.textContent=pano?'外部街景':'在 Google Maps 尋找街景';
  document.getElementById('svPrev').disabled=+stops.value===0;
  document.getElementById('svNext').disabled=+stops.value===list.length-1;
- note.textContent=s.coords?(s.note||'附近街景')+' · 參考座標，未核實街景涵蓋。':'尚未核實入口座標，先提供內嵌地圖；360° 街景需確認座標。';
+ note.textContent=s.type+'｜'+s.note+' · '+(pano?'街景節點（仍須核對影像）':'地址／地標參考，街景與精確入口尚未驗證。');
  if(validKey){
  const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;margin-bottom:8px';
  const mapButton=document.createElement('button'),panoButton=document.createElement('button');
- mapButton.type=panoButton.type='button';mapButton.className=panoButton.className='photo-link';mapButton.textContent='內嵌地圖';panoButton.textContent='360° 街景';panoButton.disabled=!s.coords;
+ mapButton.type=panoButton.type='button';mapButton.className=panoButton.className='photo-link';mapButton.textContent='內嵌地圖';panoButton.textContent='360° 街景';panoButton.disabled=!pano;
  const f=document.createElement('iframe');f.title=s.name;f.style.cssText='border:0;width:100%;height:clamp(300px,48vh,520px);border-radius:10px';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- function mode(pano){f.src=pano?url('https://www.google.com/maps/embed/v1/streetview',{key,location:s.coords,fov:'90'}):url('https://www.google.com/maps/embed/v1/place',{key,q});mapButton.setAttribute('aria-pressed',String(!pano));panoButton.setAttribute('aria-pressed',String(pano))}
- mapButton.onclick=()=>mode(false);panoButton.onclick=()=>mode(true);controls.append(mapButton,panoButton);frame.append(controls,f);mode(Boolean(s.coords));
+ function mode(pano){f.src=pano?url('https://www.google.com/maps/embed/v1/streetview',{key,...(s.panoId?{pano:s.panoId}:{location:s.streetCoords}),...(Number.isFinite(s.heading)?{heading:String(s.heading)}:{}),fov:'90'}):url('https://www.google.com/maps/embed/v1/place',{key,q});mapButton.setAttribute('aria-pressed',String(!pano));panoButton.setAttribute('aria-pressed',String(pano))}
+ mapButton.onclick=()=>mode(false);panoButton.onclick=()=>mode(true);controls.append(mapButton,panoButton);frame.append(controls,f);mode(false);
  }else note.textContent+=' 內嵌金鑰尚未部署，請先使用外部地圖。';
- if(s.access==='cable'){document.getElementById('svNav').href=document.getElementById('svMap').href;}
+ 
  }
- function change(){list=build(dates.value);stops.replaceChildren(...list.map((s,i)=>new Option(s.name,i)));show()}
+ function change(){list=build(dates.value);stops.replaceChildren(...list.map((s,i)=>new Option(String(i+1).padStart(2,'0')+'｜'+s.type+'｜'+s.name,i)));show()}
  dates.replaceChildren(...D.days.filter(d=>build(d.date).length).map(d=>new Option(d.date+' '+d.title,d.date)));
  dates.addEventListener('change',change);stops.addEventListener('change',show);
  document.getElementById('svPrev').onclick=()=>{if(stops.selectedIndex>0){stops.selectedIndex--;show()}};
  document.getElementById('svNext').onclick=()=>{if(stops.selectedIndex<list.length-1){stops.selectedIndex++;show()}};
- document.getElementById('svLocate').onclick=()=>{const s=list[+stops.value],token=++serial;if(!navigator.geolocation){distance.textContent='裝置不支援定位';return}distance.textContent='正在定位…';navigator.geolocation.getCurrentPosition(p=>{if(token!==serial)return;const {latitude,longitude}=p.coords;if(!s?.coords){distance.textContent='已定位；此地點尚無座標，請使用導航。';return}const [lat,lng]=s.coords.split(',').map(Number),r=Math.PI/180,a=Math.sin((lat-latitude)*r/2)**2+Math.cos(latitude*r)*Math.cos(lat*r)*Math.sin((lng-longitude)*r/2)**2;distance.textContent='距參考位置約 '+Math.round(6371000*2*Math.asin(Math.sqrt(Math.min(1,a))))+' 公尺（直線距離）'},()=>{if(token===serial)distance.textContent='定位失敗，請確認定位權限。'},{timeout:10000})};
+ document.getElementById('svLocate').onclick=()=>{const s=list[+stops.value],token=++serial;if(!navigator.geolocation){distance.textContent='裝置不支援定位';return}distance.textContent='正在定位…';navigator.geolocation.getCurrentPosition(p=>{if(token!==serial)return;const {latitude,longitude}=p.coords;if(!s?.navCoords){distance.textContent='已定位；此地點尚無座標，請使用導航。';return}const [lat,lng]=s.navCoords.split(',').map(Number),r=Math.PI/180,a=Math.sin((lat-latitude)*r/2)**2+Math.cos(latitude*r)*Math.cos(lat*r)*Math.sin((lng-longitude)*r/2)**2;distance.textContent='距參考位置約 '+Math.round(6371000*2*Math.asin(Math.sqrt(Math.min(1,a))))+' 公尺（直線距離）'},()=>{if(token===serial)distance.textContent='定位失敗，請確認定位權限。'},{timeout:10000})};
  let initialized=false;
  window.addEventListener('trip-street-open',()=>{if(!initialized){initialized=true;change()}else if(!frame.firstChild)show()});
  window.addEventListener('trip-street-close',()=>{frame.replaceChildren();serial++});
