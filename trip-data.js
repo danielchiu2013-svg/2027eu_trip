@@ -1,4 +1,448 @@
 const TRIP_DATA = {
+  streetRoutes: {
+  "2/4": [
+    {
+      "type": "車站",
+      "name": "維也納機場火車站",
+      "query": "Flughafen Wien Bahnhof, Schwechat, Austria",
+      "note": "入境領行李後依 Bahnhof／Train 指標前往；站內月台看即時看板。",
+      "status": "unverified"
+    },
+    {
+      "type": "車站",
+      "name": "維也納中央車站",
+      "query": "Wien Hauptbahnhof, Am Hauptbahnhof 1, Vienna, Austria",
+      "note": "確認站內 Bahnsteige 指標與 RJX 63 月台。",
+      "status": "unverified"
+    },
+    {
+      "type": "車站",
+      "name": "布達佩斯 Keleti 車站",
+      "query": "Budapest Keleti pályaudvar, Baross tér, Budapest, Hungary",
+      "note": "出站後確認合規計程車乘車位置。",
+      "status": "unverified"
+    },
+    {
+      "type": "飯店",
+      "name": "布達佩斯洲際酒店",
+      "query": "InterContinental Budapest, Apáczai Csere János utca 12-14, Budapest, Hungary",
+      "note": "辨識飯店正門與下車位置。",
+      "status": "unverified"
+    }
+  ],
+  "2/5": [
+    {
+      "type": "飯店",
+      "name": "洲際酒店出發",
+      "query": "InterContinental Budapest, Budapest, Hungary",
+      "note": "由飯店前往 M2，按即時路線選入口。",
+      "status": "unverified"
+    },
+    {
+      "type": "轉乘",
+      "name": "Batthyány tér",
+      "query": "Batthyány tér H5 HÉV station, Budapest, Hungary",
+      "note": "M2 轉 H5；核對 Szentendre 方向。",
+      "status": "unverified"
+    },
+    {
+      "type": "車站",
+      "name": "聖安德烈 H5 車站",
+      "query": "Szentendre HÉV állomás, Szentendre, Hungary",
+      "note": "出站後步行往老城。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "聖安德烈主廣場",
+      "query": "Fő tér, Szentendre, Hungary",
+      "note": "以主廣場為辨識地標。",
+      "status": "unverified"
+    },
+    {
+      "type": "車站",
+      "name": "聖安德烈回程車站",
+      "query": "Szentendre HÉV állomás, Szentendre, Hungary",
+      "note": "返回 H5 車站。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "布達城堡",
+      "query": "Budavári Palota, Szent György tér, Budapest, Hungary",
+      "note": "依當日施工及開放入口前往王宮。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "馬提亞斯教堂",
+      "query": "Mátyás-templom, Szentháromság tér, Budapest, Hungary",
+      "note": "由聖三一廣場辨識教堂入口。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "漁人堡",
+      "query": "Halászbástya, Budapest, Hungary",
+      "note": "辨識廣場與觀景區通道。",
+      "status": "unverified"
+    },
+    {
+      "type": "待確認",
+      "name": "遊船碼頭",
+      "query": null,
+      "note": "依購票業者確認碼頭號碼及登船入口，不預設位置。",
+      "status": "pending"
+    }
+  ],
+  "2/6": [
+    {
+      "type": "租車",
+      "name": "SIXT Chain Bridge 取車",
+      "query": "Apáczai Csere János utca 12-14, 1052 Budapest, Hungary",
+      "note": "09:00 訂單；門市與實際交車車位須向 SIXT 核對。",
+      "status": "unverified"
+    },
+    {
+      "type": "休息站",
+      "name": "M3 東向 Geleji pihenő",
+      "query": "M3GÁLLÓ RESTAURANT Vásárosnamény felé, Gelej, Hungary",
+      "note": "M3 往 Vásárosnamény 方向 142 公里處；不要選對向休息站。",
+      "status": "unverified"
+    },
+    {
+      "type": "停車",
+      "name": "Košice Aupark 停車",
+      "query": "Aupark Košice, Námestie osloboditeľov, Košice, Slovakia",
+      "note": "車輛入口須依停車場標誌確認。",
+      "status": "unverified"
+    },
+    {
+      "type": "停車",
+      "name": "Spišské Podhradie 市公所",
+      "query": "Mestský úrad, Mariánske námestie, Spišské Podhradie, Slovakia",
+      "note": "找市公所旁合法標示車位，不導航到山上城堡。",
+      "status": "unverified"
+    },
+    {
+      "type": "飯店",
+      "name": "Hotel Panorama",
+      "query": "Hotel Panorama Resort, Štrbské Pleso, Slovakia",
+      "note": "確認車道及飯店停車位置。",
+      "status": "unverified"
+    }
+  ],
+  "2/7": [
+    {
+      "type": "飯店",
+      "name": "Hotel Panorama 出發",
+      "query": "Hotel Panorama Resort, Štrbské Pleso, Slovakia",
+      "note": "依當日雪況離開湖區。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "Jaszczurówka 木造教堂",
+      "query": "Kaplica Najświętszego Serca Jezusa w Jaszczurówce, Zakopane, Poland",
+      "note": "先確認合法停車，勿停在道路上。",
+      "status": "unverified"
+    },
+    {
+      "type": "停車",
+      "name": "Gubałówka 周邊停車",
+      "query": null,
+      "note": "原行程未指定停車場；依當日車位選擇，不虛構入口。",
+      "status": "pending"
+    },
+    {
+      "type": "纜車",
+      "name": "Gubałówka 山下站",
+      "query": "PKL Gubałówka dolna stacja, Zakopane, Poland",
+      "note": "辨識下站，不導航至山頂。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "Krupówki 商店街",
+      "query": "Krupówki, Zakopane, Poland",
+      "note": "由下站附近進入步行商店街。",
+      "status": "unverified"
+    },
+    {
+      "type": "飯店",
+      "name": "Aparthotel Cristina",
+      "query": "Aparthotel Cristina, Zakopane, Poland",
+      "note": "入住與停車入口向飯店確認。",
+      "status": "unverified"
+    }
+  ],
+  "2/8": [
+    {
+      "type": "飯店",
+      "name": "Aparthotel Cristina 出發",
+      "query": "Aparthotel Cristina, Zakopane, Poland",
+      "note": "搭計程車或市營公車往 Kuźnice。",
+      "status": "unverified"
+    },
+    {
+      "type": "纜車",
+      "name": "Kasprowy Wierch 山下站",
+      "query": "PKL Kasprowy Wierch dolna stacja, Kuźnice, Zakopane, Poland",
+      "note": "注意下站與山頂分別；依現場限制步行至入口。",
+      "status": "unverified"
+    },
+    {
+      "type": "待確認",
+      "name": "雪地摩托集合點",
+      "query": null,
+      "note": "業者與地址尚未確認，不使用猜測地點。",
+      "status": "pending"
+    },
+    {
+      "type": "飯店",
+      "name": "返回 Aparthotel Cristina",
+      "query": "Aparthotel Cristina, Zakopane, Poland",
+      "note": "晚餐後返回住宿。",
+      "status": "unverified"
+    }
+  ],
+  "2/9": [
+    {
+      "type": "飯店",
+      "name": "Aparthotel Cristina 出發",
+      "query": "Aparthotel Cristina, Zakopane, Poland",
+      "note": "退房裝車後前往 Kraków。",
+      "status": "unverified"
+    },
+    {
+      "type": "停車",
+      "name": "Holiday Inn Krakow 停車",
+      "query": "Wielopole 4, Kraków, Poland",
+      "note": "飯店地址已列於行程；車輛入口與 SCT 通行須另外確認。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "Wawel 城堡入口區",
+      "query": "Wawel Royal Castle, Wawel 5, Kraków, Poland",
+      "note": "沿合法步道上山，展區入口依票券及現場指標。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "Kanonicza 街",
+      "query": "Kanonicza, Kraków, Poland",
+      "note": "由 Wawel 下山往老城。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "Grodzka 街",
+      "query": "Grodzka, Kraków, Poland",
+      "note": "沿街往中央集市廣場。",
+      "status": "unverified"
+    },
+    {
+      "type": "售票",
+      "name": "聖母聖殿售票處",
+      "query": "Plac Mariacki 7, Kraków, Poland",
+      "note": "先購票，遊客由南側入口入內。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "聖母聖殿",
+      "query": "Bazylika Mariacka, Kraków, Poland",
+      "note": "主廣場正門供祈禱，遊客入口依現場標示。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "中央集市廣場",
+      "query": "Rynek Główny, Kraków, Poland",
+      "note": "紡織會館與教堂為主要辨識地標。",
+      "status": "unverified"
+    },
+    {
+      "type": "飯店",
+      "name": "步行返回 Holiday Inn",
+      "query": "Wielopole 4, Kraków, Poland",
+      "note": "不再移車。",
+      "status": "unverified"
+    }
+  ],
+  "2/10": [
+    {
+      "type": "飯店",
+      "name": "Holiday Inn 出發",
+      "query": "Wielopole 4, Kraków, Poland",
+      "note": "長途自駕，休息站依實際路線選擇。",
+      "status": "unverified"
+    },
+    {
+      "type": "租車",
+      "name": "SIXT Keleti 還車",
+      "query": "Baross tér 7-8, 1087 Budapest, Hungary",
+      "note": "19:30 訂單；與 Chain Bridge 取車門市不同，還車入口向 SIXT 確認。",
+      "status": "unverified"
+    },
+    {
+      "type": "待確認",
+      "name": "布達佩斯公寓",
+      "query": null,
+      "note": "使用房東提供的實際地址與入住指引；避免同名公寓搜尋錯誤。",
+      "status": "pending"
+    }
+  ],
+  "2/11": [
+    {
+      "type": "景點",
+      "name": "中央市場",
+      "query": "Nagy Vásárcsarnok, Vámház körút 1-3, Budapest, Hungary",
+      "note": "辨識市場入口。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "Váci utca",
+      "query": "Váci utca, Budapest, Hungary",
+      "note": "由市場方向往市中心步行。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "聖史蒂芬大教堂",
+      "query": "Szent István Bazilika, Szent István tér, Budapest, Hungary",
+      "note": "辨識廣場及遊客入口。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "國會大廈廣場",
+      "query": "Kossuth Lajos tér, Budapest, Hungary",
+      "note": "由公共道路及廣場接近。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "多瑙河畔之鞋",
+      "query": "Cipők a Duna-parton, Budapest, Hungary",
+      "note": "沿河岸合法步行通道。",
+      "status": "unverified"
+    },
+    {
+      "type": "轉乘",
+      "name": "Batthyány tér",
+      "query": "Batthyány tér, Budapest, Hungary",
+      "note": "M2 過河，依當日路線出站。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "鏈橋",
+      "query": "Széchenyi Lánchíd, Budapest, Hungary",
+      "note": "使用開放人行道。",
+      "status": "unverified"
+    }
+  ],
+  "2/12": [
+    {
+      "type": "車站",
+      "name": "Budapest Keleti",
+      "query": "Budapest Keleti pályaudvar, Baross tér, Budapest, Hungary",
+      "note": "確認國際列車月台。",
+      "status": "unverified"
+    },
+    {
+      "type": "車站",
+      "name": "Wien Hbf",
+      "query": "Wien Hauptbahnhof, Vienna, Austria",
+      "note": "帶行李出站，按計程車標誌或交通指引。",
+      "status": "unverified"
+    },
+    {
+      "type": "飯店",
+      "name": "維也納洲際酒店",
+      "query": "InterContinental Vienna, Johannesgasse 28, Vienna, Austria",
+      "note": "辨識大門及下車點。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "聖史蒂芬主教座堂",
+      "query": "Stephansdom, Stephansplatz, Vienna, Austria",
+      "note": "廣場及教堂入口。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "Graben",
+      "query": "Graben, Vienna, Austria",
+      "note": "往 Kohlmarkt 方向步行。",
+      "status": "unverified"
+    },
+    {
+      "type": "步行",
+      "name": "Kohlmarkt",
+      "query": "Kohlmarkt, Vienna, Austria",
+      "note": "辨識主要商店街。",
+      "status": "unverified"
+    }
+  ],
+  "2/13": [
+    {
+      "type": "飯店",
+      "name": "洲際酒店出發",
+      "query": "InterContinental Vienna, Johannesgasse 28, Vienna, Austria",
+      "note": "依即時交通路線前往 U4。",
+      "status": "unverified"
+    },
+    {
+      "type": "車站",
+      "name": "Schönbrunn U4",
+      "query": "U-Bahn Station Schönbrunn, Vienna, Austria",
+      "note": "出站依宮殿指標步行。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "熊布朗宮",
+      "query": "Schloss Schönbrunn, Schönbrunner Schloßstraße 47, Vienna, Austria",
+      "note": "宮殿入口及票券報到依現場指引。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "美景宮上宮",
+      "query": "Oberes Belvedere, Prinz-Eugen-Straße 27, Vienna, Austria",
+      "note": "辨識上宮，不混淆下宮。",
+      "status": "unverified"
+    },
+    {
+      "type": "景點",
+      "name": "霍夫堡",
+      "query": "Hofburg, Michaelerplatz, Vienna, Austria",
+      "note": "外觀與廣場散步。",
+      "status": "unverified"
+    }
+  ],
+  "2/14": [
+    {
+      "type": "飯店",
+      "name": "洲際酒店接送",
+      "query": "InterContinental Vienna, Johannesgasse 28, Vienna, Austria",
+      "note": "前一晚核對司機及接送點。",
+      "status": "unverified"
+    },
+    {
+      "type": "機場",
+      "name": "維也納機場出境",
+      "query": "Vienna International Airport, Schwechat, Austria",
+      "note": "航廈與報到櫃台以航空公司當日資訊為準。",
+      "status": "unverified"
+    }
+  ]
+},
   mobilityPlan: {
   "checkedDate": "2026-11-01",
   "note": "依目前三人行程整理購買建議，不代表已購票。市區票通常每人一張；高速通行證每輛車一份。2027 票種、票價與管制出發前再核對；已購狀態以共用預約資料為準。",
