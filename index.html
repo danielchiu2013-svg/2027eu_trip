@@ -826,9 +826,15 @@ initGuide();renderDayTabs();renderTransportGuide();renderDays();renderPlaces();r
  if(s.coords)ext.href=url(mapBase+'@',{api:'1',map_action:'pano',viewpoint:s.coords});
  document.getElementById('svPrev').disabled=+stops.value===0;
  document.getElementById('svNext').disabled=+stops.value===list.length-1;
- note.textContent=s.coords?(s.note||'附近街景')+' · 參考座標，未核實街景涵蓋。':'尚未核實入口座標，請用地圖查找並開啟街景。';
- if(s.coords&&validKey){const f=document.createElement('iframe');f.title=s.name+' 360° 街景';f.style.cssText='border:0;width:100%;height:clamp(300px,48vh,520px);border-radius:10px';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=url('https://www.google.com/maps/embed/v1/streetview',{key,location:s.coords,fov:'90'});frame.append(f)}
- else if(s.coords)note.textContent+=' 內嵌金鑰尚未部署，可使用外部街景。';
+ note.textContent=s.coords?(s.note||'附近街景')+' · 參考座標，未核實街景涵蓋。':'尚未核實入口座標，先提供內嵌地圖；360° 街景需確認座標。';
+ if(validKey){
+ const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;margin-bottom:8px';
+ const mapButton=document.createElement('button'),panoButton=document.createElement('button');
+ mapButton.type=panoButton.type='button';mapButton.className=panoButton.className='photo-link';mapButton.textContent='內嵌地圖';panoButton.textContent='360° 街景';panoButton.disabled=!s.coords;
+ const f=document.createElement('iframe');f.title=s.name;f.style.cssText='border:0;width:100%;height:clamp(300px,48vh,520px);border-radius:10px';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ function mode(pano){f.src=pano?url('https://www.google.com/maps/embed/v1/streetview',{key,location:s.coords,fov:'90'}):url('https://www.google.com/maps/embed/v1/place',{key,q});mapButton.setAttribute('aria-pressed',String(!pano));panoButton.setAttribute('aria-pressed',String(pano))}
+ mapButton.onclick=()=>mode(false);panoButton.onclick=()=>mode(true);controls.append(mapButton,panoButton);frame.append(controls,f);mode(Boolean(s.coords));
+ }else note.textContent+=' 內嵌金鑰尚未部署，請先使用外部地圖。';
  if(s.access==='cable'){document.getElementById('svNav').href=document.getElementById('svMap').href;}
  }
  function change(){list=build(dates.value);stops.replaceChildren(...list.map((s,i)=>new Option(s.name,i)));show()}
