@@ -39,11 +39,17 @@ const TRIP_DATA = {
       "name": "布達佩斯洲際酒店",
       "query": "InterContinental Budapest, Apáczai Csere János utca 12-14, Budapest, Hungary",
       "note": "辨識飯店正門與下車位置。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-4-4",
       "candidateCoords": "47.4977,19.04767",
       "candidateSource": "https://hu.near-place.com/intercontinental-budapest-budapest-apaczai-csere-janos-utca-12/en",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "47.4978957,19.0472548",
+      "panoId": "NDeYoOWXgD3mMGsl5p8RCA",
+      "heading": 124.51,
+      "pitch": 17.65,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     }
   ],
   "2/5": [
@@ -63,11 +69,17 @@ const TRIP_DATA = {
       "name": "Batthyány tér",
       "query": "Batthyány tér H5 HÉV station, Budapest, Hungary",
       "note": "M2 轉 H5；核對 Szentendre 方向。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-5-2",
       "candidateCoords": "47.50639,19.03889",
       "candidateSource": "https://en.wikipedia.org/wiki/Batthy%C3%A1ny_t%C3%A9r_metro_station",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "47.5062815,19.0392219",
+      "panoId": "EK_Y3I_Zs1fr5udIF6HelA",
+      "heading": 268.94,
+      "pitch": -7.14,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "車站",
@@ -171,22 +183,35 @@ const TRIP_DATA = {
       "name": "Spišské Podhradie 市公所",
       "query": "Mestský úrad, Mariánske námestie 37, Spišské Podhradie, Slovakia",
       "note": "找市公所旁合法標示車位，不導航到山上城堡。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-6-4",
       "candidateCoords": "48.99989045,20.75150449",
       "candidateSource": "https://poi.oma.sk/w68917684",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "49.0000677,20.7516653",
+      "panoId": "F4LAv107qhWKnv_oGHOBhg",
+      "heading": 153.21,
+      "pitch": -7.96,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "飯店",
       "name": "Hotel Panorama",
       "query": "Hotel Panorama Resort, Štrbské Pleso, Slovakia",
       "note": "確認車道及飯店停車位置。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-6-5",
       "candidateCoords": "49.117872,20.061051",
       "candidateSource": "https://www.vysoketatry.com/hotelpanorama/",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "49.1178948,20.0614583",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzR5dm10TUE.",
+      "heading": 258.47,
+      "pitch": 30.55,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29",
+      "navCoords": "49.1181895,20.0620577"
     }
   ],
   "2/7": [
@@ -210,7 +235,13 @@ const TRIP_DATA = {
       "id": "2-7-2",
       "candidateCoords": "49.28426,20.00153",
       "candidateSource": "https://mapcarta.com/W296776899",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "49.28426,20.00153",
+      "panoId": "",
+      "heading": 0,
+      "pitch": 0,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "停車",
@@ -236,19 +267,31 @@ const TRIP_DATA = {
       "name": "Krupówki 商店街",
       "query": "Krupówki, Zakopane, Poland",
       "note": "由下站附近進入步行商店街。",
-      "status": "unverified",
-      "id": "2-7-5"
+      "status": "calibrated",
+      "id": "2-7-5",
+      "streetCoords": "49.2939309,19.9537141",
+      "panoId": "OKptUNfBDkg-0lJ6nZGWQg",
+      "heading": 140.94,
+      "pitch": 6.91,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "飯店",
       "name": "Aparthotel Cristina",
       "query": "Aparthotel Cristina, Plac Niepodległości 7, Zakopane, Poland",
       "note": "入住與停車入口向飯店確認。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-7-6",
       "candidateCoords": "49.2924347,19.9535885",
       "candidateSource": "https://aparthotelcristina.pl/en/contact",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "49.2921380,19.9535389",
+      "panoId": "mQ7BeZZ8pljtP1tDqvRhXA",
+      "heading": 24.49,
+      "pitch": 9.44,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     }
   ],
   "2/8": [
@@ -268,11 +311,17 @@ const TRIP_DATA = {
       "name": "Kasprowy Wierch 山下站",
       "query": "PKL Kasprowy Wierch dolna stacja, Kuźnice 14, Zakopane, Poland",
       "note": "注意下站與山頂分別；依現場限制步行至入口。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-8-2",
       "candidateCoords": "49.269287,19.979201",
       "candidateSource": "https://zakopaneinformacje.pl/miejsce.php?id=1113&lang=en",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "49.2696903,19.9796239",
+      "panoId": "EaDi9fN6lB99_g3_P69LqQ",
+      "heading": 227.81,
+      "pitch": 17.51,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "待確認",
@@ -311,43 +360,73 @@ const TRIP_DATA = {
       "name": "Holiday Inn Krakow 停車",
       "query": "Wielopole 4, Kraków, Poland",
       "note": "飯店地址已列於行程；車輛入口與 SCT 通行須另外確認。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-9-2",
       "candidateCoords": "50.05927,19.943707",
       "candidateSource": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/holiday-inn-krakow-city-center",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "50.0589501,19.9436937",
+      "panoId": "baUIc0y7kwgH_gN9X-8QXg",
+      "heading": 354.76,
+      "pitch": 9.64,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "景點",
       "name": "Wawel 城堡入口區",
       "query": "Wawel Royal Castle, Wawel 5, Kraków, Poland",
       "note": "沿合法步道上山，展區入口依票券及現場指標。",
-      "status": "unverified",
-      "id": "2-9-3"
+      "status": "calibrated",
+      "id": "2-9-3",
+      "streetCoords": "50.0554808,19.9365941",
+      "panoId": "JeOsFh9AZ2uJoJsfwykngA",
+      "heading": 223.78,
+      "pitch": 18.47,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "步行",
       "name": "Kanonicza 街",
       "query": "Kanonicza, Kraków, Poland",
       "note": "由 Wawel 下山往老城。",
-      "status": "unverified",
-      "id": "2-9-4"
+      "status": "calibrated",
+      "id": "2-9-4",
+      "streetCoords": "50.0566349,19.9375408",
+      "panoId": "TiCBP1VwZyHBTde4B72V_w",
+      "heading": 8.25,
+      "pitch": 6.88,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "步行",
       "name": "Grodzka 街",
       "query": "Grodzka, Kraków, Poland",
       "note": "沿街往中央集市廣場。",
-      "status": "unverified",
-      "id": "2-9-5"
+      "status": "calibrated",
+      "id": "2-9-5",
+      "streetCoords": "50.0572340,19.9381463",
+      "panoId": "wC3ZR0zSAPELJoozmzH8lg",
+      "heading": 359.74,
+      "pitch": -0.9,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "售票",
       "name": "聖母聖殿售票處",
       "query": "Plac Mariacki 7, Kraków, Poland",
       "note": "先購票，遊客由南側入口入內。",
-      "status": "unverified",
-      "id": "2-9-6"
+      "status": "calibrated",
+      "id": "2-9-6",
+      "streetCoords": "50.0613951,19.9393007",
+      "panoId": "aF57vZHmmAwBKdpinAQ1KA",
+      "heading": 18.8,
+      "pitch": 20.16,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "景點",
@@ -365,11 +444,17 @@ const TRIP_DATA = {
       "name": "中央集市廣場",
       "query": "Rynek Główny, Kraków, Poland",
       "note": "紡織會館與教堂為主要辨識地標。",
-      "status": "candidate",
+      "status": "calibrated",
       "id": "2-9-8",
       "candidateCoords": "50.06167,19.93722",
       "candidateSource": "https://en.wikipedia.org/wiki/Main_Square%2C_Krak%C3%B3w",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
+      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點",
+      "streetCoords": "50.0619363,19.9367342",
+      "panoId": "wMi3EMXiARlFYEkTsySJqg",
+      "heading": 152.93,
+      "pitch": 9.03,
+      "fov": 90,
+      "calibrationSource": "user-export-2026-11-29"
     },
     {
       "type": "飯店",
