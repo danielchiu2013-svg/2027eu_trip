@@ -134,14 +134,6 @@ const TRIP_DATA = {
       "note": "辨識廣場與觀景區通道。",
       "status": "unverified",
       "id": "2-5-8"
-    },
-    {
-      "type": "待確認",
-      "name": "遊船碼頭",
-      "query": null,
-      "note": "依購票業者確認碼頭號碼及登船入口，不預設位置。",
-      "status": "pending",
-      "id": "2-5-9"
     }
   ],
   "2/6": [
@@ -548,23 +540,20 @@ const TRIP_DATA = {
       "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
     },
     {
-      "type": "轉乘",
-      "name": "Batthyány tér",
-      "query": "Batthyány tér, Budapest, Hungary",
-      "note": "M2 過河，依當日路線出站。",
-      "status": "candidate",
-      "id": "2-11-6",
-      "candidateCoords": "47.50639,19.03889",
-      "candidateSource": "https://en.wikipedia.org/wiki/Batthy%C3%A1ny_t%C3%A9r_metro_station",
-      "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
-    },
-    {
       "type": "步行",
       "name": "鏈橋",
       "query": "Széchenyi Lánchíd, Budapest, Hungary",
       "note": "使用開放人行道。",
       "status": "unverified",
       "id": "2-11-7"
+    },
+    {
+      "type": "待確認",
+      "name": "Legenda｜Dock 7 遊船碼頭",
+      "query": "Legenda Dock 7, Jane Haining rakpart, Budapest, Hungary",
+      "note": "首選碼頭；購票後按船票確認集合位置與報到時間。",
+      "status": "pending",
+      "id": "2-11-8"
     }
   ],
   "2/12": [
@@ -1530,7 +1519,7 @@ const TRIP_DATA = {
     },
     "2/5": {
       "mode": "公共運輸／市區",
-      "title": "H5 聖安德烈 → 城堡山 → 遊船碼頭",
+      "title": "H5 聖安德烈 → Batthyány tér → 城堡山",
       "countries": [
         "HU"
       ],
@@ -1539,7 +1528,7 @@ const TRIP_DATA = {
         "H5 去程看終點 Szentendre（不是提早終止的區間車），車上約 40 分鐘，單程抓約 1 小時，包含候車與往返 Fő tér 的步行。回程往 Batthyány tér。",
         "市界內需有效 Budapest 票／pass，Békásmegyer 以外另買 H5 區間票；三人同行可比較 H5 tour ticket，但仍需市區票。先買好來回，避免回程找售票點。",
         "回市區後到城堡山：BudapestGO 查往 Dísz tér／Szentháromság tér，16 公車是候選；現場站位與方向再核對，步行上坡遇冰雪時改車。",
-        "若訂 19:00 航班，17:45 從城堡區下山，搭公車 16 加步行，約 18:35 到 Legenda Dock 7／Jane Haining rakpart；晚餐若排隊就移到船後，實際集合依船票。"
+        "在漁人堡拍到國會亮燈後再下山吃晚餐；遇結冰或階梯濕滑，可用 BudapestGO 查公車。"
       ],
       "sources": [
         {
@@ -1553,10 +1542,6 @@ const TRIP_DATA = {
         {
           "name": "BKK｜16 公車",
           "url": "https://futar.bkk.hu/route/BKK_0160"
-        },
-        {
-          "name": "Legenda｜Dock 7 集合位置",
-          "url": "https://legenda.hu/en/directions"
         }
       ]
     },
@@ -1734,15 +1719,15 @@ const TRIP_DATA = {
     },
     "2/11": {
       "mode": "公共運輸＋步行",
-      "title": "Pest 景點 → Batthyány tér → 鏈橋",
+      "title": "Pest 景點 → 鏈橋 → Legenda Dock 7",
       "countries": [
         "HU"
       ],
       "steps": [
         "租車訂單為 2/10 19:30 在 Budapest Keleti Train Station 還車；今天以公共運輸與步行為主。從公寓實際地址查 BudapestGO，不假定固定起站；中央市場目的地可查 Fővám tér。",
         "中央市場 → Váci utca → Basilica → Kossuth Lajos tér／Parliament 維持步行主線，電車只作走累備案，避免重複過河。",
-        "去 Batthyány tér 對岸拍國會大廈：可步行至合適地鐵站轉 M2 往 Buda，到 Batthyány tér；詳細步行和轉乘按出發位置即時查。",
-        "Batthyány tér → Chain Bridge 可沿河步行，結冰／寒風時改市區車；回程看當時最後班次與公寓地址。一般單程票不要跨公車／電車重複使用。"
+        "國會大廈 → 多瑙河畔之鞋 → 鏈橋：沿佩斯側河岸步行，停留拍藍調與橋燈。",
+        "鏈橋 → Legenda Dock 7：沿佩斯側河岸往 Jane Haining rakpart 步行；以船票上的碼頭和報到時間為準。"
       ],
       "sources": [
         {
@@ -1752,6 +1737,10 @@ const TRIP_DATA = {
         {
           "name": "BudapestGO｜路線查詢",
           "url": "https://futar.bkk.hu/"
+        },
+        {
+          "name": "Legenda｜Dock 7 集合位置",
+          "url": "https://legenda.hu/en/directions"
         }
       ]
     },
@@ -3210,22 +3199,20 @@ const TRIP_DATA = {
         ]
       },
       "2/5": {
-        "label": "城市／長時間步行／晚間遊船",
+        "label": "城市／長時間步行／城堡區等亮燈",
         "clothing": [
           "薄保暖內層＋刷毛／羊毛中層＋防風保暖外套；長褲、冬襪、防水且能走整天的鞋。",
-          "城堡區與傍晚拍攝時加帽子、脖圍、手套；怕冷可加內搭褲。",
-          "遊船戶外甲板更需防風，帽子、脖圍和手套放隨手可取的位置。"
+          "城堡區與傍晚拍攝時加帽子、脖圍、手套；怕冷可加內搭褲。"
         ],
         "items": [
           "保溫瓶、點心、暖暖包",
           "相機備用電池",
-          "有結冰路況時攜鞋用防滑裝備",
-          "遊船電子票、集合碼頭資訊（購票後保存）"
+          "有結冰路況時攜鞋用防滑裝備"
         ],
         "photo": "X‑T50＋XF16‑55 II 為主。拍馬提亞斯教堂等建築完整立面時，可加帶 Sigma 12mm；晚間散步用 X100VI。",
         "notes": [
           "進室內脫外套或中層，步行時避免穿到流汗。",
-          "購票時確認室內保暖與戶外區；船上拍照以手持為主，避免玻璃反光。"
+          "等國會亮燈前先加帽子和手套，拍完再下山。"
         ]
       },
       "2/6": {
@@ -3311,7 +3298,7 @@ const TRIP_DATA = {
         ]
       },
       "2/11": {
-        "label": "城市／河岸夜景",
+        "label": "城市／河岸夜景／晚間遊船",
         "clothing": [
           "薄保暖內層＋刷毛／羊毛中層＋防風保暖外套，長褲、冬襪、防水步行鞋。",
           "河岸長時間站著拍攝時加帽子、脖圍、厚手套；怕冷加內搭褲。"
@@ -3319,11 +3306,12 @@ const TRIP_DATA = {
         "items": [
           "保溫瓶、暖暖包、備用電池",
           "手套、帽子、脖圍",
-          "確定長曝光夜拍才帶腳架"
+          "確定在河岸長曝光才帶腳架",
+          "遊船電子票與碼頭資訊（購票後保存）"
         ],
-        "photo": "X‑T50＋XF16‑55 II 拍河岸與建築全景。近距離拍完整立面可加帶 Sigma 12mm；若主拍對岸國會細節，選帶 Sigma 50–120mm。",
+        "photo": "X‑T50＋XF16‑55 II 拍河岸與建築全景。近距離拍完整立面可加帶 Sigma 12mm；船上以手持拍攝為主。",
         "notes": [
-          "步行與靜止拍照的保暖需求不同，等藍調時刻前先加衣。"
+          "等藍調前先加衣，遊船戶外甲板風大；帽子、脖圍和手套放在方便取用的位置。"
         ]
       },
       "2/12": {
@@ -3461,9 +3449,9 @@ const TRIP_DATA = {
     },
     {
       "id": "danube-cruise-ticket",
-      "label": "2/5 多瑙河夜景遊船｜三人船票",
+      "label": "2/11 多瑙河夜景遊船｜三人船票",
       "group": "門票／活動預約",
-      "date": "2/5（五）約 19:00（規劃時段）",
+      "date": "2/11（四）18:00–18:40 之間出發（待確認班次）",
       "status": "待購票",
       "detail": "首選 Legenda Danube Legend 約一小時觀光船（非晚餐船）。待 2027 班表確認後購買三人船票；核對時間、Dock 7 或實際碼頭、室內保暖、戶外拍攝區、報到與退改規則。",
       "url": "https://legenda.hu/en/danube-legend"
@@ -3661,7 +3649,7 @@ const TRIP_DATA = {
           "18:00 後",
           "food",
           "晚餐／河岸散步（選擇性）",
-          "就近吃晚餐，體力許可再看 Danube／Chain Bridge 夜景；2/5 遊船安排另見每日行程",
+          "就近吃晚餐，體力許可再看 Danube／Chain Bridge 夜景；2/11 遊船安排另見每日行程",
           ""
         ]
       ],
@@ -3675,147 +3663,38 @@ const TRIP_DATA = {
     {
       "date": "2/5",
       "weekday": "五",
-      "title": "Szentendre → Buda Castle → Matthias Church → Fisherman’s Bastion → 多瑙河夜景遊船",
+      "title": "Szentendre → Batthyány tér → Matthias Church → Buda Castle → Fisherman’s Bastion",
       "city": "Budapest",
       "hotel": "InterContinental Budapest（布達佩斯洲際酒店）",
       "theme": "city",
       "photo": "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=1400&q=82",
-      "summary": "白天 Szentendre 與布達城堡區，保留漁人堡日落；晚餐後搭約一小時多瑙河夜景遊船。",
-      "highlights": [
-        "Szentendre 老城",
-        "Buda Castle",
-        "Matthias Church",
-        "Fisherman’s Bastion 日落",
-        "多瑙河夜景遊船（約 19:00，待購票）"
-      ],
+      "summary": "上午逛聖安德烈，回程在 Batthyány tér 拍國會白天正面。下午入內參觀馬提亞斯教堂、逛布達城堡，傍晚回漁人堡拍國會亮燈，再下山吃晚餐。",
+      "highlights": ["Szentendre 老城", "Batthyány tér 國會日景", "Matthias Church 入內", "Buda Castle", "Fisherman’s Bastion 等國會亮燈"],
       "items": [
-        [
-          "08:45–09:15",
-          "transit",
-          "飯店 → Batthyány tér",
-          "以 M2 過河為主，含走到車站及轉 H5 月台；Batthyány tér 為白天到訪",
-          "30m"
-        ],
-        [
-          "約 09:15–10:15",
-          "transit",
-          "H5 → Szentendre",
-          "車上約 40 分鐘，另留候車及到老城的步行時間",
-          "約 1h"
-        ],
-        [
-          "10:15–11:30",
-          "place",
-          "Szentendre 老城",
-          "Fő tér、巷弄、河岸街景",
-          "1h15"
-        ],
-        [
-          "11:30–12:15",
-          "food",
-          "午餐｜匈牙利家常菜",
-          "可試 Gulyás 燉牛肉湯或 Lángos 炸麵餅；冬季先確認餐廳營業",
-          "45m"
-        ],
-        [
-          "約 12:15–13:15",
-          "transit",
-          "Szentendre → Batthyány tér",
-          "含步行至車站、候車及約 40 分鐘車程",
-          "約 1h"
-        ],
-        [
-          "13:15–13:45",
-          "transit",
-          "前往 Buda Castle 區",
-          "公車 16 或步行上城；依當日路況選擇",
-          "30m"
-        ],
-        [
-          "13:45–14:15",
-          "place",
-          "Buda Castle",
-          "城堡區、庭院與 Danube 視角；H5 晚到時先縮短這段",
-          "30m"
-        ],
-        [
-          "14:15–15:00",
-          "place",
-          "Matthias Church",
-          "室內開放與票務出發前確認",
-          "45m"
-        ],
-        [
-          "15:00–16:15",
-          "photo",
-          "Fisherman’s Bastion",
-          "日光拍攝；露台收費區依現場規則",
-          "1h15"
-        ],
-        [
-          "16:15–17:10",
-          "photo",
-          "城堡區藍調時刻",
-          "日落約 16:51，這段前半仍有日光，後段拍暮色；依雲量彈性調整",
-          "55m"
-        ],
-        [
-          "17:10–17:45",
-          "food",
-          "晚餐｜城堡區就近用餐",
-          "先選可快速上菜或外帶的店；若須排隊，改在遊船後用餐",
-          "35m"
-        ],
-        [
-          "17:45–18:35",
-          "transit",
-          "城堡區 → 多瑙河遊船碼頭",
-          "週五傍晚首選公車 16 接步行，預留候車與過河時間；若選 Legenda，往 Dock 7（Jane Haining rakpart）",
-          "約 50m"
-        ],
-        [
-          "18:35–19:00",
-          "rest",
-          "遊船報到／登船緩衝",
-          "目標提前約 25 分鐘抵達；以實際船票要求為準",
-          "25m"
-        ],
-        [
-          "約 19:00–20:00",
-          "cruise",
-          "多瑙河夜景遊船｜Danube Legend（首選、待購票）",
-          "規劃約一小時觀光航程，欣賞國會大廈、鏈橋與城堡山夜景；不是晚餐船。2027 班表與票價待確認，購票後依實際時段調整",
-          "約 1h"
-        ],
-        [
-          "20:00 後",
-          "hotel",
-          "返回 InterContinental Budapest／休息",
-          "遊船後回飯店，隔天 09:00 SIXT 取車、預計 10:00 出發；不再加排其他夜間景點",
-          ""
-        ]
+        ["08:40–09:05", "transit", "飯店 → Batthyány tér", "以 M2 過河為主，預留步行及轉 H5 月台時間", "25m"],
+        ["約 09:05–10:00", "transit", "H5 → Szentendre", "車上約 40 分鐘，另留候車及到老城的步行時間", "約 55m"],
+        ["10:00–12:00", "place", "Szentendre 老城", "Fő tér、老城巷弄與河岸街景", "2h"],
+        ["12:00–12:45", "food", "午餐｜匈牙利家常菜", "可試 Gulyás 燉牛肉湯或 Lángos 炸麵餅；冬季先確認店家營業", "45m"],
+        ["12:45–13:45", "transit", "Szentendre → Batthyány tér", "含步行至車站、候車及約 40 分鐘車程", "約 1h"],
+        ["約 13:45–14:00", "photo", "Batthyány tér", "在布達側河岸拍白天的國會大廈正面；早到可多留一點時間", "約 15m"],
+        ["14:00–14:20", "transit", "前往 Buda Castle 區", "步行上城；路滑或不想走坡時，用 BudapestGO 查合適的公車與候車時間", "約 20m"],
+        ["14:20–15:00", "place", "Matthias Church", "優先入內看彩繪牆、柱子與彩色玻璃；買教堂票即可，依當日公告確認開放", "40m"],
+        ["15:00–15:30", "place", "Fisherman’s Bastion", "漁人堡與聖三一廣場周邊走拍", "30m"],
+        ["15:30–16:30", "place", "Buda Castle", "含步行至王宮，拍外觀、庭院與河景", "1h"],
+        ["16:30–16:50", "transit", "返回漁人堡觀景處", "走回面向多瑙河的觀景處，預留時間找拍攝角度", "20m"],
+        ["16:50–17:35", "photo", "Fisherman’s Bastion｜國會亮燈", "約 16:50 日落，估計 17:05–17:15 亮燈，依天色而異；拍到國會亮燈後再下山", "45m"],
+        ["17:35 後", "transit", "城堡區下山", "拍完亮燈再出發；下坡路滑時用 BudapestGO 查公車", "約 30m"],
+        ["18:15 左右", "food", "晚餐｜匈牙利家常菜", "拍完再吃，依下山時間彈性順延", "約 1h"],
+        ["晚餐後", "hotel", "返回 InterContinental Budapest／休息", "隔天 09:00 SIXT 取車、預計 10:00 出發", ""]
       ],
       "notes": [
-        "Szentendre 冬季屬淡季，先確認午餐店家開門時間；河岸風大或石板濕滑時縮短戶外段。",
-        "Fisherman’s Bastion 已在本日完成，2/11 不再排。",
-        "遊船安排 2/5，2/4 抵達日維持休息彈性。約 19:00 只是規劃時段：查核時官方仍為 2026 班表，尚未確認 2027-02-05 開航與座位，未完成訂票。",
-        "首選 Legenda Danube Legend（一小時觀光船）；購票時確認室內保暖、戶外拍攝區、碼頭與退改規則。二月河上風冷，短暫到戶外拍照後回室內。",
-        "船上拍攝以標準變焦為主，注意船身晃動與玻璃反光；提高快門速度並接受較高 ISO，腳架不適合在移動船上長曝光。"
+        "H5 回程晚到時，保留拍白天國會與教堂入內的時間，優先縮短王宮外觀停留。",
+        "漁人堡拍完國會亮燈再下山。2/11 改從佩斯河岸與船上看夜景。"
       ],
       "sources": [
-        {"name":"Budapest｜2027 年 2 月日出日落","url":"https://alpenglowapp.com/times/budapest/2027/02"},
-        {
-          "name": "Legenda｜一小時夜景遊船",
-          "url": "https://legenda.hu/en/danube-legend"
-        },
-        {
-          "name": "Legenda｜官方班表（目前 2026）",
-          "url": "https://legenda.hu/en/timetable"
-        },
-        {
-          "name": "Legenda｜Dock 7 集合地點",
-          "url": "https://legenda.hu/en/directions"
-        }
+        {"name":"Budapest｜2027 年 2 月日出日落","url":"https://worldtimeandweather.com/sun/hungary/budapest?month=2027-02"},
+        {"name":"馬提亞斯教堂｜開放與購票","url":"https://matyas-templom.hu/en/buy-tickets/"},
+        {"name":"布達佩斯市府｜建築裝飾照明規則","url":"https://njt.jog.gov.hu/jogszabaly/2012-67-SP-5Y4191"}
       ]
     },
     {
@@ -3996,26 +3875,31 @@ const TRIP_DATA = {
       notes: ["週三午後進城先補油、確認 Keleti 還車入口；17:30 前重查抵達預估，若可能趕不上 19:30 就先聯絡 SIXT。", "不要為了塞景點壓縮高速路程緩衝。", "取車 Chain Bridge、還車 Keleti，兩處門市不同；2/10 19:30 為已預訂時間，現場交車／鑰匙投遞及提前還車須向 SIXT 核對。", "Kraków SCT 依實際車牌完成；回程出發前仍要確認通行資格。"]
     },
     {
-      date: "2/11", weekday: "四", title: "Central Market → Váci utca → Basilica → Parliament → Shoes on the Danube → Chain Bridge", city: "Budapest", hotel: "Sleek premium Aprqtment with Park（附停車位的時尚高級公寓）", theme: "city", photo: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1400&q=82",
-      summary: "Budapest 第二個完整拍攝日，集中 Pest＋Danube；不回 Buda Castle。",
-      highlights: ["Central Market Hall", "Váci utca／Basilica", "Parliament", "Shoes on the Danube", "Chain Bridge 藍調"],
+      date: "2/11", weekday: "四", title: "Central Market → Váci utca → Basilica → Parliament → Shoes on the Danube → Chain Bridge → 多瑙河夜景遊船", city: "Budapest", hotel: "Sleek premium Aprqtment with Park（附停車位的時尚高級公寓）", theme: "city", photo: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1400&q=82",
+      summary: "走佩斯市區與多瑙河岸，入內參觀聖史蒂芬大教堂主堂；國會導覽視有無票加排。傍晚搭遊船，回岸上吃晚餐。",
+      highlights: ["Central Market Hall", "Váci utca", "Basilica 主堂", "Parliament", "Shoes on the Danube", "Chain Bridge 藍調", "多瑙河夜景遊船（待購票）"],
       items: [
         ["09:00–09:30", "transit", "前往 Central Market Hall", "", "30m"],
         ["09:30–11:00", "place", "Central Market Hall", "市場建築與食物／小物", "1h30"],
-        ["11:00–11:30", "photo", "Váci utca", "街拍、商店立面", "30m"],
-        ["11:30–12:30", "place", "St. Stephen’s Basilica", "外觀／內部依開放時間", "1h"],
-        ["12:30–13:30", "food", "午餐｜布達佩斯經典菜", "可試 Gulyás 燉牛肉湯、Lángos 炸麵餅；市中心找當日營業店家", "1h"],
-        ["13:30–15:00", "photo", "Hungarian Parliament", "Kossuth Lajos tér 建築視角", "1h30"],
+        ["11:00–11:30", "photo", "Váci utca", "往聖史蒂芬大教堂方向街拍，含步行", "30m"],
+        ["11:30–12:05", "place", "St. Stephen’s Basilica", "主堂入內看穹頂、祭壇與聖右手；想拍佩斯屋頂全景再加購觀景台並留額外時間", "35m"],
+        ["12:05–13:20", "food", "午餐｜布達佩斯經典菜", "含步行及用餐緩衝", "1h15"],
+        ["13:30–15:00", "photo", "Hungarian Parliament", "Kossuth Lajos tér 拍外觀。若買到合適班次，可加約 45 分鐘室內導覽，看大階梯、圓頂大廳與匈牙利聖冠，按票時調整下午順序", "1h30"],
         ["15:00–15:30", "photo", "Shoes on the Danube", "紀念地；保持安靜與尊重", "30m"],
-        ["15:30–16:15", "transit", "前往 Batthyány tér", "", "45m"],
-        ["16:15–17:15", "photo", "Batthyány tér", "多瑙河對岸 Parliament 全景，約 17:00 日落，可由日光拍到暮色", "1h"],
-        ["17:15–17:45", "transit", "前往 Chain Bridge", "", "30m"],
-        ["17:45–18:45", "photo", "Chain Bridge＋Danube", "夜景與橋燈；日落及藍調主要留在前一站 Batthyány tér", "1h"],
-        ["18:45–19:45", "food", "晚餐｜匈牙利經典菜", "可選燉牛肉 Gulyás 或雞肉紅椒燉 Paprikás csirke", "1h"],
-        ["19:45 後", "photo", "Budapest 夜景", "返回飯店", ""]
+        ["15:30–16:45", "transit", "佩斯河岸散步 → Chain Bridge", "途中可找咖啡館暖身；依國會導覽時間調整停留", "1h15"],
+        ["16:45–17:30", "photo", "Chain Bridge＋Danube", "約 17:00 日落，在佩斯側拍鏈橋藍調與河岸燈光", "45m"],
+        ["約 17:30 後", "transit", "前往 Legenda Dock 7／報到", "從鏈橋沿佩斯河岸前往，報到時間以實際船票為準；若訂到較早一班，可縮短鏈橋停留", "依船票"],
+        ["18:00–18:40 之間出發", "cruise", "多瑙河夜景遊船｜Danube Legend（首選、待購票）", "一小時觀光船，拍國會、鏈橋與城堡山；2027 實際班次與票價待確認", "約 1h"],
+        ["下船後", "food", "晚餐｜匈牙利經典菜", "在佩斯側用餐，依實際靠岸時間順延", "約 1h"]
       ],
-      sources: [{"name":"Budapest｜2027 年 2 月日出日落","url":"https://alpenglowapp.com/times/budapest/2027/02"}],
-      notes: ["週四傍晚過河以 M2 為主；河岸遇強風或濕滑時縮短停拍，45 分鐘的過河轉乘緩衝可保留。", "Parliament 可拍兩個方向：Kossuth Lajos tér 近拍，以及 Batthyány tér 對岸全景。", "不重複 Fisherman’s Bastion。"]
+      sources: [
+        {"name":"Budapest｜2027 年 2 月日出日落","url":"https://worldtimeandweather.com/sun/hungary/budapest?month=2027-02"},
+        {"name":"聖史蒂芬大教堂｜主堂與觀景台票券","url":"https://bazilikabudapest.hu/en/jegyarak/"},
+        {"name":"匈牙利國會｜參觀路線與導覽","url":"https://www.parlament.hu/web/visitors/visitor-route"},
+        {"name":"Legenda｜官方班表","url":"https://legenda.hu/en/timetable"},
+        {"name":"Legenda｜Dock 7 集合地點","url":"https://legenda.hu/en/directions"}
+      ],
+      notes: ["國會大廈以外觀拍攝為基準，有票才加室內導覽。", "船票三人待購。購票後核對開航時間、碼頭、報到與退改規則。", "船上拍照以手持為主，留意玻璃反光與船身晃動。"]
     },
     {
       date: "2/12", weekday: "五", title: "Budapest → Vienna", city: "Budapest → Vienna", hotel: "InterContinental Vienna（維也納洲際酒店）", theme: "train", photo: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1400&q=82",
@@ -4162,7 +4046,7 @@ const TRIP_DATA = {
     "lat": 47.502,
     "lng": 19.0345,
     "direction": "沿面向多瑙河的拱廊，往東至東北以石拱框住國會大廈。",
-    "time": "下午／藍調時刻",
+    "time": "2/5 16:50–17:35 等國會亮燈",
     "lens": "XF16–55mm；Sigma 50–120mm拍國會細節",
     "note": "圖釘為拱廊區域；選可合法進入的露台，部分區域可能收費。",
     "source": "https://www.budapestinfo.hu/"
@@ -4171,8 +4055,7 @@ const TRIP_DATA = {
     "id": "parliament-across",
     "city": "Budapest",
     "dates": [
-      "2/5",
-      "2/11"
+      "2/5"
     ],
     "placeKeys": [
       "Parliament"
@@ -4181,9 +4064,9 @@ const TRIP_DATA = {
     "lat": 47.507,
     "lng": 19.0395,
     "direction": "從布達側河岸往東拍國會全貌，以河面作前景。",
-    "time": "2/5 順拍；2/11 原行程傍晚",
+    "time": "2/5 約 13:45–14:00 白天",
     "lens": "XF16–55mm；Sigma 50–120mm壓縮立面",
-    "note": "2/5 經 Batthyány tér 時可順拍；2/11 原行程也在此拍對岸全景。與 Kossuth Lajos tér 近拍機位不同。",
+    "note": "聖安德烈回程在此拍日景，2/5 傍晚另從漁人堡拍亮燈。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
@@ -4614,7 +4497,7 @@ const TRIP_DATA = {
     { key:"Stephansdom", name:"維也納聖史蒂芬主教座堂", en:"St. Stephen’s Cathedral", description:"維也納市中心哥德式主教座堂，以彩色屋瓦與南塔聞名。", day:10, tag:"教堂／城市中心", duration:"45m", lens:"16–55mm／12mm", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/800px-Wien_-_Stephansdom_%281%29.JPG", images:["https://i.pinimg.com/originals/c2/7d/d5/c27dd57399a8b514f05d0605fec36c17.jpg","https://i.pinimg.com/originals/dd/5a/f5/dd5af558c0398bca3c02ccbfc922d003.jpg","https://fuutazbsb.filerobot.com/Freigegeben/Winterlicher-Michaelerplatz-in-der-Wiener-Innenstadt_Oesterreich-Werbung_sommertageblog.jpeg"], imageSources:["https://www.pinterest.com/pin/snowy-vienna-is-very-beautiful-follow-us-vienna_go-vienna_go-ph-by-natalie_wien--80994493284645506/","https://ca.pinterest.com/pin/snow-falling-vienna-austria-by-greg-sideris-gregsideris-on-instagram--700380179581940827/","https://www.austria.info/it/luoghi/hofburg/"], map:"https://www.google.com/maps/search/?api=1&query=Stephansdom+Vienna" },
     { key:"Graben", name:"格拉本大街", en:"Graben", description:"市中心歷史步行街，巴洛克瘟疫紀念柱與典雅店面是主要看點。", day:10, tag:"街景／夜景", duration:"1h", lens:"X100VI", image:"https://vienna.net/wp-content/uploads/2022/09/Wien_-_Graben_2.jpg", images:["https://i.pinimg.com/originals/dd/5a/f5/dd5af558c0398bca3c02ccbfc922d003.jpg","https://i.pinimg.com/originals/c2/7d/d5/c27dd57399a8b514f05d0605fec36c17.jpg","https://www.ganz-wien.at/fileadmin/_processed_/5/7/xcsm_hofburg-heldenplatz-wien_tourismus-willfried_gredler-oxenbauer_511677032b.jpg.pagespeed.ic.ojmWBFFNnm.jpg"], imageSources:["https://ca.pinterest.com/pin/snow-falling-vienna-austria-by-greg-sideris-gregsideris-on-instagram--700380179581940827/","https://www.pinterest.com/pin/snowy-vienna-is-very-beautiful-follow-us-vienna_go-vienna_go-ph-by-natalie_wien--80994493284645506/","https://www.ganz-wien.at/wien/sehenswuerdigkeiten/hofburg-wien-rundgang-durch-die-kaiserliche-residenz.html"], map:"https://www.google.com/maps/search/?api=1&query=Graben+Vienna" },
     { key:"Kohlmarkt", name:"科爾市場街", en:"Kohlmarkt", description:"連接霍夫堡與格拉本的精品街，可欣賞歷史立面與夜間櫥窗。", day:10, tag:"精品街／夜景", duration:"30m", lens:"X100VI", image:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Wien%20Kohlmarkt.jpg", imageSource:"https://commons.wikimedia.org/wiki/File:Wien_Kohlmarkt.jpg", images:["https://fuutazbsb.filerobot.com/Freigegeben/Winterlicher-Michaelerplatz-in-der-Wiener-Innenstadt_Oesterreich-Werbung_sommertageblog.jpeg","https://assets.st-note.com/production/uploads/images/25481966/rectangle_large_type_2_42c8d47f67717e25c5ada99735281651.jpg?width=1280","https://i.pinimg.com/originals/c2/7d/d5/c27dd57399a8b514f05d0605fec36c17.jpg"], imageSources:["https://www.austria.info/it/luoghi/hofburg/","https://note.com/hyorowien/n/n615f91d4aa3b","https://www.pinterest.com/pin/snowy-vienna-is-very-beautiful-follow-us-vienna_go-vienna_go-ph-by-natalie_wien--80994493284645506/"], map:"https://www.google.com/maps/search/?api=1&query=Kohlmarkt+Vienna" },
-    {"key":"DanubeCruise","name":"多瑙河夜景遊船","en":"Danube Legend · Legenda","description":"2/5 晚上規劃約一小時觀光船，從河上看國會大廈、鏈橋與城堡山。首選 Legenda Dock 7；2027 時段及票價待確認，尚未購票。","day":3,"tag":"夜景／遊船／待購票","duration":"約 1h＋報到緩衝","lens":"16–55mm／X100VI；手持提高快門","image":"https://commons.wikimedia.org/wiki/Special:Redirect/file/HungarianParliamentBuilding.jpg","map":"https://www.google.com/maps/search/?api=1&query=Legenda+Dock+7+Jane+Haining+rakpart+Budapest"}
+    {"key":"DanubeCruise","name":"多瑙河夜景遊船","en":"Danube Legend · Legenda","description":"2/11 傍晚規劃約一小時觀光船，從河上看國會大廈、鏈橋與城堡山。首選 Legenda Dock 7；2027 時段及票價待確認，尚未購票。","day":9,"tag":"夜景／遊船／待購票","duration":"約 1h＋報到緩衝","lens":"16–55mm／X100VI；手持提高快門","image":"https://commons.wikimedia.org/wiki/Special:Redirect/file/HungarianParliamentBuilding.jpg","map":"https://www.google.com/maps/search/?api=1&query=Legenda+Dock+7+Jane+Haining+rakpart+Budapest"}
   ]
 };
 
@@ -5102,20 +4985,18 @@ TRIP_DATA.timelinePhotoRefs = {
     "前往 Buda Castle 區": [
       "Buda Castle"
     ],
-    "晚餐｜城堡區就近用餐": [
+    "Batthyány tér": [
+      "BatthyanyDay"
+    ],
+    "晚餐｜匈牙利家常菜": [
       "Paprikash"
-    ],
-    "城堡區 → 多瑙河遊船碼頭": [
-      "ParliamentFebruaryNight"
-    ],
-    "遊船報到／登船緩衝": [
-      "ParliamentFebruaryNight"
     ],
     "返回 InterContinental Budapest／休息": [
       "ICBudapest"
     ],
-    "城堡區藍調時刻": [
-      "BudaTwilight"
+    "Fisherman’s Bastion｜國會亮燈": [
+      "ParliamentBlue",
+      "ParliamentFebruaryNight"
     ]
   },
   "2/6": {
@@ -5226,17 +5107,11 @@ TRIP_DATA.timelinePhotoRefs = {
     "午餐｜布達佩斯經典菜": [
       "Gulyas"
     ],
-    "前往 Batthyány tér": [
-      "Batthyany"
-    ],
-    "前往 Chain Bridge": [
-      "ChainBridge"
+    "前往 Legenda Dock 7／報到": [
+      "ParliamentFebruaryNight"
     ],
     "晚餐｜匈牙利經典菜": [
       "Paprikash"
-    ],
-    "Batthyány tér": [
-      "ParliamentBlue"
     ]
   },
   "2/12": {
@@ -5452,7 +5327,7 @@ TRIP_DATA.placeGuides = {
       "彩色屋瓦",
       "南側尖塔",
       "Holy Trinity Square 聖三一廣場",
-      "如有入內則看彩繪與祭壇"
+      "入內看彩繪牆、柱子、彩色玻璃與祭壇"
     ],
     "shop": [
       "城堡區手工藝品店",
@@ -5463,7 +5338,7 @@ TRIP_DATA.placeGuides = {
       "rétes 匈牙利捲餅",
       "熱咖啡"
     ],
-    "tip": "禮拜時段可能限制觀光，室內拍照遵守現場規定。",
+    "tip": "2/5 優先參觀教堂內部，鐘塔可略過。禮拜時段可能限制觀光。",
     "sources": [
       "https://www.budapestinfo.hu/en/"
     ]
@@ -5753,7 +5628,7 @@ TRIP_DATA.placeGuides = {
       "Kossuth Lajos tér",
       "河岸正立面",
       "廣場雕塑",
-      "對岸 Batthyány tér（原行程有安排才去）"
+      "2/5 對岸 Batthyány tér 日景、漁人堡亮燈照"
     ],
     "shop": [
       "遊客中心紀念品視開放",
@@ -5763,7 +5638,7 @@ TRIP_DATA.placeGuides = {
       "Kossuth 廣場周邊咖啡館",
       "匈牙利湯品"
     ],
-    "tip": "入內須依現有訂票狀態及時段，不視為已購票；河岸風大。",
+    "tip": "2/11 若有合適票再加約 45 分鐘導覽，可看大階梯、圓頂大廳與匈牙利聖冠。",
     "sources": [
       "https://www.budapestinfo.hu/en/"
     ]
@@ -5793,7 +5668,7 @@ TRIP_DATA.placeGuides = {
     "see": [
       "Szent István tér",
       "正面雙塔",
-      "室內穹頂與祭壇（如入內）",
+      "主堂穹頂、祭壇與聖右手",
       "觀景台視票券"
     ],
     "shop": [
@@ -5804,7 +5679,7 @@ TRIP_DATA.placeGuides = {
       "匈牙利蛋糕、熱咖啡",
       "附近餐廳的 chicken paprikash 紅椒奶油雞"
     ],
-    "tip": "登頂不是必要項目，依天候、開放與原定時間。",
+    "tip": "2/11 先參觀主堂。若想拍佩斯屋頂全景，再加購觀景台。",
     "sources": [
       "https://www.budapestinfo.hu/en/"
     ]
@@ -6012,7 +5887,7 @@ TRIP_DATA.placeGuides = {
     ],
     "food": [
       "船上飲品依票種",
-      "晚餐可在登船前後安排匈牙利料理"
+      "2/11 下船後在佩斯側吃匈牙利料理"
     ],
     "tip": "首選 Legenda Dock 7，尚未購票；確認集合時間與航班，露天甲板風大。",
     "sources": [
@@ -6069,8 +5944,8 @@ TRIP_DATA.dayEssentials = {
         "石板路及階梯易滑；教堂禮拜期間依現場指示，室內拍照及觀景台票券分開確認。"
       ],
       [
-        "遊船",
-        "約 19:00 為暫排，確認 Dock 7、實際報到時間、室內座位與退改規定；未購票不視為已訂。"
+        "國會亮燈",
+        "傍晚回漁人堡，預估 17:05–17:15 亮燈，拍完再下山吃晚餐。"
       ]
     ]
   },
@@ -6168,7 +6043,7 @@ TRIP_DATA.dayEssentials = {
     "items": [
       [
         "市區交通",
-        "今日步行與公共運輸；跨河 M2 路線及票券依 BudapestGO 核對。一般單程票不能任意跨車種重複用。"
+        "沿佩斯側步行為主。從公寓到中央市場及晚餐後返程可用 BudapestGO 查車。"
       ],
       [
         "市場與伴手禮",
@@ -6176,7 +6051,11 @@ TRIP_DATA.dayEssentials = {
       ],
       [
         "河岸與紀念碑",
-        "國會大廈近拍與對岸遠拍；河風大，鞋履紀念碑保持尊重，不踩踏或移動裝置。"
+        "國會大廈廣場近拍，沿佩斯側走到鏈橋；在鞋履紀念碑保持安靜。"
+      ],
+      [
+        "遊船",
+        "18:00–18:40 是預留的出發區間。三人船票待購，以實際班次、碼頭與報到時間為準。"
       ]
     ]
   },
