@@ -1528,7 +1528,7 @@ const TRIP_DATA = {
         "H5 去程看終點 Szentendre（不是提早終止的區間車），車上約 40 分鐘，單程抓約 1 小時，包含候車與往返 Fő tér 的步行。回程往 Batthyány tér。",
         "市界內需有效 Budapest 票／pass，Békásmegyer 以外另買 H5 區間票；三人同行可比較 H5 tour ticket，但仍需市區票。先買好來回，避免回程找售票點。",
         "回市區後到城堡山：BudapestGO 查往 Dísz tér／Szentháromság tér，16 公車是候選；現場站位與方向再核對，步行上坡遇冰雪時改車。",
-        "在漁人堡拍到國會亮燈後再下山吃晚餐；遇結冰或階梯濕滑，可用 BudapestGO 查公車。"
+        "從漁人堡順走到王宮，在王宮側拍國會亮燈，再往鏈橋布達側橋頭下山；遇結冰或階梯濕滑，可用 BudapestGO 查公車。"
       ],
       "sources": [
         {
@@ -3668,8 +3668,8 @@ const TRIP_DATA = {
       "hotel": "InterContinental Budapest（布達佩斯洲際酒店）",
       "theme": "city",
       "photo": "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=1400&q=82",
-      "summary": "上午逛聖安德烈，回程在 Batthyány tér 拍國會白天正面。下午入內參觀馬提亞斯教堂、逛布達城堡，傍晚回漁人堡拍國會亮燈，再下山吃晚餐。",
-      "highlights": ["Szentendre 老城", "Batthyány tér 國會日景", "Matthias Church 入內", "Buda Castle", "Fisherman’s Bastion 等國會亮燈"],
+      "summary": "上午逛聖安德烈，回程在 Batthyány tér 拍國會白天正面。下午入內參觀馬提亞斯教堂，經漁人堡走到布達城堡王宮，傍晚在王宮側拍國會亮燈，再到鏈橋橋頭吃晚餐。",
+      "highlights": ["Szentendre 老城", "Batthyány tér 國會日景", "Matthias Church 入內", "Fisherman’s Bastion 白天走拍", "Buda Castle 王宮側拍國會亮燈"],
       "items": [
         ["08:40–09:05", "transit", "飯店 → Batthyány tér", "以 M2 過河為主，預留步行及轉 H5 月台時間", "25m"],
         ["約 09:05–10:00", "transit", "H5 → Szentendre", "車上約 40 分鐘，另留候車及到老城的步行時間", "約 55m"],
@@ -3679,22 +3679,24 @@ const TRIP_DATA = {
         ["約 13:45–14:00", "photo", "Batthyány tér", "在布達側河岸拍白天的國會大廈正面；早到可多留一點時間", "約 15m"],
         ["14:00–14:20", "transit", "前往 Buda Castle 區", "步行上城；路滑或不想走坡時，用 BudapestGO 查合適的公車與候車時間", "約 20m"],
         ["14:20–15:00", "place", "Matthias Church", "優先入內看彩繪牆、柱子與彩色玻璃；買教堂票即可，依當日公告確認開放", "40m"],
-        ["15:00–15:30", "place", "Fisherman’s Bastion", "漁人堡與聖三一廣場周邊走拍", "30m"],
-        ["15:30–16:30", "place", "Buda Castle", "含步行至王宮，拍外觀、庭院與河景", "1h"],
-        ["16:30–16:50", "transit", "返回漁人堡觀景處", "走回面向多瑙河的觀景處，預留時間找拍攝角度", "20m"],
-        ["16:50–17:35", "photo", "Fisherman’s Bastion｜國會亮燈", "約 16:50 日落，估計 17:05–17:15 亮燈，依天色而異；拍到國會亮燈後再下山", "45m"],
-        ["17:35 後", "transit", "城堡區下山", "拍完亮燈再出發；下坡路滑時用 BudapestGO 查公車", "約 30m"],
-        ["18:15 左右", "food", "晚餐｜匈牙利家常菜", "拍完再吃，依下山時間彈性順延", "約 1h"],
+        ["15:00–15:30", "place", "Fisherman’s Bastion", "漁人堡與聖三一廣場周邊走拍；在這一站完成白天的拱門構圖", "30m"],
+        ["15:30–16:35", "place", "Buda Castle", "含從漁人堡步行至王宮，拍外觀、庭院與河景", "1h05"],
+        ["16:35–17:35 左右", "photo", "Buda Castle｜王宮側拍國會亮燈", "先到薩伏依露台一帶的哈布斯堡階梯確認視線，斜拍國會與鏈橋。約 16:50 日落，估計 17:05–17:15 亮燈。若遇施工封閉或遮擋，提早下山到鏈橋北側的布達河岸等亮燈", "約 1h"],
+        ["拍完後", "transit", "王宮側下山 → 鏈橋布達側橋頭", "沿當天開放動線下山；路滑時用 BudapestGO 查公車", "約 30m"],
+        ["18:15–18:30 左右", "food", "晚餐｜匈牙利家常菜", "首選 Ildikó Konyhája（Fő utca 8，布達側橋頭），官網目前列週五營業至 20:00。若拍得晚或客滿，過鏈橋到 Retek Bistro（Nádor utca 5），目前晚餐時段 18:00–22:00，可在官網訂位。出發前確認營業時間", "約 1h"],
         ["晚餐後", "hotel", "返回 InterContinental Budapest／休息", "隔天 09:00 SIXT 取車、預計 10:00 出發", ""]
       ],
       "notes": [
         "H5 回程晚到時，保留拍白天國會與教堂入內的時間，優先縮短王宮外觀停留。",
-        "漁人堡拍完國會亮燈再下山。2/11 改從佩斯河岸與船上看夜景。"
+        "漁人堡白天走拍後直接前往王宮。傍晚在王宮側或鏈橋北側的布達河岸拍完國會亮燈再吃飯。"
       ],
       "sources": [
         {"name":"Budapest｜2027 年 2 月日出日落","url":"https://worldtimeandweather.com/sun/hungary/budapest?month=2027-02"},
         {"name":"馬提亞斯教堂｜開放與購票","url":"https://matyas-templom.hu/en/buy-tickets/"},
-        {"name":"布達佩斯市府｜建築裝飾照明規則","url":"https://njt.jog.gov.hu/jogszabaly/2012-67-SP-5Y4191"}
+        {"name":"布達佩斯市府｜建築裝飾照明規則","url":"https://njt.jog.gov.hu/jogszabaly/2012-67-SP-5Y4191"},
+        {"name":"哈布斯堡階梯｜朝國會與鏈橋的視角","url":"https://mandadb.hu/tetel/923126/Kilatas_a_Habsburglepcsorol"},
+        {"name":"Ildikó Konyhája｜菜單與營業時間","url":"https://ildiko-konyhaja.hu/index.php/"},
+        {"name":"Retek Bistro｜菜單與訂位","url":"https://retekbisztro.hu/en/retek-eng/"}
       ]
     },
     {
@@ -4009,8 +4011,8 @@ const TRIP_DATA = {
     "name": "布達城堡｜東側觀景區",
     "lat": 47.4963,
     "lng": 19.0404,
-    "direction": "在城堡面向多瑙河的觀景區，往東北拍鏈橋與佩斯河岸。",
-    "time": "原行程下午",
+    "direction": "從王宮東側往北至東北拍國會、鏈橋與河岸。到薩伏依露台一帶的哈布斯堡階梯確認視線。",
+    "time": "2/5 16:35–17:35 左右，拍國會亮燈",
     "lens": "XF16–55mm；Sigma 50–120mm拍河岸細節",
     "note": "標記為東側觀景區約略位置；施工圍籬或入口開放以現場為準。",
     "source": "https://www.budapestinfo.hu/"
@@ -4046,7 +4048,7 @@ const TRIP_DATA = {
     "lat": 47.502,
     "lng": 19.0345,
     "direction": "沿面向多瑙河的拱廊，往東至東北以石拱框住國會大廈。",
-    "time": "2/5 16:50–17:35 等國會亮燈",
+    "time": "2/5 15:00–15:30 白天走拍",
     "lens": "XF16–55mm；Sigma 50–120mm拍國會細節",
     "note": "圖釘為拱廊區域；選可合法進入的露台，部分區域可能收費。",
     "source": "https://www.budapestinfo.hu/"
@@ -4066,7 +4068,7 @@ const TRIP_DATA = {
     "direction": "從布達側河岸往東拍國會全貌，以河面作前景。",
     "time": "2/5 約 13:45–14:00 白天",
     "lens": "XF16–55mm；Sigma 50–120mm壓縮立面",
-    "note": "聖安德烈回程在此拍日景，2/5 傍晚另從漁人堡拍亮燈。",
+    "note": "聖安德烈回程在此拍日景，2/5 傍晚另從王宮側拍亮燈。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
@@ -4994,7 +4996,7 @@ TRIP_DATA.timelinePhotoRefs = {
     "返回 InterContinental Budapest／休息": [
       "ICBudapest"
     ],
-    "Fisherman’s Bastion｜國會亮燈": [
+    "Buda Castle｜王宮側拍國會亮燈": [
       "ParliamentBlue",
       "ParliamentFebruaryNight"
     ]
@@ -5628,7 +5630,7 @@ TRIP_DATA.placeGuides = {
       "Kossuth Lajos tér",
       "河岸正立面",
       "廣場雕塑",
-      "2/5 對岸 Batthyány tér 日景、漁人堡亮燈照"
+      "2/5 對岸 Batthyány tér 日景、王宮側亮燈照"
     ],
     "shop": [
       "遊客中心紀念品視開放",
@@ -5945,7 +5947,7 @@ TRIP_DATA.dayEssentials = {
       ],
       [
         "國會亮燈",
-        "傍晚回漁人堡，預估 17:05–17:15 亮燈，拍完再下山吃晚餐。"
+        "傍晚在王宮側等國會亮燈，預估 17:05–17:15；遇施工遮擋就到鏈橋北側的布達河岸拍。"
       ]
     ]
   },
