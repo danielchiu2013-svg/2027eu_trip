@@ -1,4 +1,4 @@
-const CACHE='2027eu-app-v71';
+const CACHE='2027eu-app-v72';
 const scope=self.registration.scope;
 const page=new URL('index.html',scope).href;
 const data=new URL('trip-data.js',scope).href;
