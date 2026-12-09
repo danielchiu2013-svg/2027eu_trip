@@ -707,17 +707,17 @@ initGuide();renderDayTabs();renderTransportGuide();renderDays();renderPlaces();r
    if(!reg){say('正在準備離線功能…');return}
    busy=true;last=Date.now();say('正在同步…');
    try{
-     await reg.update().catch(()=>{});
+     reg.update().catch(()=>{});
      const worker=navigator.serviceWorker.controller||reg.active;
      if(!worker){say('首次下載中…');return}
      const result=await new Promise((resolve,reject)=>{
-       const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(new Error('timeout'))},15000);
+       const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(new Error('timeout'))},25000);
        channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};
        worker.postMessage({type:'CHECK_TRIP_UPDATE'},[channel.port2]);
      });
      if(result.changed){reload();return}
-     say(result.ok?'已同步 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'連線不穩 · 保留離線資料');
-   }catch{say('暫時無法同步 · 保留離線資料')}
+     say(result.ok?'已同步 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'暫時無法下載更新 · 使用已下載行程');
+   }catch{say('更新未回應 · 使用已下載行程')}
    finally{busy=false}
  }
  button.addEventListener('click',()=>refresh(true));
