@@ -137,7 +137,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
 </header>
 <main>
   <div class="sticky-tools"><div class="tabs" id="tabs">
-    <button data-view="overview" class="active">總覽</button><button data-view="days">每日</button><button data-view="places">景點</button><button data-view="photo-map">攝影機位</button><button data-view="logistics">交通／住宿</button><button data-view="guide">文化／遊記</button><button data-view="street-view">實景導覽</button><button data-view="checklist">清單</button>
+    <button data-view="overview" class="active">總覽</button><button data-view="days">每日</button><button data-view="places">景點</button><button data-view="photo-map">攝影機位</button><button data-view="logistics">交通／住宿</button><button data-view="guide">文化／遊記</button><button data-view="checklist">清單</button>
   </div><nav id="dayTabs" class="day-tabs" aria-label="每日日期分頁" hidden></nav></div>
 
   <section id="overview" class="view">
@@ -193,6 +193,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
     <div id="photoSpotList" class="photo-spot-grid"></div>
   </section>
 
+  <template id="street-view-template">
   <section id="street-view" class="view hidden" aria-label="實景導覽">
 <div class="section-title">360° 實景導覽</div>
 <div class="card summary"><p>依每日移動順序預習車站、轉乘、飯店、停車場及步行地標。待校準街景可手動預覽，不代表已確認入口。導覽與攝影機位獨立。</p>
@@ -202,6 +203,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
 <div id="svFrameBox"></div>
 <div class="place-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="photo-link" id="svPrev" type="button">上一站</button><button class="photo-link" id="svNext" type="button">下一站</button><a id="svMap" target="_blank" rel="noopener">地圖</a><a id="svExternal" target="_blank" rel="noopener">外部街景</a><a id="svNav" target="_blank" rel="noopener">導航</a></div>
 <button class="photo-link" id="svLocate" type="button">我的位置</button><p id="svDistance" role="status"></p></div></section>
+  </template>
 
   <section id="guide" class="view hidden" aria-label="文化語言與遊記參考">
     <div class="section-title">文化／語言與遊記參考</div>
@@ -230,7 +232,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
   <footer>資料與介面分離：行程只需修改 trip-data.js。外部圖片不需要放入 Repository 圖片資料夾。</footer>
 </main>
 <div class="bottom-nav"><div class="inner"><button data-goto="overview" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>總覽</span></button><button data-goto="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m4 4h3m-7 4h3"/></svg><span>每日</span></button><button data-goto="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg><span>景點</span></button><button data-goto="photo-map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg><span>攝影機位</span></button><button data-goto="logistics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>更多</span></button></div></div>
-<script src="trip-data.js?v=oebb-lounge-20261210"></script>
+<script src="trip-data.js?v=place-guides-20261210"></script>
 <script>
 const D=TRIP_DATA;
 const $=s=>document.querySelector(s);
@@ -439,6 +441,9 @@ function photoCredit(photo){
   const license=photo.license?' · <a href="'+esc(photo.licenseUrl)+'" target="_blank" rel="noopener">'+esc(photo.license)+'</a>':'';
   return '<small class="photo-credit">'+esc(photo.credit)+license+'</small>';
 }
+function timelinePlaceKeys(title){
+  return Object.entries(dailyPhotoAliases).filter(([,aliases])=>aliases.some(alias=>title.includes(alias))).map(([key])=>key);
+}
 function timelinePhotoPlaces(d,x){
   const refs=D.timelinePhotoRefs?.[d.date]?.[x[2]];
   if(refs)return refs.map(key=>D.timelinePhotoCatalog?.[key]||extraDailyPhotos[key]||D.places.find(p=>p.key===key)).filter(Boolean);
@@ -447,7 +452,7 @@ function timelinePhotoPlaces(d,x){
   if(d.date==='2/6'&&x[1]==='hotel'&&x[2].includes('Hotel Panorama'))return [D.places.find(p=>p.key==='Strbske')];
   if(d.date==='2/7'&&x[1]==='hotel'&&x[2].includes('早餐、退房與裝車'))return [D.places.find(p=>p.key==='Strbske')];
   if(!['place','photo','cruise','adventure'].includes(x[1]))return [];
-  return Object.entries(dailyPhotoAliases).filter(([key,aliases])=>aliases.some(alias=>x[2].includes(alias))).map(([key])=>extraDailyPhotos[key]||D.places.find(p=>p.key===key)).filter(Boolean);
+  return timelinePlaceKeys(x[2]).map(key=>extraDailyPhotos[key]||D.places.find(p=>p.key===key)).filter(Boolean);
 }
 function renderTimelinePhotos(d,x){
   const places=timelinePhotoPlaces(d,x);if(!places.length)return '';
@@ -463,9 +468,28 @@ function renderTimelinePhotos(d,x){
 }
 $('#dayList').addEventListener('error',e=>{if(e.target.matches('.timeline-photo img'))e.target.closest('figure').classList.add('photo-unavailable')},true);
 
+const dailyMapStops={
+  'Batthyány tér':['Batthyány tér 河岸','Batthyány tér Duna-part, Budapest'],
+  'Buda Castle｜王宮側拍國會亮燈':['薩伏依露台','Savoyai terasz, Budavári Palota, Budapest'],
+  'Spišský hrad（斯皮什城堡）｜山下遠拍':['山下遠拍停車點','Mestský úrad, Mariánske námestie 37, Spišské Podhradie, Slovakia'],
+  'Gubałówka':['Gubałówka 山下站','PKL Gubałówka dolna stacja, Na Gubałówkę 4, Zakopane'],
+  'Kasprowy Wierch':['Kuźnice 纜車下站','Kolej linowa Kasprowy Wierch, Kuźnice, Zakopane'],
+  'Grodzka Street → 聖母聖殿售票處':['聖母聖殿','St. Mary’s Basilica, Kraków'],
+  '前往 Legenda Dock 7／報到':['Legenda Dock 7','Legenda Dock 7, Jane Haining rakpart, Budapest']
+};
+function renderTimelineMaps(x){
+  const [,type,title]=x;
+  const stop=dailyMapStops[title];
+  if(!stop&&!['place','photo','cruise'].includes(type))return '';
+  const places=stop
+    ? [{name:stop[0],map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop[1])}]
+    : timelinePlaceKeys(title).map(key=>D.places.find(p=>p.key===key)).filter(p=>p?.map);
+  if(!places.length)return '';
+  return '<div class="place-actions timeline-map-links">'+places.map(p=>`<a class="map" href="${esc(p.map)}" target="_blank" rel="noopener">${esc(p.name)}地圖 ↗</a>`).join('')+'</div>';
+}
 function renderTimelineItem(d,x){
   const key=timelineKey(d,x);
-  return `<details class="item timeline-item" data-timeline-key="${esc(key)}"${collapsedTimeline.has(key)?'':' open'}><summary><span class="time">${esc(x[0])}</span><span class="itype">${esc(localizeAttractions(x[2]))}<span class="badge">${esc(typeLabel(x[1]))}</span>${x[4]?`<span class="duration">${esc(x[4])}</span>`:''}</span><span class="timeline-toggle"><span class="when-open">收合 ▴</span><span class="when-closed">展開 ▾</span></span></summary><div class="detail">${esc(x[3])}</div>${renderTimelinePhotos(d,x)}</details>`;
+  return `<details class="item timeline-item" data-timeline-key="${esc(key)}"${collapsedTimeline.has(key)?'':' open'}><summary><span class="time">${esc(x[0])}</span><span class="itype">${esc(localizeAttractions(x[2]))}<span class="badge">${esc(typeLabel(x[1]))}</span>${x[4]?`<span class="duration">${esc(x[4])}</span>`:''}</span><span class="timeline-toggle"><span class="when-open">收合 ▴</span><span class="when-closed">展開 ▾</span></span></summary><div class="detail">${esc(x[3])}${renderTimelineMaps(x)}</div>${renderTimelinePhotos(d,x)}</details>`;
 }
 function renderOverviewDayLinks(){
   document.querySelectorAll('[data-overview-dates]').forEach(el=>{
@@ -503,7 +527,7 @@ function renderDays(q=''){
 function renderPlaceGuide(p){
  const g=D.placeGuides?.[p.key];if(!g)return '';
  const section=(title,items)=>`<h4>${title}</h4><ul>${items.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`;
- return `<details class="place-guide"><summary>景點攻略 · 必看／商店／美食</summary><div class="place-guide-body"><h4>景點介紹</h4><p>${esc(g.intro)}</p>${section('必看與順路景點',g.see)}${section('特色商店與伴手禮',g.shop)}${section('美食與餐飲候選',g.food)}<h4>本次行程與冬季提醒</h4><p class="place-guide-tip">${esc(g.tip)}</p><p class="place-guide-note">商店與餐飲為候選，不代表已預約；2027 年實際營業、菜單及票價出發前核對。</p><div class="guide-links">${g.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">旅遊／官方參考 ${i+1} ↗</a>`).join('')}</div></div></details>`;
+ return `<details class="place-guide"><summary>景點攻略 · 走法／拍照／美食</summary><div class="place-guide-body"><h4>景點介紹</h4><p>${esc(g.intro)}</p>${section('必看與順路景點',g.see)}<h4>這趟怎麼逛</h4><p>${esc(g.visit)}</p><h4>拍照角度</h4><p>${esc(g.photo)}</p>${section('特色商店與伴手禮',g.shop)}${section('美食與餐飲候選',g.food)}<h4>本次行程與冬季提醒</h4><p class="place-guide-tip">${esc(g.tip)}</p><p class="place-guide-note">商店與餐飲為候選，不代表已預約；2027 年實際營業、菜單及票價出發前核對。</p><div class="guide-links">${g.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">旅遊／官方參考 ${i+1} ↗</a>`).join('')}</div></div></details>`;
 }
 function renderPlaces(q=''){
   const needle=q.trim().toLowerCase();
@@ -642,7 +666,8 @@ function routeHash(){
   if(hash.startsWith('photo-')){const id=hash.slice(6);if(photoSpots.some(s=>s.id===id)){openPhotoMap({id});return}}
   if(/^day-\d+$/.test(hash)){openDay(Number(hash.slice(4)));return}
   if(hash==='days'){selectedDay=0;$('#daySearch').value='';renderDays();go('days',true,false);return}
-  if(['overview','places','logistics','guide','checklist','street-view'].includes(hash))go(hash,true,false);
+  if(hash==='street-view'){go('overview');return}
+  if(['overview','places','logistics','guide','checklist'].includes(hash))go(hash,true,false);
 }
 initPhotoFilters();renderPhotoSpots();
 ['photoCity','photoDate','photoSearch'].forEach(id=>$('#'+id).addEventListener(id==='photoSearch'?'input':'change',()=>{
@@ -787,6 +812,7 @@ initGuide();renderDayTabs();renderTransportGuide();renderDays();renderPlaces();r
 (function(){
  const key="__MAPS_EMBED_KEY__", validKey=/^AIza[A-Za-z0-9_-]+$/.test(key);
  const dates=document.getElementById('svDate'), stops=document.getElementById('svStop'), frame=document.getElementById('svFrameBox'), note=document.getElementById('svNote'), distance=document.getElementById('svDistance');
+ if(!dates)return;
  const storeKey='trip-street-calibration-v1', personalKey='trip-street-personal-maps-key';
  let saved={},list=[],serial=0,apiPromise=null,apiKeyUsed='',dispose=()=>{},opened=false;
  try{const x=JSON.parse(localStorage.getItem(storeKey)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))saved=x}catch{}
