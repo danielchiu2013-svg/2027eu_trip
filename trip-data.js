@@ -1492,9 +1492,9 @@ const TRIP_DATA = {
       "steps": [
         "08:30 航班預定抵達 VIE；先完成下機、護照查驗、領行李及海關。約 09:30–10:15 到機場火車站為規劃估計，遇排隊或航班延誤須順延。",
         "機場 → Wien Hbf：跟著火車／ÖBB 指標到 Flughafen Wien Bahnhof，搭直達 Wien Hbf 的 Railjet／IC，車程約 15 分鐘，通常每半小時一班。此已購票截圖從 Wien Hbf 起，機場段票券另行確認／購買；不要把 CAT 替代巴士當成到中央車站的火車。2026–2027 工程期間，機場至中央車站的 Railjet／IC 仍有服務，出發前再查班次。",
-        "到 Wien Hbf 後留在站內午餐／休息；三件大行李可找美食區邊角座位，或買方便食用的外帶餐帶上火車。13:10 左右確認出發月台、車廂及座位，預留搬行李時間。",
+        "到 Wien Hbf 後先吃午餐，12:10 起憑三人的 RJX 63 商務艙車票及訂位資料使用 ÖBB Lounge。13:10 左右前往月台，確認車廂及座位並預留搬行李時間。",
         "ÖBB RJX 63 三人車票已購：2027/2/4（四）13:40 Wien Hbf → 16:29 Budapest-Keleti，車程 2 小時 49 分鐘；使用者已更正確認 13:40，時間均為當地時間。",
-        "截圖的「Wien Hbf (Bahnsteige 3–12)」是車站月台區域，並非已指定的出發月台。實際月台、車廂、座位與 Business 艙等以完整票券、ÖBB App 及當日看板核對；本截圖未顯示艙等及座號。",
+        "截圖的「Wien Hbf (Bahnsteige 3–12)」是車站月台區域，並非已指定的出發月台。三人的商務艙已確認。實際月台、車廂與座號以完整票券、ÖBB App 及當日看板核對。",
         "16:29 抵達 Budapest-Keleti 後，三人三件 29 吋大箱以搭合規計程車到 InterContinental Budapest 為主，叫車前確認行李容量；含下車、叫車及週四下班時段交通約留 30–60 分鐘，規劃 17:00–17:30 抵達飯店，依實際路況調整。公共運輸備案：M2 往 Déli pályaudvar 至 Deák Ferenc tér，再步行到飯店；依 BudapestGO 查當日路線及無階梯通道。",
         "舊 FlixBus 車票曾已購；目前僅確認改搭火車，尚未確認巴士已取消或退款，請至管理訂單核對並處理。飯店入住與晚餐依實際抵達順延，河岸散步保留選擇性。"
       ],
@@ -3435,7 +3435,7 @@ const TRIP_DATA = {
       "group": "車票／交通預約",
       "date": "2/4（四）13:40–16:29",
       "status": "已購票",
-      "detail": "使用者票券截圖及更正確認：2027/2/4 13:40 Wien Hbf → 16:29 Budapest-Keleti，RJX 63，3 人，2h49（當地時間）。機場至 Wien Hbf 的票另行核對／購買；艙等、車廂及座位以完整票券為準，截圖未顯示。13:10 左右確認出發月台。抵達後搭可容納三件大行李的合規計程車到 InterContinental Budapest。",
+      "detail": "使用者票券截圖及更正確認：2027/2/4 13:40 Wien Hbf → 16:29 Budapest-Keleti，RJX 63，3 人，2h49（當地時間）。機場至 Wien Hbf 的票另行核對／購買；三人搭商務艙，車廂及座位依完整票券；12:10 起可進 Wien Hbf 的 ÖBB Lounge，13:10 左右前往出發月台。抵達後搭可容納三件大行李的合規計程車到 InterContinental Budapest。",
       "url": "https://www.oebb.at/en/"
     },
     {
@@ -3586,13 +3586,14 @@ const TRIP_DATA = {
       "hotel": "InterContinental Budapest（布達佩斯洲際酒店）",
       "theme": "train",
       "photo": "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1400&q=82",
-      "summary": "ÖBB RJX 63 三人車票已購：13:40 Wien Hbf → 16:29 Budapest-Keleti。機場先搭車到中央車站，站內午餐後前往 Budapest，約 17:00–17:30 到飯店為估計。",
+      "summary": "ÖBB RJX 63 三人商務艙：13:40 Wien Hbf → 16:29 Budapest-Keleti。到中央車站先吃午餐，12:10–13:10 在 ÖBB Lounge 休息，約 17:00–17:30 到飯店為估計。",
       "highlights": [
         "08:30 VIE",
-        "RJX 63 已購票 · 3 人",
+        "RJX 63 商務艙 · 3 人",
         "13:40 Wien Hbf",
         "16:29 Keleti",
         "中央車站午餐",
+        "12:10–13:10 ÖBB Lounge",
         "入住／休息"
       ],
       "items": [
@@ -3611,11 +3612,18 @@ const TRIP_DATA = {
           "車程約 15m"
         ],
         [
-          "到站後–13:10",
+          "到站後–12:10 左右",
           "food",
           "Wien Hbf 站內午餐／休息",
           "找可放大行李的美食區座位，或買外帶餐上車吃；不要為逛市區壓縮候車時間",
           "依抵達時間"
+        ],
+        [
+          "12:10–13:10",
+          "rest",
+          "Wien Hbf｜ÖBB Lounge 貴賓室",
+          "商務艙可從發車前 90 分鐘入場，出示三人的車票與商務艙訂位資料。先在站內吃午餐，進貴賓室休息、充電，享用飲料與點心；若到站較晚，縮短停留。",
+          "約 1h"
         ],
         [
           "13:10–13:40",
@@ -3628,7 +3636,7 @@ const TRIP_DATA = {
           "13:40–16:29",
           "train",
           "Wien Hbf → Budapest-Keleti｜ÖBB RJX 63 已購票",
-          "2027/2/4，3 位乘客，當地時間；使用者已確認 13:40，Business 艙等及座號依完整票券核對",
+          "2027/2/4，3 位乘客，當地時間；三人搭商務艙，依完整票券核對車廂與座號",
           "2h49"
         ],
         [
@@ -3652,6 +3660,9 @@ const TRIP_DATA = {
           "就近吃晚餐，體力許可再看 Danube／Chain Bridge 夜景；2/11 遊船安排另見每日行程",
           ""
         ]
+      ],
+      "sources": [
+        {"name":"ÖBB｜貴賓室入場與服務","url":"https://www.oebb.at/en/reiseplanung-services/am-bahnhof/lounges"}
       ],
       "notes": [
         "08:30 落地到 13:40 發車共有 5 小時 10 分鐘。入境或航班延誤時先直達 Wien Hbf，站內午餐可改外帶。",
