@@ -232,7 +232,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
   <footer>資料與介面分離：行程只需修改 trip-data.js。外部圖片不需要放入 Repository 圖片資料夾。</footer>
 </main>
 <div class="bottom-nav"><div class="inner"><button data-goto="overview" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>總覽</span></button><button data-goto="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m4 4h3m-7 4h3"/></svg><span>每日</span></button><button data-goto="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg><span>景點</span></button><button data-goto="photo-map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg><span>攝影機位</span></button><button data-goto="logistics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>更多</span></button></div></div>
-<script src="trip-data.js?v=place-guides-20261210"></script>
+<script src="trip-data.js?v=daily-maps-20261210"></script>
 <script>
 const D=TRIP_DATA;
 const $=s=>document.querySelector(s);
@@ -468,28 +468,25 @@ function renderTimelinePhotos(d,x){
 }
 $('#dayList').addEventListener('error',e=>{if(e.target.matches('.timeline-photo img'))e.target.closest('figure').classList.add('photo-unavailable')},true);
 
-const dailyMapStops={
-  'Batthyány tér':['Batthyány tér 河岸','Batthyány tér Duna-part, Budapest'],
-  'Buda Castle｜王宮側拍國會亮燈':['薩伏依露台','Savoyai terasz, Budavári Palota, Budapest'],
-  'Spišský hrad（斯皮什城堡）｜山下遠拍':['山下遠拍停車點','Mestský úrad, Mariánske námestie 37, Spišské Podhradie, Slovakia'],
-  'Gubałówka':['Gubałówka 山下站','PKL Gubałówka dolna stacja, Na Gubałówkę 4, Zakopane'],
-  'Kasprowy Wierch':['Kuźnice 纜車下站','Kolej linowa Kasprowy Wierch, Kuźnice, Zakopane'],
-  'Grodzka Street → 聖母聖殿售票處':['聖母聖殿','St. Mary’s Basilica, Kraków'],
-  '前往 Legenda Dock 7／報到':['Legenda Dock 7','Legenda Dock 7, Jane Haining rakpart, Budapest']
-};
-function renderTimelineMaps(x){
+function renderTimelineMaps(d,x){
   const [,type,title]=x;
-  const stop=dailyMapStops[title];
-  if(!stop&&!['place','photo','cruise'].includes(type))return '';
-  const places=stop
-    ? [{name:stop[0],map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop[1])}]
-    : timelinePlaceKeys(title).map(key=>D.places.find(p=>p.key===key)).filter(p=>p?.map);
+  const keys=D.dailyMapStops?.[d.date]?.[title];
+  const places=keys
+    ? keys.map(key=>{
+        const [name,query]=D.mapPoints[key];
+        return {name,map:query?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query):null};
+      })
+    : ['place','photo','cruise'].includes(type)
+      ? timelinePlaceKeys(title).map(key=>D.places.find(p=>p.key===key)).filter(p=>p?.map)
+      : [];
   if(!places.length)return '';
-  return '<div class="place-actions timeline-map-links">'+places.map(p=>`<a class="map" href="${esc(p.map)}" target="_blank" rel="noopener">${esc(p.name)}地圖 ↗</a>`).join('')+'</div>';
+  return '<div class="place-actions timeline-map-links">'+places.map(p=>p.map
+    ? `<a class="map" href="${esc(p.map)}" target="_blank" rel="noopener">${esc(p.name)} · 地圖 ↗</a>`
+    : `<span class="muted">${esc(p.name)}</span>`).join('')+'</div>';
 }
 function renderTimelineItem(d,x){
   const key=timelineKey(d,x);
-  return `<details class="item timeline-item" data-timeline-key="${esc(key)}"${collapsedTimeline.has(key)?'':' open'}><summary><span class="time">${esc(x[0])}</span><span class="itype">${esc(localizeAttractions(x[2]))}<span class="badge">${esc(typeLabel(x[1]))}</span>${x[4]?`<span class="duration">${esc(x[4])}</span>`:''}</span><span class="timeline-toggle"><span class="when-open">收合 ▴</span><span class="when-closed">展開 ▾</span></span></summary><div class="detail">${esc(x[3])}${renderTimelineMaps(x)}</div>${renderTimelinePhotos(d,x)}</details>`;
+  return `<details class="item timeline-item" data-timeline-key="${esc(key)}"${collapsedTimeline.has(key)?'':' open'}><summary><span class="time">${esc(x[0])}</span><span class="itype">${esc(localizeAttractions(x[2]))}<span class="badge">${esc(typeLabel(x[1]))}</span>${x[4]?`<span class="duration">${esc(x[4])}</span>`:''}</span><span class="timeline-toggle"><span class="when-open">收合 ▴</span><span class="when-closed">展開 ▾</span></span></summary><div class="detail">${esc(x[3])}${renderTimelineMaps(d,x)}</div>${renderTimelinePhotos(d,x)}</details>`;
 }
 function renderOverviewDayLinks(){
   document.querySelectorAll('[data-overview-dates]').forEach(el=>{

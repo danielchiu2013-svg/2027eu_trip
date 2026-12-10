@@ -6201,3 +6201,170 @@ TRIP_DATA.dayEssentials = {
     ]
   }
 };
+
+TRIP_DATA.mapPoints = {
+  tpe: ["桃園機場","Taiwan Taoyuan International Airport, Taiwan"],
+  sin: ["新加坡樟宜機場","Singapore Changi Airport"],
+  vie: ["維也納機場","Vienna International Airport, Schwechat, Austria"],
+  vieRail: ["維也納機場火車站","Flughafen Wien Bahnhof, Schwechat, Austria"],
+  wien: ["維也納中央車站","Wien Hauptbahnhof, Am Hauptbahnhof 1, Vienna, Austria"],
+  lounge: ["ÖBB Lounge 貴賓室","ÖBB Lounge Wien Hauptbahnhof, Am Hauptbahnhof 1, Vienna, Austria"],
+  keleti: ["布達佩斯 Keleti 車站","Budapest Keleti pályaudvar, Baross tér, Budapest, Hungary"],
+  budHotel: ["布達佩斯洲際酒店","InterContinental Budapest, Apáczai Csere János utca 12-14, Budapest"],
+  bridgeBuda: ["鏈橋布達側橋頭","Clark Ádám tér, Budapest, Hungary"],
+  bridgePest: ["鏈橋佩斯側橋頭","Széchenyi István tér, Budapest, Hungary"],
+  bank: ["Batthyány tér 河岸","Batthyány tér Duna-part, Budapest"],
+  h5Buda: ["Batthyány tér H5 車站","Batthyány tér H5 HÉV station, Budapest, Hungary"],
+  h5Town: ["聖安德烈 H5 車站","Szentendre HÉV állomás, Szentendre, Hungary"],
+  town: ["聖安德烈主廣場","Fő tér, Szentendre, Hungary"],
+  palace: ["布達城堡王宮","Budavári Palota, Szent György tér, Budapest"],
+  savoy: ["薩伏依露台","Savoyai terasz, Budavári Palota, Budapest"],
+  mathias: ["馬提亞斯教堂","Mátyás-templom, Szentháromság tér, Budapest"],
+  ildiko: ["Ildikó Konyhája","Ildikó Konyhája, Fő utca 8, Budapest"],
+  retek: ["Retek Bistro","Retek Bistro, Nádor utca 5, Budapest"],
+  rent: ["SIXT 鏈橋取車門市","SIXT Budapest Chain Bridge, Apáczai Csere János utca 12-14, Budapest"],
+  m3: ["M3 東向休息站","M3GÁLLÓ RESTAURANT Vásárosnamény felé, Gelej, Hungary"],
+  shell: ["休息站 Shell 加油站","Shell Geleji pihenő M3 Vásárosnamény felé, Gelej, Hungary"],
+  kosice: ["Košice Aupark 停車","Aupark Košice, Námestie osloboditeľov, Košice, Slovakia"],
+  kosiceCenter: ["科希策主教座堂","St Elisabeth Cathedral, Košice, Slovakia"],
+  spis: ["斯皮什城堡山下遠拍停車點","Mestský úrad, Mariánske námestie 37, Spišské Podhradie, Slovakia"],
+  poprad: ["Poprad","Poprad, Slovakia"],
+  lake: ["Štrbské Pleso 湖區","Štrbské Pleso, Slovakia"],
+  panorama: ["Hotel Panorama","Hotel Panorama Resort, Štrbské Pleso, Slovakia"],
+  chapel: ["Jaszczurówka 木造教堂","Kaplica Najświętszego Serca Jezusa w Jaszczurówce, Zakopane, Poland"],
+  cristina: ["Aparthotel Cristina","Aparthotel Cristina, Plac Niepodległości 7, Zakopane, Poland"],
+  krupowki: ["Krupówki 商店街","Krupówki, Zakopane, Poland"],
+  gubalowka: ["Gubałówka 纜車下站","PKL Gubałówka dolna stacja, Na Gubałówkę 4, Zakopane, Poland"],
+  kuznice: ["Kuźnice 纜車下站","PKL Kasprowy Wierch dolna stacja, Kuźnice 14, Zakopane, Poland"],
+  kasprowy: ["Kasprowy Wierch 山頂","Kasprowy Wierch, Poland"],
+  krakHotel: ["Holiday Inn Krakow City Centre","Holiday Inn Krakow City Centre, Wielopole 4, Kraków"],
+  wawel: ["瓦維爾城堡","Wawel Royal Castle, Wawel 5, Kraków, Poland"],
+  grodzka: ["Grodzka 街","Grodzka, Kraków, Poland"],
+  maryTickets: ["聖母聖殿售票處","Plac Mariacki 7, Kraków, Poland"],
+  marketKrak: ["克拉科夫中央集市廣場","Rynek Główny, Kraków, Poland"],
+  rentBack: ["SIXT Keleti 還車門市","SIXT Budapest Keleti Train Station, Baross tér 7-8, Budapest"],
+  apartment: ["布達佩斯公寓，依訂房地址導航"],
+  snow: ["雪地摩托集合點待業者確認"],
+  marketBud: ["中央市場","Nagy Vásárcsarnok, Vámház körút 1-3, Budapest"],
+  dock: ["Legenda Dock 7","Legenda Dock 7, Jane Haining rakpart, Budapest"],
+  vieHotel: ["維也納洲際酒店","InterContinental Vienna, Johannesgasse 28, Vienna"],
+  schonStation: ["Schönbrunn U4 車站","U-Bahn Station Schönbrunn, Vienna, Austria"],
+  schon: ["熊布朗宮","Schloss Schönbrunn, Schönbrunner Schloßstraße 47, Vienna"],
+  belvedere: ["美景宮上宮","Oberes Belvedere, Prinz-Eugen-Straße 27, Vienna, Austria"],
+  hofburg: ["霍夫堡","Hofburg, Michaelerplatz, Vienna, Austria"]
+};
+TRIP_DATA.dailyMapStops = {
+  "2/3": {
+    "TR867": ["tpe","sin"],
+    "抵達樟宜機場": ["sin"],
+    "轉機整理": ["sin"],
+    "休息／前往候機區": ["sin"],
+    "TR60": ["sin","vie"]
+  },
+  "2/4": {
+    "抵達 Vienna VIE／入境領行李": ["vie"],
+    "Flughafen Wien Bahnhof → Wien Hbf": ["vieRail","wien"],
+    "Wien Hbf 站內午餐／休息": ["wien"],
+    "Wien Hbf｜ÖBB Lounge 貴賓室": ["lounge"],
+    "確認月台／車廂／準備上車": ["wien"],
+    "Wien Hbf → Budapest-Keleti｜ÖBB RJX 63 已購票": ["wien","keleti"],
+    "Budapest-Keleti → InterContinental Budapest（布達佩斯洲際酒店）": ["keleti","budHotel"],
+    "入住／休息／補水": ["budHotel"],
+    "晚餐／河岸散步（選擇性）": ["budHotel","bridgePest"]
+  },
+  "2/5": {
+    "飯店 → Batthyány tér": ["budHotel","h5Buda"],
+    "H5 → Szentendre": ["h5Town"],
+    "Szentendre 老城": ["town"],
+    "午餐｜匈牙利家常菜": ["town"],
+    "Szentendre → Batthyány tér": ["h5Town","h5Buda"],
+    "Batthyány tér": ["bank"],
+    "前往 Buda Castle 區": ["mathias"],
+    "Buda Castle": ["palace"],
+    "Buda Castle｜王宮側拍國會亮燈": ["savoy","bridgeBuda"],
+    "王宮側下山 → 鏈橋布達側橋頭": ["bridgeBuda"],
+    "晚餐｜匈牙利家常菜": ["ildiko","retek"],
+    "返回 InterContinental Budapest／休息": ["budHotel"]
+  },
+  "2/6": {
+    "SIXT Budapest Chain Bridge 取車｜已預訂": ["rent"],
+    "Budapest → Geleji pihenő": ["m3"],
+    "M3GÁLLÓ RESTAURANT Vásárosnamény felé": ["m3","shell"],
+    "Geleji pihenő → Košice": ["kosice"],
+    "Košice 午餐／休息": ["kosice","kosiceCenter"],
+    "Košice → Spišské Podhradie": ["spis"],
+    "Spišský hrad（斯皮什城堡）｜山下遠拍": ["spis"],
+    "Spišské Podhradie → Poprad": ["poprad"],
+    "Poprad → Štrbské Pleso": ["lake","panorama"],
+    "Hotel Panorama（全景酒店）": ["panorama"]
+  },
+  "2/7": {
+    "早餐、退房與裝車": ["panorama"],
+    "Štrbské Pleso → Zakopane": ["chapel"],
+    "午餐｜波蘭高塔特拉料理": ["krupowki"],
+    "停車／前往 Gubałówka 下站": ["gubalowka"],
+    "Gubałówka": ["gubalowka"],
+    "Krupówki": ["krupowki"],
+    "前往 Aparthotel Cristina（克莉絲蒂娜公寓酒店）": ["cristina"],
+    "入住、與朋友會合／晚餐": ["cristina"]
+  },
+  "2/8": {
+    "飯店 → Kuźnice": ["cristina","kuznice"],
+    "報到／候車": ["kuznice"],
+    "Kasprowy Wierch": ["kuznice","kasprowy"],
+    "下山並返回 Zakopane": ["kuznice","cristina"],
+    "午餐｜波蘭高塔特拉料理": ["krupowki"],
+    "前往 Snowmobile 集合點": ["snow"],
+    "報到／裝備／安全說明": ["snow"],
+    "Snowmobile": ["snow"],
+    "晚餐｜波蘭山地料理": ["krupowki"]
+  },
+  "2/9": {
+    "Zakopane → Kraków": ["cristina","krakHotel"],
+    "飯店停車／寄放行李": ["krakHotel"],
+    "簡單午餐＋步行至 Wawel": ["wawel"],
+    "Wawel Castle｜State Rooms": ["wawel"],
+    "Grodzka Street → 聖母聖殿售票處": ["grodzka","maryTickets"],
+    "晚餐｜克拉科夫經典菜": ["marketKrak"],
+    "Kraków Old Town 夜景 → 步行回飯店": ["marketKrak","krakHotel"]
+  },
+  "2/10": {
+    "Kraków → Slovakia 路段": ["krakHotel"],
+    "繼續前往 Budapest": ["rentBack"],
+    "SIXT Budapest Keleti Train Station 還車準備": ["rentBack"],
+    "Sleek premium Aprqtment with Park（附停車位的時尚高級公寓）": ["apartment"]
+  },
+  "2/11": {
+    "前往 Central Market Hall": ["marketBud"],
+    "佩斯河岸散步 → Chain Bridge": ["bridgePest"],
+    "Chain Bridge＋Danube": ["bridgePest"],
+    "前往 Legenda Dock 7／報到": ["dock"],
+    "多瑙河夜景遊船｜Danube Legend（首選、待購票）": ["dock"]
+  },
+  "2/12": {
+    "退房並前往 Budapest-Keleti": ["apartment","keleti"],
+    "Budapest → Wien Hbf": ["keleti","wien"],
+    "Wien Hbf → InterContinental Vienna（維也納洲際酒店）": ["wien","vieHotel"],
+    "寄放行李／午餐／休息": ["vieHotel"],
+    "晚餐／返回飯店": ["vieHotel"]
+  },
+  "2/13": {
+    "飯店 → Schönbrunn": ["vieHotel","schonStation"],
+    "Schönbrunn Palace": ["schon"],
+    "前往 Belvedere": ["belvedere"],
+    "Belvedere Palace": ["belvedere"],
+    "前往 Hofburg": ["hofburg"],
+    "Hofburg 外觀與廣場": ["hofburg"]
+  },
+  "2/14": {
+    "起床、退房與行李確認": ["vieHotel"],
+    "預約車：飯店 → VIE": ["vieHotel","vie"],
+    "報到／托運／安檢／出境": ["vie"],
+    "TR61": ["vie","sin"]
+  },
+  "2/15": {
+    "抵達 Singapore SIN": ["sin"],
+    "TR874": ["sin","tpe"],
+    "抵達桃園 TPE": ["tpe"]
+  }
+};
