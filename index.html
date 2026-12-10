@@ -232,7 +232,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
   <footer>資料與介面分離：行程只需修改 trip-data.js。外部圖片不需要放入 Repository 圖片資料夾。</footer>
 </main>
 <div class="bottom-nav"><div class="inner"><button data-goto="overview" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>總覽</span></button><button data-goto="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m4 4h3m-7 4h3"/></svg><span>每日</span></button><button data-goto="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg><span>景點</span></button><button data-goto="photo-map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg><span>攝影機位</span></button><button data-goto="logistics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>更多</span></button></div></div>
-<script src="trip-data.js?v=daily-maps-20261210"></script>
+<script src="trip-data.js?v=place-links-20261210"></script>
 <script>
 const D=TRIP_DATA;
 const $=s=>document.querySelector(s);
@@ -484,9 +484,21 @@ function renderTimelineMaps(d,x){
     ? `<a class="map" href="${esc(p.map)}" target="_blank" rel="noopener">${esc(p.name)} · 地圖 ↗</a>`
     : `<span class="muted">${esc(p.name)}</span>`).join('')+'</div>';
 }
+function renderTimelinePlaceLinks(d,x){
+  const [,type,title]=x;
+  let keys;
+  if(d.date==='2/6'&&title==='Košice 午餐／休息')keys=['Kosice'];
+  else if(d.date==='2/6'&&type==='hotel'&&title.includes('Hotel Panorama'))keys=['Strbske'];
+  else if(['place','photo','cruise','adventure'].includes(type)){
+    keys=title.startsWith('Spišský hrad')?['SpisCastle']:timelinePlaceKeys(title);
+    if(keys.includes('Grodzka'))keys.push('StMary');
+  }else return '';
+  const places=keys.map(key=>D.places.find(p=>p.key===key)).filter(Boolean);
+  return places.length?'<div class="place-actions">'+places.map(p=>`<a href="#place-${esc(encodeURIComponent(p.key))}">${places.length>1?esc(p.name)+' · ':''}景點詳情 ↗</a>`).join('')+'</div>':'';
+}
 function renderTimelineItem(d,x){
   const key=timelineKey(d,x);
-  return `<details class="item timeline-item" data-timeline-key="${esc(key)}"${collapsedTimeline.has(key)?'':' open'}><summary><span class="time">${esc(x[0])}</span><span class="itype">${esc(localizeAttractions(x[2]))}<span class="badge">${esc(typeLabel(x[1]))}</span>${x[4]?`<span class="duration">${esc(x[4])}</span>`:''}</span><span class="timeline-toggle"><span class="when-open">收合 ▴</span><span class="when-closed">展開 ▾</span></span></summary><div class="detail">${esc(x[3])}${renderTimelineMaps(d,x)}</div>${renderTimelinePhotos(d,x)}</details>`;
+  return `<details class="item timeline-item" data-timeline-key="${esc(key)}"${collapsedTimeline.has(key)?'':' open'}><summary><span class="time">${esc(x[0])}</span><span class="itype">${esc(localizeAttractions(x[2]))}<span class="badge">${esc(typeLabel(x[1]))}</span>${x[4]?`<span class="duration">${esc(x[4])}</span>`:''}</span><span class="timeline-toggle"><span class="when-open">收合 ▴</span><span class="when-closed">展開 ▾</span></span></summary><div class="detail">${esc(x[3])}${renderTimelineMaps(d,x)}${renderTimelinePlaceLinks(d,x)}</div>${renderTimelinePhotos(d,x)}</details>`;
 }
 function renderOverviewDayLinks(){
   document.querySelectorAll('[data-overview-dates]').forEach(el=>{
@@ -523,13 +535,13 @@ function renderDays(q=''){
 }
 function renderPlaceGuide(p){
  const g=D.placeGuides?.[p.key];if(!g)return '';
- const section=(title,items)=>`<h4>${title}</h4><ul>${items.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`;
+ const section=(title,items)=>items.length?`<h4>${title}</h4><ul>${items.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:'';
  return `<details class="place-guide"><summary>景點攻略 · 走法／拍照／美食</summary><div class="place-guide-body"><h4>景點介紹</h4><p>${esc(g.intro)}</p>${section('必看與順路景點',g.see)}<h4>這趟怎麼逛</h4><p>${esc(g.visit)}</p><h4>拍照角度</h4><p>${esc(g.photo)}</p>${section('特色商店與伴手禮',g.shop)}${section('美食與餐飲候選',g.food)}<h4>本次行程與冬季提醒</h4><p class="place-guide-tip">${esc(g.tip)}</p><p class="place-guide-note">商店與餐飲為候選，不代表已預約；2027 年實際營業、菜單及票價出發前核對。</p><div class="guide-links">${g.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">旅遊／官方參考 ${i+1} ↗</a>`).join('')}</div></div></details>`;
 }
 function renderPlaces(q=''){
   const needle=q.trim().toLowerCase();
   const list=D.places.filter(p=>!needle || JSON.stringify([p,D.placeGuides?.[p.key],guideBlogs('',p.key)]).toLowerCase().includes(needle));
-  $('#placeGrid').innerHTML=list.length?list.map(p=>{const extra=(p.images||[]).map((src,index)=>({src,source:p.imageSources?.[index]||p.imageSource||src}));const curated=(D.seasonalPlacePhotos?.[p.key]||[]).map(catalogPhoto).filter(Boolean);const photos=curated.length?curated:[{src:p.image,source:p.imageSource||p.image},...extra.filter(x=>x.src&&x.src!==p.image).slice(0,2)];return `<article class="card place-card">
+  $('#placeGrid').innerHTML=list.length?list.map(p=>{const extra=(p.images||[]).map((src,index)=>({src,source:p.imageSources?.[index]||p.imageSource||src}));const curated=(D.seasonalPlacePhotos?.[p.key]||[]).map(catalogPhoto).filter(Boolean);const photos=curated.length?curated:[{src:p.image,source:p.imageSource||p.image},...extra.filter(x=>x.src&&x.src!==p.image).slice(0,2)];return `<article class="card place-card" id="place-${esc(p.key)}" tabindex="-1">
     <div class="place-gallery">${photos.map((photo,i)=>`<img class="place-img" src="${esc(photo.src)}" alt="${esc(photo.caption||p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>
     <div class="place-body"><div class="place-name">${esc(p.name)}</div><div class="place-en">${esc(p.en)}</div><div class="place-description">${esc(p.description||'')}</div><div class="place-meta"><span>D${esc(p.day)}</span><span>${esc(p.tag)}</span><span>${esc(p.duration)}</span><span>${esc(p.lens)}</span></div><div class="place-source">${photos.map((photo,i)=>`<a href="${esc(photo.source)}" target="_blank" rel="noopener">${esc(photo.caption||(i===0?'景點主圖':'所在地照片'))} 來源</a>${photoCredit(photo)}`).join(' · ')}</div><div class="place-actions"><a href="#day-${esc(p.day)}" data-day-link="${esc(p.day)}">行程</a><a class="map" href="${esc(p.map)}" target="_blank" rel="noopener">地圖</a></div>${renderPlaceGuide(p)}${photoPlaceButton(p.key)}${renderPlaceReferences(p)}</div></article>`}).join(''):`<div class="card empty">找不到景點。</div>`;
 }
@@ -654,11 +666,29 @@ function openDay(n){
   const target=document.getElementById('day-'+n);
   if(target){const tools=$('.sticky-tools');target.style.scrollMarginTop=(Math.max(document.querySelector('header').offsetHeight,parseFloat(getComputedStyle(tools).top)||0)+tools.offsetHeight+12)+'px';target.scrollIntoView({behavior:'instant',block:'start'})}
 }
+function openPlace(fragment){
+  let key;
+  try{key=decodeURIComponent(fragment)}catch{return}
+  if(!D.places.some(p=>p.key===key))return;
+  let target=document.getElementById('place-'+key);
+  if(!target){
+    $('#placeSearch').value='';renderPlaces();
+    target=document.getElementById('place-'+key);
+  }
+  go('places',false,false);
+  const guide=target.querySelector('.place-guide');
+  if(guide)guide.open=true;
+  const tools=$('.sticky-tools');
+  target.style.scrollMarginTop=(Math.max(document.querySelector('header').offsetHeight,parseFloat(getComputedStyle(tools).top)||0)+tools.offsetHeight+12)+'px';
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:'instant',block:'start'});
+}
 function routeHash(){
   const hash=location.hash.slice(1);
   if(/^mobility-2-\d+$/.test(hash)){openMobility(hash.slice(9).replace('-', '/'));return}
   if(['transport-passes','transport-routes','transport-tickets','transport-rules','transport-signs'].includes(hash)){go('logistics',false,false);const target=document.getElementById(hash);if(target){const tools=$('.sticky-tools');target.style.scrollMarginTop=(Math.max(document.querySelector('header').offsetHeight,parseFloat(getComputedStyle(tools).top)||0)+tools.offsetHeight+12)+'px';target.scrollIntoView({behavior:'auto',block:'start'})}return}
   if(/^culture-(HU|SK|PL|AT)$/.test(hash)){openCountry(hash.slice(8));return}
+  if(hash.startsWith('place-')){openPlace(hash.slice(6));return}
   if(hash==='photo-map'){go('photo-map',true,false);return}
   if(hash.startsWith('photo-')){const id=hash.slice(6);if(photoSpots.some(s=>s.id===id)){openPhotoMap({id});return}}
   if(/^day-\d+$/.test(hash)){openDay(Number(hash.slice(4)));return}

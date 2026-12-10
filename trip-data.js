@@ -4104,7 +4104,7 @@ const TRIP_DATA = {
     "dates": [
       "2/6"
     ],
-    "placeKeys": [],
+    "placeKeys": ["SpisCastle"],
     "name": "斯皮什城堡｜Mestský úrad 市公所旁",
     "lat": 48.999804,
     "lng": 20.751894,
@@ -4481,6 +4481,9 @@ const TRIP_DATA = {
   }
 ],
   places: [
+    {"key": "Batthyany", "name": "巴蒂亞尼廣場河岸", "en": "Batthyány tér", "day": 3, "tag": "河岸／國會日景", "duration": "約 15 分鐘", "lens": "X100VI／標準變焦", "description": "從布達側隔河正拍國會大廈。", "map": "https://www.google.com/maps/search/?api=1&query=Batthy%C3%A1ny%20t%C3%A9r%20Duna-part%2C%20Budapest"},
+    {"key": "SpisCastle", "name": "斯皮什城堡｜山下遠拍", "en": "Spišský hrad · Spišské Podhradie", "day": 4, "tag": "城堡／遠拍", "duration": "約 30 分鐘含進出小鎮", "lens": "Sigma 50–120mm", "description": "從 Spišské Podhradie 小鎮遠望山脊上的城堡。", "map": "https://www.google.com/maps/search/?api=1&query=Mestsk%C3%BD%20%C3%BArad%2C%20Mari%C3%A1nske%20n%C3%A1mestie%2037%2C%20Spi%C5%A1sk%C3%A9%20Podhradie%2C%20Slovakia"},
+    {"key": "Grodzka", "name": "格羅茲卡街", "en": "Grodzka Street", "day": 7, "tag": "老城／街拍", "duration": "隨步行路線停拍", "lens": "X100VI", "description": "從瓦維爾一帶走往中央集市廣場的老城街道。", "map": "https://www.google.com/maps/search/?api=1&query=Grodzka%2C%20Krak%C3%B3w%2C%20Poland"},
     {"key":"Kosice","name":"科西策老城／聖伊莉莎白大教堂","en":"Košice · Hlavná / St. Elisabeth Cathedral","description":"2/6 午餐停靠城市。Hlavná 老城廣場周邊可見聖伊莉莎白大教堂與聖烏爾班塔；只有停車位置及午餐時間允許時才順拍外觀，不另排入內參觀。","day":4,"tag":"午餐停靠／老城外觀","duration":"午餐時視餘裕順拍","lens":"X100VI／16–55mm","image":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Ko%C5%A1ice_-_Hlavn%C3%A1_%28Main_Street%29_-_Hlavn%C3%A9_n%C3%A1mestie_%28Main_Square%29_-_View_of_St_Urban_Tower_and_the_Cathedral_of_Saint_Elisabeth_from_the_city_park_%28December_2025%29.jpg/960px-Ko%C5%A1ice_-_Hlavn%C3%A1_%28Main_Street%29_-_Hlavn%C3%A9_n%C3%A1mestie_%28Main_Square%29_-_View_of_St_Urban_Tower_and_the_Cathedral_of_Saint_Elisabeth_from_the_city_park_%28December_2025%29.jpg","imageSource":"https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_Hlavn%C3%A1_%28Main_Street%29_-_Hlavn%C3%A9_n%C3%A1mestie_%28Main_Square%29_-_View_of_St_Urban_Tower_and_the_Cathedral_of_Saint_Elisabeth_from_the_city_park_%28December_2025%29.jpg","images":["https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Cathedral_of_St._Elizabeth_in_Ko%C5%A1ice.jpg/960px-Cathedral_of_St._Elizabeth_in_Ko%C5%A1ice.jpg"],"imageSources":["https://commons.wikimedia.org/wiki/File:Cathedral_of_St._Elizabeth_in_Ko%C5%A1ice.jpg"],"map":"https://www.google.com/maps/search/?api=1&query=St+Elisabeth+Cathedral+Kosice"},
     { key:"Szentendre", name:"聖安德烈老城（Szentendre）", en:"Szentendre Old Town", description:"多瑙河畔的巴洛克小鎮，沿巷弄可看彩色立面、藝廊與河岸風景。", day:3, tag:"古城／街拍", duration:"2h", lens:"X100VI／16–55mm", image:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Szentendre_l%C3%A1tk%C3%A9p_a_Duna_fel%C5%91l.jpg", imageSource:"https://commons.wikimedia.org/wiki/File:Szentendre_l%C3%A1tk%C3%A9p_a_Duna_fel%C5%91l.jpg", images:["https://panadea.com/images/st4/utazasi-kalauz-utikonyv/hu-szentendre-magyarorszag-panadea-gb-sd-3044681-0065.jpg","https://cdn.borsonline.hu/2025/12/yBvx6_9cvl0n8Zzh9GbtxPn_R47hU7CovRujGy3h8tE/fit/1200/800/no/1/aHR0cHM6Ly9jbXNjZG4uYXBwLmNvbnRlbnQucHJpdmF0ZS9jb250ZW50L2YwMTEwZTZmYTM2ZTRiNzM5N2RiYmRjNTZjYjBiM2Yw.webp","https://commons.wikimedia.org/wiki/Special:Redirect/file/Szentendre%20l%C3%A1tk%C3%A9p%20a%20Duna%20fel%C5%91l.jpg"], imageSources:["https://www.panadea.com/hu/utazasi-kalauz-utikonyv/europa/magyarorszag/budapest-es-kornyeke/dunakanyar/szentendre/fotogaleria/gal-002","https://www.borsonline.hu/belfoldi-utazas/2026/02/szentendre-latnivaloi-telen-is","https://commons.wikimedia.org/wiki/File:Szentendre_l%C3%A1tk%C3%A9p_a_Duna_fel%C5%91l.jpg"], map:"https://www.google.com/maps/search/?api=1&query=Szentendre+Old+Town" },
     { key:"Buda Castle", name:"布達城堡", en:"Budavári Palota", description:"布達城堡區俯瞰多瑙河與佩斯市區，可逛庭院並欣賞王宮外觀。", day:3, tag:"城堡／城市景", duration:"1h", lens:"16–55mm／Sigma 50–120mm", image:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Buda%20Castle.jpg", images:["https://welovebudapest.com/i/d0/teli-budapest_bodis-krisztian_20160104.inbox1560x1170.jpg","https://www.budapestinfo.hu/storage/og-images/u208shpv4fdLwQy2g0GJAhVMLfjBLic0vYpffx0F.jpg","https://peika.bg/pictures/89277_715_.jpg"], imageSources:["https://welovebudapest.com/hely/budai-var","https://www.budapestinfo.hu/vallasi-sokszinuseg-budapesten","https://www.peika.bg/statia/Budapeshta_prez_zimata_toplina_pod_snega_i_svetlini_nad_Dunava_l.a_i.136761.html"], map:"https://www.google.com/maps/search/?api=1&query=Buda+Castle+Budapest" },
@@ -5191,6 +5194,9 @@ TRIP_DATA.timelinePhotoRefs = {
 
 // Winter and time-of-day reference photos for the itinerary and place cards.
 TRIP_DATA.seasonalPlacePhotos = {
+  "Batthyany": ["BatthyanyDay"],
+  "SpisCastle": ["SpisCastleWinter"],
+  "Grodzka": ["Grodzka"],
   "Szentendre": [
     "SzentendreWinter"
   ],
@@ -5266,6 +5272,9 @@ TRIP_DATA.seasonalDayCovers = {
 
 // Expanded destination guide; does not alter itinerary.
 TRIP_DATA.placeGuides = {
+  "Batthyany": {"intro": "從布達側隔河正拍國會大廈。", "see": ["巴蒂亞尼廣場河岸"], "visit": "H5 回到布達佩斯後先走到河岸，拍完再上城堡山。", "photo": "先拍完整立面，想換角度時沿河岸小幅移動。", "shop": [], "food": [], "tip": "依每日行程保留後續移動時間。", "sources": ["https://www.budapestinfo.hu/en/"]},
+  "SpisCastle": {"intro": "從 Spišské Podhradie 小鎮遠望山脊上的城堡。", "see": ["斯皮什城堡｜山下遠拍"], "visit": "在市公所旁依標示停車，走到 Mariánske námestie 廣場取景。", "photo": "朝東把小鎮屋頂放在前景，也可用長焦拍城牆和塔樓。", "shop": [], "food": [], "tip": "依每日行程保留後續移動時間。", "sources": ["https://www.oma.sk/w1423673702?s=poi"]},
+  "Grodzka": {"intro": "從瓦維爾一帶走往中央集市廣場的老城街道。", "see": ["格羅茲卡街"], "visit": "由 Kanonicza 接 Grodzka，沿路走向聖母聖殿售票處。", "photo": "用街道縱深拍建築立面與街景，停拍時留出行人通道。", "shop": [], "food": [], "tip": "依每日行程保留後續移動時間。", "sources": ["https://www.poland.travel/en/krakow-city-break/"]},
   "Kosice": {
     "visit": "午餐前後留一小段 Hlavná 主街散步，從聖伊莉莎白主教座堂和聖烏爾班塔一路看廣場；時間少就留在教堂周邊。",
     "photo": "主街找能同時放入尖塔和廣場的角度，改用長焦取石雕或立面細節。",
