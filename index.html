@@ -211,6 +211,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
   <section id="guide" class="view hidden" aria-label="文化語言與遊記參考">
     <div class="section-title">文化／語言與遊記參考</div>
     <div class="card summary"><p class="outing-caption" id="guideNote"></p><div class="guide-filter"><label for="guideCountry">查看國家</label><select id="guideCountry"><option value="">全部國家</option></select></div><p class="guide-count" id="guideCount"></p></div>
+    <div id="guidePractical"></div>
     <div class="section-title">各國問候與容易踩雷的地方</div><div id="countryGuides"></div>
     <details class="travel-details"><summary>四國通用 · 禮貌與拍照提醒</summary><div class="travel-content" id="guideCommon"></div></details>
     <div class="section-title">近年遊記 · 經驗與照片參考</div>
@@ -235,7 +236,7 @@ body.image-viewer-open{overflow:hidden}.trip-map-image,.timeline-photo>a,.place-
   <footer>資料與介面分離：行程只需修改 trip-data.js。外部圖片不需要放入 Repository 圖片資料夾。</footer>
 </main>
 <div class="bottom-nav"><div class="inner"><button data-goto="overview" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>總覽</span></button><button data-goto="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m4 4h3m-7 4h3"/></svg><span>每日</span></button><button data-goto="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg><span>景點</span></button><button data-goto="photo-map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg><span>攝影機位</span></button><button data-goto="logistics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>更多</span></button></div></div>
-<script src="trip-data.js?v=place-links-20261210"></script>
+<script src="trip-data.js?v=local-customs-20261214"></script>
 <script>
 const D=TRIP_DATA;
 const $=s=>document.querySelector(s);
@@ -290,13 +291,23 @@ function phraseRows(rows,lang=''){return '<div class="phrase-table">'+rows.map(p
 function referenceCards(list){return list.map(b=>'<article class="reference-card"><h4>'+esc(b.title)+'</h4><div class="reference-meta">'+esc(b.author)+' · '+esc(b.language||'英文')+'<br>文章：'+esc(b.articleDate)+'<br>旅行：'+esc(b.travelDate)+'<br>'+esc(b.disclosure)+'</div><p><b>可參考：</b>'+esc(b.takeaway)+'</p><p class="reference-difference"><b>與你行程的差異：</b>'+esc(b.difference)+'</p><a href="'+esc(b.url)+'" target="_blank" rel="noopener">閱讀原遊記 ↗</a>'+(b.officialCheck?' · <a href="'+esc(b.officialCheck.url)+'" target="_blank" rel="noopener">'+esc(b.officialCheck.name)+' ↗</a>':'')+'</article>').join('')}
 function pronunciationHelp(c){const g=D.travelGuide.pronunciationGuide;return '<details class="travel-details pronunciation-help"><summary>發音提示 · '+esc(c.language)+'</summary><div class="travel-content"><p class="outing-caption">'+esc(g.note)+'</p>'+outingList(c.pronunciationHints)+'<h4>英文拼讀怎麼看</h4>'+outingList(g.key)+'<p class="outing-caption">音系與發音教學參考；小抄音標依基本讀法編寫，並非來源的逐句錄音轉寫。</p>'+guideSources(c.pronunciationSources)+'</div></details>'}
 function renderSituations(c){return '<details class="travel-details local-situations"><summary>當地語情境小抄 · 飯店／停車／拍照／結帳<span class="badge">'+esc(c.language)+' · 12 句</span></summary><div class="travel-content"><p class="outing-caption">左欄為中文；右欄是當地語、發音按鈕、IPA 音標與英文拼讀。點一下播放，再點停止。大寫表示重音；特殊音請展開「發音提示」。</p>'+phraseRows(c.situations,c.lang)+'<p class="outing-caption">句型參考；部分依本次三人、兩間房的情境改寫。</p>'+guideSources(c.languageSources)+'</div></details>'}
+function practicalRows(rows){
+  return rows.map(([title,detail])=>'<div class="day-essential-row"><b>'+esc(title)+'</b><p>'+esc(detail)+'</p></div>').join('');
+}
+function renderLocalCustoms(code=''){
+  const g=D.localCustoms,rows=code?g?.countries[code]:g?.common;
+  if(!rows?.length)return '';
+  const title=code?'餐廳、搭車與生活習慣':'四國旅遊習慣 · 從入座到搭車';
+  const phrases=code?'':'<h4>餐廳實用英文</h4>'+phraseRows(g.phrases,'en');
+  return '<details class="travel-details local-customs"><summary>'+title+'</summary><div class="travel-content">'+practicalRows(rows)+phrases+guideSources(g.sources[code||'common'])+'</div></details>';
+}
 function renderDayCulture(d){
   const list=guideCountries(d.date);if(!list.length)return '';
   return '<details class="travel-details day-culture"><summary>當地文化 · 語言與地雷<span class="badge">'+esc(list.map(c=>c.name).join(' → '))+'</span></summary><div class="travel-content">'+list.map(c=>'<div class="country-mini"><h4>'+esc(c.name)+' · '+esc(c.currency)+'</h4>'+pronunciationHelp(c)+phraseRows([c.phrases[0],c.phrases[2]],c.lang)+outingList(c.quick)+renderSituations(c)+'<button type="button" class="photo-link" data-country-link="'+esc(c.code)+'">完整文化與語言小抄</button></div>').join('')+'</div></details>';
 }
 function renderDayReferences(d){const list=guideBlogs(d.date);return list.length?'<details class="travel-details day-references"><summary>近期遊記參考 · '+list.length+' 篇</summary><div class="travel-content">'+referenceCards(list)+'</div></details>':''}
 function renderPlaceReferences(p){const list=guideBlogs('',p.key);return list.length?'<details class="travel-details place-references"><summary>遊記與實拍參考 · '+list.length+' 篇</summary><div class="travel-content">'+referenceCards(list)+'</div></details>':''}
-function renderCountry(c){return '<details class="travel-details country-guide" id="culture-'+esc(c.code)+'"><summary>'+esc(c.name)+'<span class="badge">'+esc(c.language)+' · '+esc(c.currency)+'</span></summary><div class="travel-content"><p>'+esc(c.intro)+'</p>'+pronunciationHelp(c)+'<h4>問候與常用短句</h4>'+phraseRows(c.phrases,c.lang)+renderSituations(c)+'<h4>文化與禮貌</h4>'+outingList(c.etiquette)+'<h4>容易踩雷</h4>'+outingList(c.avoid)+'<p class="outing-caption">查核：'+esc(D.travelGuide.checkedDate)+' · 禮貌建議及規則參考如下</p>'+guideSources(c.sources)+'</div></details>'}
+function renderCountry(c){return '<details class="travel-details country-guide" id="culture-'+esc(c.code)+'"><summary>'+esc(c.name)+'<span class="badge">'+esc(c.language)+' · '+esc(c.currency)+'</span></summary><div class="travel-content"><p>'+esc(c.intro)+'</p>'+renderLocalCustoms(c.code)+pronunciationHelp(c)+'<h4>問候與常用短句</h4>'+phraseRows(c.phrases,c.lang)+renderSituations(c)+'<h4>文化與禮貌</h4>'+outingList(c.etiquette)+'<h4>容易踩雷</h4>'+outingList(c.avoid)+'<p class="outing-caption">查核：'+esc(D.travelGuide.checkedDate)+' · 禮貌建議及規則參考如下</p>'+guideSources(c.sources)+'</div></details>'}
 function renderGuide(){
   const g=D.travelGuide;if(!g)return;
   const code=$('#guideCountry').value;
@@ -310,6 +321,7 @@ function initGuide(){
   $('#guideNote').textContent=g.note;
   $('#guideCountry').innerHTML='<option value="">全部國家</option>'+g.countries.map(c=>'<option value="'+esc(c.code)+'">'+esc(c.name)+'</option>').join('');
   $('#guideCommon').innerHTML=outingList(g.common);
+  $('#guidePractical').innerHTML=renderLocalCustoms();
   $('#guideCountry').addEventListener('change',renderGuide);renderGuide();
 }
 function openCountry(code){
@@ -367,8 +379,10 @@ function openMobility(date){
 }
 function isDrivingDay(d){return d.items.some(x=>x[1]==='drive'||x[1]==='car')}
 function renderDayEssentials(d){
- const g=D.dayEssentials?.[d.date];if(!g)return '';
- return '<aside class="day-essentials" aria-label="今日必須知道"><h3>今日必須知道</h3>'+g.items.map(([title,detail])=>'<div class="day-essential-row"><b>'+esc(title)+'</b><p>'+esc(detail)+'</p></div>').join('')+'</aside>';
+ const items=D.dayEssentials?.[d.date]?.items||[];
+ const reminders=D.localCustoms?.reminders[d.date]||[];
+ if(!items.length&&!reminders.length)return '';
+ return '<aside class="day-essentials" aria-label="今日必須知道"><h3>今日必須知道</h3>'+practicalRows([...items,...reminders])+'</aside>';
 }
 function renderDayTransport(d){
  const g=D.transportGuide,t=g?.days?.[d.date];if(!t)return '';
@@ -814,7 +828,7 @@ initGuide();renderDayTabs();renderTransportGuide();renderDays();renderPlaces();r
 <script>
 (function(){
  const synth=window.speechSynthesis,status=document.getElementById('speechStatus');
- const locales={hu:'hu-HU',sk:'sk-SK',pl:'pl-PL',de:'de-AT'};
+ const locales={en:'en-US',hu:'hu-HU',sk:'sk-SK',pl:'pl-PL',de:'de-AT'};
  let active=null,utterance=null,serial=0,timer;
  function notify(message){clearTimeout(timer);status.textContent=message;status.hidden=false;timer=setTimeout(()=>{status.hidden=true},4500)}
  function reset(){if(active)active.setAttribute('aria-pressed','false');active=null;utterance=null}

@@ -6377,3 +6377,91 @@ TRIP_DATA.dailyMapStops = {
     "抵達桃園 TPE": ["tpe"]
   }
 };
+
+TRIP_DATA.localCustoms = {
+  common: [
+    ["入座", "有接待台、候位牌或排隊就在入口等帶位。小餐館或咖啡館不確定時，先問能否自行找位。"],
+    ["點餐順序", "可以先點飲料，再點前菜或湯、主餐，最後看要不要甜點。只點主餐也可以。三人想分食，可請店員一起上菜。"],
+    ["喝水", "Still water 是無氣泡水，可能是收費瓶裝水。想問自來水要說 tap water。維也納傳統咖啡館常隨咖啡附一小杯水。"],
+    ["桌邊結帳", "有桌邊服務的店，坐在原位請服務生拿帳單。刷卡、付現或分開付，先告訴店員。櫃檯點餐店依店內指示付款。"],
+    ["刷卡與找零", "使用當地幣別 EUR、HUF 或 PLN，刷卡機若問要不要換成 TWD，選當地幣。付現要找零時，可以等拿到零錢再道謝。"],
+    ["公車門鈕", "先下後上。需求停靠站提前按 STOP，車停好後若門未開，再按車門開門鈕。紙票或手機票依當地方式驗票。"],
+    ["廁所與樓層", "找廁所看 WC，公共廁所可能收費。地面層常標 0、G 或 EG，飯店大廳看 Lobby 或 Reception。"],
+    ["衣帽間與教堂", "Garderobe 或 Szatnia 是衣帽間，博物館可能要求寄放大背包。進教堂放低音量、脫帽，遇到禮拜先確認可參觀範圍和拍照規定。"],
+    ["退飲料瓶", "有押金標誌的瓶罐留著標籤與條碼，別壓扁。優先在購買國找回收點。"]
+  ],
+  phrases: [
+    ["三位，麻煩你。", "A table for three, please."],
+    ["我們可以自己找位子嗎？", "Can we sit anywhere?"],
+    ["我們要一起分著吃，可以一起上菜嗎？", "We’re sharing. Could you bring everything together?"],
+    ["可以給我們自來水嗎？", "Could we have tap water, please?"],
+    ["麻煩結帳，我們刷卡。", "Could we have the bill, please? We’ll pay by card."],
+    ["可以分開付款嗎？", "Could we pay separately?"],
+    ["帳單含服務費嗎？", "Is the service charge included?"],
+    ["不用找零，謝謝。", "Keep the change, please."]
+  ],
+  countries: {
+    AT: [
+      ["維也納餐廳及咖啡館", "用 EUR。服務滿意可給約 10%，可在刷卡前說要付的總額。進店可說 Guten Tag。"],
+      ["維也納公車、電車與 U-Bahn", "公車和電車從可上車的門進入，未打的紙票上車後立刻打。地鐵在站內驗票區前打票。"],
+      ["Railjet 月台", "先看票上的車廂號，再看月台螢幕的停靠區段。三件大行李可在相應區段等車。"],
+      ["週日、押金與拍照", "週日一般商店多休息，部分車站與機場商店例外。飲料瓶罐押金看 Pfand。聖史蒂芬主教座堂內可手持拍照，禁止腳架和閃燈，地下墓穴禁止拍攝。"]
+    ],
+    HU: [
+      ["布達佩斯與聖安德列餐廳", "用 HUF。先找帳單的 szervizdíj 或 service charge，已含服務費就可直接付帳單金額，未含時可自願給約 10%。進店可說 Jó napot。"],
+      ["BKK 上車與驗票", "站牌或車頭寫 Front-door boarding only 時走前門，出示有效票。使用 BudapestGO 時依票種掃碼或用上車功能出示畫面。紙本單程票在地鐵入口驗，公車與電車上車驗。"],
+      ["飲料瓶罐押金", "看到 50 Ft 的退瓶標誌，喝完保留瓶身與條碼，到 REpont 回收點退。"]
+    ],
+    SK: [
+      ["Košice 與高塔特拉", "用 EUR。服務滿意可湊整或給約 5–10%。進店可說 Dobrý deň，飲料瓶罐押金標誌可認 Zálohované。"],
+      ["Košice 公車與電車", "指定路線或站點前門上車，依標示與司機指示。未打的紙票上車後立刻在門旁驗票機打票，再找座位。"]
+    ],
+    PL: [
+      ["Zakopane 與 Kraków 餐廳", "用 PLN。進店可說 Dzień dobry。先確認帳單是否已含服務費，想留小費可先問能否刷卡加上，或留小額 PLN 現金。"],
+      ["Kraków 市區公車與電車", "從可上車的門進入，未打的紙票立刻打票。手機短程票依 App 指示掃車內 QR 碼或輸入車號。"],
+      ["Zakopane 市營公車", "Kuźnice 回程若改搭市營公車，可用車上售票機。向司機購票從前門上並準備剛好的 PLN 現金。未打的紙票上車後立即打票。"],
+      ["週日採買與押金", "波蘭多數週日限制零售。2/7 在 Krupówki 可以散步、用餐，零食飲料建議提前買。容器押金標示為 Kaucja。"]
+    ]
+  },
+  reminders: {
+    "2/4": [["Railjet 月台", "確認月台號碼與車廂停靠區段，再把三件行李帶到對應位置等車。"]],
+    "2/5": [["搭車與帳單", "BKK 有前門上車標示就從前門出示車票。聖安德列午餐結帳先看是否已含 szervizdíj。"]],
+    "2/6": [["週末補給", "隔天到 Zakopane 遇週日零售限制，今天可順路先買零食飲料。"]],
+    "2/7": [["週日採買", "Krupówki 照逛。多數一般零售店休息，餐廳與例外營業店家依個別時間。"]],
+    "2/8": [["Kuźnice 回程", "若改搭市營公車，優先使用車上售票機。向司機買票請準備剛好的 PLN。"]],
+    "2/9": [["Kraków 搭車", "臨時搭市區公車或電車，紙票上車後立刻打，手機短程票依指示掃碼或輸入車號。"]],
+    "2/12": [["月台與教堂", "搭 Railjet 時先找車廂停靠區段。聖史蒂芬主教座堂內手持拍照，腳架和閃燈收起來。"]],
+    "2/14": [["週日商店", "需要補買物品時，優先確認機場商店的營業時間。"]]
+  },
+  sources: {
+    common: [
+      {name:"Vienna Tourism · 傳統咖啡館",url:"https://www.wien.info/en/dine-drink/coffeehouses/wiener-kaffeehaus-fun-facts-433242"},
+      {name:"Visa · 當地幣付款",url:"https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion"}
+    ],
+    AT: [
+      {name:"Vienna Tourism · 小費",url:"https://www.wien.info/en/travel-info/frequently-asked-questions-346338"},
+      {name:"Vienna Tourism · 商店營業",url:"https://www.wien.info/en/travel-info/tourist-info/opening-times-354624"},
+      {name:"維也納市政府 · 車票與驗票",url:"https://www.wien.gv.at/en/transportation/public-transport"},
+      {name:"ÖBB · 月台與車廂資訊",url:"https://www.oebb.at/en/reiseplanung-services/am-bahnhof/kundeninformation-services"},
+      {name:"奧地利 · 飲料瓶罐押金",url:"https://www.recycling-pfand.at/faq.html?lang=en"},
+      {name:"聖史蒂芬主教座堂 · 參觀規則",url:"https://stephansdom-wien.at/besichtigung/hinweise-fuer-den-besuch"}
+    ],
+    HU: [
+      {name:"Budapest Info · 餐廳習慣",url:"https://budapestinfo.hu/en/7-things-to-know-about-restaurant-habits-in-budapest"},
+      {name:"BKK · 前門上車",url:"https://bkk.hu/en/travel-information/front-door-boarding/"},
+      {name:"BKK · 票券與驗票",url:"https://bkk.hu/en/visiting-budapest/tickets-and-passes/"},
+      {name:"匈牙利 REpont · 退瓶",url:"https://repont.hu/en/manual-return-points"}
+    ],
+    SK: [
+      {name:"Slovakia Travel · 旅遊實用資訊",url:"https://slovakia.travel/en/about-slovakia/practical-information/"},
+      {name:"Košice DPMK · 車票使用",url:"https://www.dpmk.sk/node/99287"},
+      {name:"斯洛伐克 · 飲料瓶罐押金",url:"https://slovenskozalohuje.sk/en/o-zalohovani/"}
+    ],
+    PL: [
+      {name:"Kraków ZTP · 車票購買",url:"https://ztp.krakow.pl/en/kmk-public-transport/buy-a-kmk-ticket"},
+      {name:"Zakopane 市政府 · 公車實用資訊",url:"https://www.zakopane.pl/komunikacjamiejska/informacje-praktyczne"},
+      {name:"波蘭政府 · 週日零售",url:"https://www.gov.pl/web/family/trade-on-sundays"},
+      {name:"波蘭政府 · 飲料容器押金標誌",url:"https://www.gov.pl/web/klimat/system-kaucyjny-oznakowanie"}
+    ]
+  }
+};
