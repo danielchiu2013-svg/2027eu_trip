@@ -810,11 +810,11 @@ const TRIP_DATA = {
       "url": "https://bkk.hu/en/tickets-and-passes/prices/24-hour-budapest-travelcard/"
     },
     "rjx-return": {
-      "title": "2/12 Budapest-Keleti → Wien Hbf 跨城火車票",
+      "title": "2/12 Budapest-Keleti → Wien Hbf｜RJX 1162",
       "reservationId": "train-budapest-vienna",
-      "unit": "三人車票及座位分別核對",
-      "detail": "目前仍待購票；2027 班次與 Business 升等供應另確認。Budapest 與 Vienna 市區日票都不含這段跨國火車，跨城車票也不自動包含兩端所有地鐵。",
-      "url": "https://www.oebb.at/en/"
+      "unit": "三人已購票及訂位",
+      "detail": "09:30 Budapest-Keleti → 12:20 Wien Hbf（當地時間）。列車終點 München Hbf，維也納下車；座位依原票。兩端市區交通另計。",
+      "url": "https://jegy.mav.hu/"
     },
     "vienna-single": {
       "title": "2/12 Vienna 市區單程票／24h 比較",
@@ -1043,9 +1043,9 @@ const TRIP_DATA = {
         },
         {
           "id": "rjx-return",
-          "tag": "待購：Budapest→Vienna",
-          "kind": "buy",
-          "action": "三人跨城票／座位另購，不含在兩地市區pass。"
+          "tag": "已購：RJX 1162",
+          "kind": "booked",
+          "action": "09:30–12:20，三人已購及訂位；兩端市區交通另計。"
         },
         {
           "id": "vienna-single",
@@ -1752,9 +1752,9 @@ const TRIP_DATA = {
         "AT"
       ],
       "steps": [
-        "維持直達 Railjet／EC 優先；訂票起站核對 Budapest-Keleti，終點 Wien Hbf。2027 列車號／時刻未確認，不把每天固定班次先寫死。",
+        "已購 RJX 1162，09:30 Budapest-Keleti 出發、12:20 Wien Hbf 下車。出發看板可能顯示列車終點 München Hbf。",
         "公寓 → Keleti 依地址查 BKK；有大箱時預約足夠容量的車。建議提早約 30 分鐘到站找月台，出發站大看板再核對車次與終點。",
-        "三人車票與座位預訂分開核對；能選座時盡量同車廂。29 吋箱優先大型行李架，不預設頭頂架放得下；門口、逃生道不要堵。",
+        "三人已訂位，車廂及座號以票券為準。29 吋箱優先大型行李架，勿堵門口與走道。",
         "到 Wien Hbf：查 U1 往 Leopoldau → Karlsplatz，轉 U4 往 Heiligenstadt → Stadtpark，再步行至飯店；這是候選走法，當日站內電梯／轉乘公告再查，大箱可改計程車。",
         "Wien Hbf 到飯店的市區票與跨城火車票分開核對，跨城票不自動涵蓋所有地鐵。市區 S-Bahn 工程不等於直達 Wien Hbf 跨城車停駛，但出發前仍查工程改點。"
       ],
@@ -3512,12 +3512,12 @@ const TRIP_DATA = {
     },
     {
       "id": "train-budapest-vienna",
-      "label": "Budapest-Keleti → Wien Hbf Railjet／EC 火車票",
+      "label": "Budapest-Keleti → Wien Hbf｜RJX 1162 三人車票",
       "group": "車票／交通預約",
-      "date": "2/12（五）上午",
-      "status": "待購票",
-      "detail": "選直達班次並確認 2027 時刻表、座位需求、行李與改票條件。",
-      "url": "https://www.oebb.at/en/tickets-kundenkarten/online-mobile-ticketing"
+      "date": "2/12（五）09:30–12:20",
+      "status": "已購票",
+      "detail": "三人已訂位；列車終點 München Hbf，在 Wien Hbf 下車。車廂與座號依原票；發車月台以當日看板為準。",
+      "url": "https://jegy.mav.hu/"
     },
     {
       "id": "schonbrunn-ticket",
@@ -3916,18 +3916,18 @@ const TRIP_DATA = {
     },
     {
       date: "2/12", weekday: "五", title: "Budapest → Vienna", city: "Budapest → Vienna", hotel: "InterContinental Vienna（維也納洲際酒店）", theme: "train", photo: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1400&q=82",
-      summary: "退房後搭直達 Railjet／EC 前往 Wien Hbf；抵達後只走市中心夜景。",
-      highlights: ["Budapest-Keleti", "直達 Railjet／EC", "Wien Hbf", "Stephansdom", "Graben／Kohlmarkt"],
+      summary: "搭已購的 RJX 1162，09:30 Budapest-Keleti → 12:20 Wien Hbf；午餐及休息後走市中心。",
+      highlights: ["09:30 Budapest-Keleti", "RJX 1162 · 3 人已購", "12:20 Wien Hbf", "Stephansdom", "Graben／Kohlmarkt"],
       items: [
-        ["08:45–09:30", "hotel", "退房並前往 Budapest-Keleti", "以約 10:00 車次為例，含週五早上叫車、裝行李與路程；目標提前 30 分鐘到站", "45m"],
-        ["約 10:00–13:00", "train", "Budapest → Wien Hbf", "直達 Railjet／EC；2027 班次開售後選定", "約 2h40–3h"],
-        ["約 13:00–13:45", "transit", "Wien Hbf → InterContinental Vienna（維也納洲際酒店）", "含下車、帶行李走到乘車點與候車；大行李可搭計程車", "約 45m"],
-        ["13:45–16:00", "hotel", "寄放行李／午餐／休息", "午餐可吃 Wiener Schnitzel 維也納炸肉排；依房間是否可提前入住調整", "2h15"],
+        ["08:15–09:00", "hotel", "退房並前往 Budapest-Keleti", "含週五早上叫車、裝行李與路程；目標 09:00 前抵站看月台", "45m"],
+        ["09:30–12:20", "train", "Budapest → Wien Hbf", "RJX 1162，三人已購及訂位；看板終點可顯示 München Hbf，在 Wien Hbf 下車", "2h50"],
+        ["約 12:20–13:05", "transit", "Wien Hbf → InterContinental Vienna（維也納洲際酒店）", "含下車、帶行李走到乘車點與候車；大行李可搭計程車", "約 45m"],
+        ["約 13:05–16:00", "hotel", "寄放行李／午餐／休息", "午餐可吃 Wiener Schnitzel 維也納炸肉排；依房間是否可提前入住調整", "約 2h55"],
         ["16:00–17:00", "photo", "Stephansdom", "外觀拍攝；入內遵守禮拜時間", "1h"],
         ["17:00–18:00", "photo", "Graben／Kohlmarkt", "步行街景與商店立面", "1h"],
         ["18:00 後", "food", "晚餐／返回飯店", "可選 Wiener Schnitzel 維也納炸肉排或 Tafelspitz 水煮牛肉；市中心步行", ""]
       ],
-      notes: ["班次訂好後，按實際發車時間倒推抵達 Keleti 的時間；若列車延誤，市中心散步可直接順延。", "國際火車票常在出發前數月逐步開放；2027 班次以 ÖBB 最終時刻表為準。", "不再安排 Szentendre；此日專心換城市。"]
+      notes: ["Keleti 目標 09:00 前抵達；出發當天以 MÁV App 與車站看板核對月台及異動。若列車延誤，市中心散步可順延。", "不再安排 Szentendre；此日專心換城市。"]
     },
     {
       date: "2/13", weekday: "六", title: "Schönbrunn → Belvedere → Hofburg", city: "Vienna", hotel: "InterContinental Vienna（維也納洲際酒店）", theme: "city", photo: "https://www.avanse.com/blogs/images/Blog-10july.jpg",
