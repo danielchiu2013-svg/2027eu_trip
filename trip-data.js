@@ -506,12 +506,12 @@ const TRIP_DATA = {
       "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
     },
     {
-      "type": "步行",
-      "name": "Váci utca",
-      "query": "Váci utca, Budapest, Hungary",
-      "note": "由市場方向往市中心步行。",
+      "type": "電車站",
+      "name": "Fővám tér｜搭 47／49 電車",
+      "query": "Fővám tér tram stop, Budapest, Hungary",
+      "note": "中央市場逛完後往 Deák Ferenc tér 方向搭車；下車步行到聖史蒂芬大教堂，不另走 Váci utca。",
       "status": "unverified",
-      "id": "2-11-2"
+      "id": "2-11-fovam-tram"
     },
     {
       "type": "景點",
@@ -523,11 +523,11 @@ const TRIP_DATA = {
     },
     {
       "type": "景點",
-      "name": "國會大廈廣場",
-      "query": "Kossuth Lajos tér, Budapest, Hungary",
-      "note": "由公共道路及廣場接近。",
+      "name": "國會大廈北側｜Visitor Centre",
+      "query": "Hungarian Parliament Visitor Centre, Budapest",
+      "note": "15:00 室內導覽已購票；建議 14:35–14:40 到北側遊客中心，報到以票面為準。",
       "status": "unverified",
-      "id": "2-11-4"
+      "id": "2-11-parliament-visitor-centre"
     },
     {
       "type": "景點",
@@ -5964,12 +5964,13 @@ TRIP_DATA.placeGuides = {
       "碼頭附近市中心商店"
     ],
     "food": [
-      "船上飲品依票種",
+      "官方 Danube Legend 觀光船含一杯飲品",
       "建議約 18:30 在洲際飯店或附近先吃晚餐"
     ],
-    "tip": "已預約 2/4 20:40；碼頭與報到時間依票面，露天甲板風大。",
+    "tip": "已預約 2/4 20:40；碼頭與報到時間依票面。船上導覽系統可選中文（CHN），不必下載 App。冬天先以室內窗邊拍攝為主，露天區開放依船型及當天狀況。",
     "sources": [
-      "https://www.budapestinfo.hu/en/"
+      "https://legenda.hu/en/danube-legend",
+      "https://legenda.hu/en/fleet"
     ]
   }
 };
