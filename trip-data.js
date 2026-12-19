@@ -3442,6 +3442,15 @@ const TRIP_DATA = {
       "url": "https://shop.flixbus.com/rebooking/login"
     },
     {
+      "id": "budapest-parliament-20270211",
+      "label": "2/11 布達佩斯國會大廈｜室內導覽",
+      "group": "門票／活動預約",
+      "date": "2/11（四）15:00（布達佩斯時間）",
+      "status": "已購票",
+      "detail": "建議 14:35–14:40 到北側 Visitor Centre，預留找入口與安檢時間；依票面時間報到。正式條碼門票可先列印備用。",
+      "url": "https://jegymester.hu/production/480000/budapest-parlamenti-latogatas"
+    },
+    {
       "id": "danube-cruise-ticket",
       "label": "2/4 多瑙河夜景遊船｜Legenda Danube Legend",
       "group": "門票／活動預約",
@@ -3883,15 +3892,15 @@ const TRIP_DATA = {
     {
       date: "2/11", weekday: "四", title: "佩斯慢走：聖史蒂芬大教堂 → 國會大廈 → 多瑙河畔之鞋", city: "Budapest", hotel: "Sleek premium Aprqtment with Park（附停車位的時尚高級公寓）", theme: "city", photo: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1400&q=82",
       summary: "上午先逛中央市場，接著搭電車到大教堂附近，Váci utca 不另排。保留大教堂主堂、國會及河畔之鞋；鏈橋藍調看體力，不用繞去碼頭。",
-      highlights: ["中央市場","Basilica 主堂","Parliament","Shoes on the Danube","Chain Bridge 藍調（選擇性）"],
+      highlights: ["中央市場","Basilica 主堂","15:00 國會室內導覽（已購票）","Shoes on the Danube","Chain Bridge 藍調（選擇性）"],
       items: [
         ["09:30–10:30","place","Central Market Hall","逛市場、看建築及買小物；結束後搭電車，不另走 Váci utca。","約 1h"],
         ["10:30–11:15","transit","Fővám tér → Deák Ferenc tér","搭 47／49 電車；下車步行約 450 公尺／6–8 分鐘到教堂。","含候車"],
         ["11:15–12:00","place","St. Stephen’s Basilica","入內看主堂，觀景台不排。","45m"],
         ["12:00–13:20","food","午餐｜布達佩斯經典菜","大教堂附近坐下用餐，保留前往國會的時間。","彈性"],
-        ["13:30–15:00","photo","Hungarian Parliament","以外觀為底案；14:00 室內導覽僅為建議場次，尚未確認購票。若已訂導覽，以票面時段及報到時間為準。","含 45m 導覽預留"],
-        ["15:00–15:30","photo","Shoes on the Danube","沿佩斯河岸走短段，在紀念地保持安靜。","30m"],
-        ["15:30–16:40","rest","咖啡暖身／休息","走累就暖身，或直接回公寓休息；不用在河岸吹風等天黑。","彈性"],
+        ["13:20–14:20","rest","咖啡暖身／休息","午餐後在市中心休息或簡單拍國會外觀，不必先走去河畔。","彈性"],
+        ["14:35–約 15:45","place","Hungarian Parliament","15:00 室內導覽已購票。建議 14:35–14:40 到北側 Visitor Centre，實際報到依票面；導覽約 45 分鐘。","15:00 入場"],
+        ["約 15:55–16:20","photo","Shoes on the Danube","導覽後沿佩斯河岸走短段，在紀念地保持安靜。","約 25m"],
         ["16:45–17:25（選擇性）","photo","Chain Bridge＋Danube","只在佩斯橋頭拍藍調，不過橋。日落約 17:00；怕冷或累就直接吃飯。","可略過"],
         ["約 17:30–18:00 入座","food","晚餐｜匈牙利經典菜","在佩斯側附近吃，餐廳未訂位；餐後搭車回公寓。","彈性"]
       ],
@@ -3901,7 +3910,7 @@ const TRIP_DATA = {
         {"name":"匈牙利國會｜參觀路線與導覽","url":"https://www.parlament.hu/web/visitors/visitor-route"},
         {"name":"BudapestGO｜公共運輸","url":"https://futar.bkk.hu/"}
       ],
-      notes: ["若有國會導覽票，依票面報到；沒有票就看外觀。","夜景遊船已移至 2/4，2/11 不再前往碼頭。"]
+      notes: ["國會大廈 15:00 導覽已購票；報到時間以票面為準。","夜景遊船已移至 2/4，2/11 不再前往碼頭。"]
     },
     {
       date: "2/12", weekday: "五", title: "Budapest → Vienna", city: "Budapest → Vienna", hotel: "InterContinental Vienna（維也納洲際酒店）", theme: "train", photo: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1400&q=82",
