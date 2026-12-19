@@ -1713,13 +1713,13 @@ const TRIP_DATA = {
     },
     "2/11": {
       "mode": "公共運輸＋步行",
-      "title": "中央市場（選擇性）→ 聖史蒂芬大教堂 → 國會大廈 → 佩斯河岸",
+      "title": "中央市場→ 聖史蒂芬大教堂 → 國會大廈 → 佩斯河岸",
       "countries": [
         "HU"
       ],
       "steps": [
-        "2/10 已排還車；依公寓實際地址用 BudapestGO 查路線。若想少走路，可從住處直接到聖史蒂芬大教堂，略過市場。",
-        "若逛市場：Fővám tér 搭 47／49 電車至 Deák Ferenc tér，再步行約 450 公尺／6–8 分鐘到大教堂；Váci utca 不另排。",
+        "2/10 已排還車；依公寓實際地址用 BudapestGO 查路線。上午先到中央市場，目的地可查 Fővám tér。",
+        "逛完市場：Fővám tér 搭 47／49 電車至 Deák Ferenc tér，再步行約 450 公尺／6–8 分鐘到大教堂；Váci utca 不另排。",
         "國會大廈至多瑙河畔之鞋走短段河岸；需前往鏈橋方向用餐時，可回 Kossuth Lajos tér M 搭 2 號電車到 Széchenyi István tér，至佩斯橋頭約 150 公尺／2–3 分鐘。",
         "鏈橋藍調可省略，無須跨河或繞去遊船碼頭。晚餐後用 BudapestGO 查回公寓。"
       ],
@@ -3882,11 +3882,11 @@ const TRIP_DATA = {
     },
     {
       date: "2/11", weekday: "四", title: "佩斯慢走：聖史蒂芬大教堂 → 國會大廈 → 多瑙河畔之鞋", city: "Budapest", hotel: "Sleek premium Aprqtment with Park（附停車位的時尚高級公寓）", theme: "city", photo: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1400&q=82",
-      summary: "減少步行：中央市場可略過，Váci utca 不另排。保留大教堂主堂、國會及河畔之鞋；鏈橋藍調看體力，不用繞去碼頭。",
-      highlights: ["中央市場（選擇性）","Basilica 主堂","Parliament","Shoes on the Danube","Chain Bridge 藍調（選擇性）"],
+      summary: "上午先逛中央市場，接著搭電車到大教堂附近，Váci utca 不另排。保留大教堂主堂、國會及河畔之鞋；鏈橋藍調看體力，不用繞去碼頭。",
+      highlights: ["中央市場","Basilica 主堂","Parliament","Shoes on the Danube","Chain Bridge 藍調（選擇性）"],
       items: [
-        ["09:30–10:30（選擇性）","place","Central Market Hall","想買伴手禮才安排；不另走 Váci utca。若略過市場，直接去大教堂。","約 1h"],
-        ["10:30–11:15（去市場才搭）","transit","Fővám tér → Deák Ferenc tér","搭 47／49 電車；下車步行約 450 公尺／6–8 分鐘到教堂。","含候車"],
+        ["09:30–10:30","place","Central Market Hall","逛市場、看建築及買小物；結束後搭電車，不另走 Váci utca。","約 1h"],
+        ["10:30–11:15","transit","Fővám tér → Deák Ferenc tér","搭 47／49 電車；下車步行約 450 公尺／6–8 分鐘到教堂。","含候車"],
         ["11:15–12:00","place","St. Stephen’s Basilica","入內看主堂，觀景台不排。","45m"],
         ["12:00–13:20","food","午餐｜布達佩斯經典菜","大教堂附近坐下用餐，保留前往國會的時間。","彈性"],
         ["13:30–15:00","photo","Hungarian Parliament","以外觀為底案；14:00 室內導覽僅為建議場次，尚未確認購票。若已訂導覽，以票面時段及報到時間為準。","含 45m 導覽預留"],
@@ -6116,7 +6116,7 @@ TRIP_DATA.dayEssentials = {
     "items": [
       [
         "市區交通",
-        "中央市場可略過；若有去，接 47／49 電車往市中心。下午只走國會到河畔之鞋的短段。"
+        "上午逛中央市場，接 47／49 電車往市中心。下午只走國會到河畔之鞋的短段。"
       ],
       [
         "市場與伴手禮",
