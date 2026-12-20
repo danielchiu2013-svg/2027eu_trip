@@ -541,12 +541,12 @@ const TRIP_DATA = {
       "candidateNote": "地點參考座標，非已確認入口或全景拍攝點"
     },
     {
-      "type": "步行",
-      "name": "鏈橋",
-      "query": "Széchenyi Lánchíd, Budapest, Hungary",
-      "note": "使用開放人行道。",
+      "type": "景點",
+      "name": "自由廣場｜Szabadság tér",
+      "query": "Szabadság tér, Budapest, Hungary",
+      "note": "看完多瑙河畔之鞋後，往佩斯市區走約 8–10 分鐘。戶外看看廣場與建築外觀，不需門票。",
       "status": "unverified",
-      "id": "2-11-7"
+      "id": "2-11-liberty-square"
     }
   ],
   "2/12": [
@@ -1720,8 +1720,8 @@ const TRIP_DATA = {
       "steps": [
         "2/10 已排還車；依公寓實際地址用 BudapestGO 查路線。上午先到中央市場，目的地可查 Fővám tér。",
         "逛完市場：Fővám tér 搭 47／49 電車至 Deák Ferenc tér，再步行約 450 公尺／6–8 分鐘到大教堂；Váci utca 不另排。",
-        "國會大廈至多瑙河畔之鞋走短段河岸；需前往鏈橋方向用餐時，可回 Kossuth Lajos tér M 搭 2 號電車到 Széchenyi István tér，至佩斯橋頭約 150 公尺／2–3 分鐘。",
-        "鏈橋藍調可省略，無須跨河或繞去遊船碼頭。晚餐後用 BudapestGO 查回公寓。"
+        "國會大廈至多瑙河畔之鞋走短段河岸；接著往內陸走約 8–10 分鐘至自由廣場，不必走到鏈橋。",
+        "自由廣場看建築外觀後就近吃晚餐；餐後用 BudapestGO 查回公寓。"
       ],
       "sources": [
         {
@@ -3695,7 +3695,7 @@ const TRIP_DATA = {
         ["15:00–15:30", "place", "Fisherman’s Bastion", "先在面河欄杆拍國會全景與河景。想等拱門框景或輪流拍人像，可多留至 15:40–15:45，從王宮庭院外拍挪 10–15 分鐘", "30m"],
         ["15:30–16:35", "place", "Buda Castle", "含從漁人堡步行至王宮，拍外觀、庭院與河景。若漁人堡多留，優先縮短庭院停留，約 16:35 確認王宮側亮燈機位", "1h05"],
         ["16:35–17:35 左右", "photo", "Buda Castle｜王宮側拍國會亮燈", "先到薩伏依露台一帶的哈布斯堡階梯確認視線，斜拍國會與鏈橋。約 16:50 日落，估計 17:05–17:15 亮燈。若遇施工封閉或遮擋，提早下山到鏈橋北側的布達河岸等亮燈", "約 1h"],
-        ["拍完後", "transit", "王宮側下山 → 鏈橋布達側橋頭", "沿當天開放動線下山；路滑時用 BudapestGO 查公車", "約 30m"],
+        ["拍完後", "transit", "王宮側下山 → 鏈橋布達側橋頭", "沿開放動線下山，到 Clark Ádám tér 看鏈橋，停留拍照後就近晚餐；路滑時用 BudapestGO 查公車", "下山約 30m"],
         ["18:15–18:30 左右", "food", "晚餐｜匈牙利家常菜", "首選 Ildikó Konyhája（Fő utca 8，布達側橋頭），官網目前列週五營業至 20:00。若拍得晚或客滿，過鏈橋到 Retek Bistro（Nádor utca 5），目前晚餐時段 18:00–22:00，可在官網訂位。出發前確認營業時間", "約 1h"],
         ["晚餐後", "hotel", "返回 InterContinental Budapest／休息", "隔天 09:00 SIXT 取車、預計 10:00 出發", ""]
       ],
@@ -3891,8 +3891,8 @@ const TRIP_DATA = {
     },
     {
       date: "2/11", weekday: "四", title: "佩斯慢走：聖史蒂芬大教堂 → 國會大廈 → 多瑙河畔之鞋", city: "Budapest", hotel: "Sleek premium Aprqtment with Park（附停車位的時尚高級公寓）", theme: "city", photo: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1400&q=82",
-      summary: "上午先逛中央市場，接著搭電車到大教堂附近，Váci utca 不另排。保留大教堂主堂、國會及河畔之鞋；鏈橋藍調看體力，不用繞去碼頭。",
-      highlights: ["中央市場","Basilica 主堂","15:00 國會室內導覽（已購票）","Shoes on the Danube","Chain Bridge 藍調（選擇性）"],
+      summary: "上午先逛中央市場，接著搭電車到大教堂附近，Váci utca 不另排。保留大教堂主堂、國會及河畔之鞋；傍晚改逛佩斯的自由廣場，就近吃晚餐。",
+      highlights: ["中央市場","Basilica 主堂","15:00 國會室內導覽（已購票）","Shoes on the Danube","自由廣場 Szabadság tér"],
       items: [
         ["09:30–10:30","place","Central Market Hall","逛市場、看建築及買小物；結束後搭電車，不另走 Váci utca。","約 1h"],
         ["10:30–11:15","transit","Fővám tér → Deák Ferenc tér","搭 47／49 電車；下車步行約 450 公尺／6–8 分鐘到教堂。","含候車"],
@@ -3901,7 +3901,7 @@ const TRIP_DATA = {
         ["13:20–14:20","rest","咖啡暖身／休息","午餐後在市中心休息或簡單拍國會外觀，不必先走去河畔。","彈性"],
         ["14:35–約 15:45","place","Hungarian Parliament","15:00 室內導覽已購票。建議 14:35–14:40 到北側 Visitor Centre，實際報到依票面；導覽約 45 分鐘。","15:00 入場"],
         ["約 15:55–16:20","photo","Shoes on the Danube","導覽後沿佩斯河岸走短段，在紀念地保持安靜。","約 25m"],
-        ["16:45–17:25（選擇性）","photo","Chain Bridge＋Danube","只在佩斯橋頭拍藍調，不過橋。日落約 17:00；怕冷或累就直接吃飯。","可略過"],
+        ["約 16:30–17:00","place","自由廣場｜Szabadság tér","從河畔之鞋往內陸走約 8–10 分鐘，看看廣場和匈牙利國家銀行等建築外觀，不需門票。","約 30m"],
         ["約 17:30–18:00 入座","food","晚餐｜匈牙利經典菜","在佩斯側附近吃，餐廳未訂位；餐後搭車回公寓。","彈性"]
       ],
       sources: [
@@ -3910,7 +3910,7 @@ const TRIP_DATA = {
         {"name":"匈牙利國會｜參觀路線與導覽","url":"https://www.parlament.hu/web/visitors/visitor-route"},
         {"name":"BudapestGO｜公共運輸","url":"https://futar.bkk.hu/"}
       ],
-      notes: ["國會大廈 15:00 導覽已購票；報到時間以票面為準。","夜景遊船已移至 2/4，2/11 不再前往碼頭。"]
+      notes: ["國會大廈 15:00 導覽已購票；報到時間以票面為準。","鏈橋留在 2/5，夜景遊船已移至 2/4。","自由廣場是戶外短停留，遇風冷可提早進餐廳暖身。"]
     },
     {
       date: "2/12", weekday: "五", title: "Budapest → Vienna", city: "Budapest → Vienna", hotel: "InterContinental Vienna（維也納洲際酒店）", theme: "train", photo: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1400&q=82",
@@ -3975,8 +3975,7 @@ const TRIP_DATA = {
     "id": "chain-river",
     "city": "Budapest",
     "dates": [
-      "2/4",
-      "2/11"
+      "2/4"
     ],
     "placeKeys": [
       "ChainBridge"
@@ -4504,7 +4503,7 @@ const TRIP_DATA = {
     { key:"Basilica", name:"布達佩斯聖史蒂芬大教堂", en:"Szent István Bazilika", description:"布達佩斯重要教堂，圓頂可登高看市景；留意服裝與禮拜時段。", day:9, tag:"教堂／市中心", duration:"1h", lens:"16–55mm", image:"https://www.obletsvet.sk/images/e4c7ca00-75ba-419c-968c-76d85b2f7d50/bazilika-svateho-stepena--1080x1080.jpg", images:["https://shewandersabroad.com/wp-content/uploads/2026/01/St.-Stephens-Basilica-Budapest-8.jpg","https://www.rivieratravel.co.uk/sites/default/files/assetbank/RCY_budapest-snow-GettyImages-1087617696.jpg","https://img-fotki.yandex.ru/get/4422/3134664.5/0_7bdf0_65bf671f_-1-XL.jpg"], imageSources:["https://shewandersabroad.com/things-to-do-in-budapest-in-winter/","https://tourhub.co/tour/riviera-travel/new-year-on-the-danube-river-cruise-ms-riviera-radiance/rcyn","https://ru-travel.livejournal.com/20627487.html"], map:"https://www.google.com/maps/search/?api=1&query=St+Stephens+Basilica+Budapest" },
     { key:"Vaci", name:"瓦茨街", en:"Váci Street", description:"市中心購物步行街，連接中央市場與廣場，適合沿途街拍。", day:9, tag:"街拍／商店", duration:"1h", lens:"X100VI", image:"https://commons.wikimedia.org/wiki/Special:Redirect/file/V%C3%A1ci_utca.jpg", imageSource:"https://commons.wikimedia.org/wiki/File:V%C3%A1ci_utca.jpg", images:["https://hips.hearstapps.com/hmg-prod/images/illuminated-cityscape-of-zrinyi-street-in-budapest-royalty-free-image-1607319848.?crop=0.66635xw%3A1xh%3Bcenter%2Ctop","https://static.liligo.com/img/cms/content-gallery/inspirational-new-year/istock-ny-budapest/classic/320/image%4012.0.webp","https://www.lavanguardia.com/files/og_thumbnail/uploads/2019/12/24/5f15f0773e79f.jpeg"], imageSources:["https://www.redbookmag.com/life/g34886089/winter-scenes-around-the-world/","https://www.liligo.fr/ou-partir-au-nouvel-an","https://www.lavanguardia.com/ocio/viajes/20191229/472464052759/budapest-historia-contemporanea-orillas-del-danubio.html"], map:"https://www.google.com/maps/search/?api=1&query=Vaci+utca+Budapest" },
     { key:"CentralMarket", name:"布達佩斯中央市場大廳", en:"Nagycsarnok", description:"大型室內市場，可賞鐵構和彩色屋頂，也能找匈牙利食材與小吃。", day:9, tag:"市場／建築", duration:"1h30", lens:"16–55mm／X100VI", image:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Central%20Market%20Hall%20Budapest%201.jpg", images:["https://commons.wikimedia.org/wiki/Special:Redirect/file/Central%20Market%20Hall%20Budapest%201.jpg","https://www.rivieratravel.co.uk/sites/default/files/assetbank/RCY_budapest-snow-GettyImages-1087617696.jpg","https://img-fotki.yandex.ru/get/4422/3134664.5/0_7bdf0_65bf671f_-1-XL.jpg"], imageSources:["https://commons.wikimedia.org/wiki/File:Central_Market_Hall_Budapest_1.jpg","https://tourhub.co/tour/riviera-travel/new-year-on-the-danube-river-cruise-ms-riviera-radiance/rcyn","https://ru-travel.livejournal.com/20627487.html"], map:"https://www.google.com/maps/search/?api=1&query=Central+Market+Hall+Budapest" },
-    { key:"ChainBridge", name:"塞切尼鏈橋", en:"Széchenyi Chain Bridge", description:"連接布達與佩斯的多瑙河地標，黃昏可拍橋體與城堡山燈景。", day:9, tag:"藍調／夜景", duration:"1h", lens:"16–55mm／X100VI", image:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Chain%20Bridge%20in%20Budapest.jpg", images:["https://peika.bg/pictures/89277_715_.jpg","https://traveladvo.com/wp-content/uploads/2019/11/budapest.jpg","https://www.amadeus-rivercruises.com/fileadmin/_processed_/4/b/csm__c_Budapest_Winter_LU793746169_851c8df2a4.webp"], imageSources:["https://www.peika.bg/statia/Budapeshta_prez_zimata_toplina_pod_snega_i_svetlini_nad_Dunava_l.a_i.136761.html","https://traveladvo.com/best-5-places-to-travel-in-december-travel-traveladvo-best-december/","https://www.amadeus-rivercruises.com/river-cruises/detail/2026/new-years-eve-cruise-on-the-danube-7-days.html"], map:"https://www.google.com/maps/search/?api=1&query=Chain+Bridge+Budapest" },
+    { key:"ChainBridge", name:"塞切尼鏈橋", en:"Széchenyi Chain Bridge", description:"連接布達與佩斯的多瑙河地標；2/5 下山到布達側橋頭可拍橋與夜景。", day:3, tag:"藍調／夜景", duration:"1h", lens:"16–55mm／X100VI", image:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Chain%20Bridge%20in%20Budapest.jpg", images:["https://peika.bg/pictures/89277_715_.jpg","https://traveladvo.com/wp-content/uploads/2019/11/budapest.jpg","https://www.amadeus-rivercruises.com/fileadmin/_processed_/4/b/csm__c_Budapest_Winter_LU793746169_851c8df2a4.webp"], imageSources:["https://www.peika.bg/statia/Budapeshta_prez_zimata_toplina_pod_snega_i_svetlini_nad_Dunava_l.a_i.136761.html","https://traveladvo.com/best-5-places-to-travel-in-december-travel-traveladvo-best-december/","https://www.amadeus-rivercruises.com/river-cruises/detail/2026/new-years-eve-cruise-on-the-danube-7-days.html"], map:"https://www.google.com/maps/search/?api=1&query=Chain+Bridge+Budapest" },
     { key:"Schonbrunn", name:"熊布朗宮", en:"Schloss Schönbrunn", description:"哈布斯堡夏宮；宮殿室內與花園分開安排，冬季依開放時間取捨。", day:11, tag:"皇宮／建築", duration:"2h30", lens:"16–55mm", image:"https://www.avanse.com/blogs/images/Blog-10july.jpg", images:["https://everythingaboutvienna.com/wp-content/uploads/2025/03/best-time-to-visit-vienna-winter-vme_4319.webp","https://www.viaggiaconalice.it/images/blog/2017/Mini-guida/Vienna/citt-europee-mini-guida-vienna15.jpg","https://www.alaturka.info/images/austria/vienna/schoenbrunn-im-winter-02.jpg"], imageSources:["https://everythingaboutvienna.com/best-time-to-visit-vienna/","https://www.viaggiaconalice.it/i-nostri-viaggi/europa/terzo-giorno-il-castello-di-shonbrunn-e-il-palazzo-dell-hofburg","https://www.alaturka.info/en/austria/vienna/3690-schoenbrunn-palace-the-roman-ruin-and-the-palm-tree-houses"], map:"https://www.google.com/maps/search/?api=1&query=Schonbrunn+Palace" },
     { key:"Belvedere", name:"美景宮", en:"Schloss Belvedere", description:"巴洛克宮殿群，以對稱庭園和藝術收藏聞名，可拍水池倒影。", day:11, tag:"宮殿／倒影", duration:"2h", lens:"16–55mm", image:"https://images.gowithguide.com/gowithguide/cities/4501/101127.jpg", images:["https://penguin-199a3.kxcdn.com/wp-content/uploads/2020/01/where-to-stay-in-vienna-austria-landstrasse-district-3.jpg","https://tabithaschr.com/wp-content/uploads/2020/01/Belvedere-Palace-Snowy-in-winter--683x1024.jpg","https://pimg.1px.tw/moonish06/1702657764-2402649260-g.jpg"], imageSources:["https://www.penguinandpia.com/en/where-to-stay-in-vienna/","https://tabithaschr.com/30-photos-that-will-inspire-you-to-visit-vienna-in-winter/","https://moonish06.pixnet.net/blog/posts/9575982336"], map:"https://www.google.com/maps/search/?api=1&query=Belvedere+Palace+Vienna" },
     { key:"Hofburg", name:"霍夫堡皇宮", en:"Hofburg Wien", description:"哈布斯堡冬宮群，外圍廣場與宏偉立面適合散步拍照。", day:11, tag:"宮殿／廣場", duration:"1h", lens:"16–55mm", image:"https://images.musement.com/cover/0165/16/thumb_16415080_cover_header.jpg?fit=crop&h=630&q=95&w=1200", images:["https://tabicoffret.com/uploads/AT20171202_1.jpg","https://www.burghauptmannschaft.at/dam/jcr%3A7858edf0-7b6f-4f27-9065-ed689fbbc551/HBW_Reichskanzleitrakt.jpg","https://upload.wikimedia.org/wikipedia/commons/6/6b/The_Hofburg_Winter_Palace_in_Vienna%2C_Austria._%2816556035096%29.jpg"], imageSources:["https://tabicoffret.com/article/73956/","https://www.burghauptmannschaft.at/Liegenschaften/Liegenschaften/Wien/Hofburg-Wien-/Reichskanzleitrakt.html","https://commons.wikimedia.org/wiki/File:The_Hofburg_Winter_Palace_in_Vienna,_Austria._(16556035096).jpg"], map:"https://www.google.com/maps/search/?api=1&query=Hofburg+Vienna" },
@@ -6134,7 +6133,7 @@ TRIP_DATA.dayEssentials = {
       ],
       [
         "河岸與紀念碑",
-        "保留國會大廈和河畔之鞋，鏈橋佩斯側藍調看體力，不過橋。"
+        "國會和河畔之鞋照原計畫，再往自由廣場走一小段看建築外觀。"
       ],
       [
         "暖身與返程",
@@ -6223,6 +6222,7 @@ TRIP_DATA.mapPoints = {
   budHotel: ["布達佩斯洲際酒店","InterContinental Budapest, Apáczai Csere János utca 12-14, Budapest"],
   bridgeBuda: ["鏈橋布達側橋頭","Clark Ádám tér, Budapest, Hungary"],
   bridgePest: ["鏈橋佩斯側橋頭","Széchenyi István tér, Budapest, Hungary"],
+  libertyBud: ["自由廣場","Szabadság tér, Budapest, Hungary"],
   bank: ["Batthyány tér 河岸","Batthyány tér Duna-part, Budapest"],
   h5Buda: ["Batthyány tér H5 車站","Batthyány tér H5 HÉV station, Budapest, Hungary"],
   h5Town: ["聖安德烈 H5 車站","Szentendre HÉV állomás, Szentendre, Hungary"],
@@ -6358,7 +6358,7 @@ TRIP_DATA.dailyMapStops = {
     "午餐｜布達佩斯經典菜": ["basilicaBud"],
     "Hungarian Parliament": ["parliamentBud"],
     "Shoes on the Danube": ["shoesBud"],
-    "Chain Bridge＋Danube": ["bridgePest"]
+    "自由廣場｜Szabadság tér": ["libertyBud"]
   },
   "2/12": {
     "退房並前往 Budapest-Keleti": ["apartment","keleti"],
