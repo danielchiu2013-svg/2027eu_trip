@@ -3984,10 +3984,28 @@ const TRIP_DATA = {
     "lat": 47.4986,
     "lng": 19.0466,
     "direction": "站在鏈橋南側的河岸步道，往西北拍橋體與布達城堡山。",
-    "time": "黃昏／藍調時刻",
-    "lens": "XF16–55mm；X100VI",
-    "note": "使用人行步道，避開車道與電車軌道；不保證每日亮燈時間。",
+    "time": "2/4 約 20:15 前後，往碼頭途中視餘裕順拍（夜景）",
+    "lens": "X100VI 手持；XF16–55mm 若有攜帶",
+    "note": "2/4 主行程為 20:40 遊船；從飯店附近短拍即可，不另走鏈橋，不影響報到。使用合法人行步道。",
     "source": "https://www.budapestinfo.hu/"
+  },
+  {
+    "id": "legenda-cruise",
+    "city": "Budapest",
+    "dates": [
+      "2/4"
+    ],
+    "placeKeys": [
+      "DanubeCruise"
+    ],
+    "name": "多瑙河夜遊｜Legenda Dock 7（登船點）",
+    "lat": 47.49414,
+    "lng": 19.04889,
+    "direction": "圖釘只標登船處。船航行時從可拍攝的窗邊或開放甲板拍國會、鏈橋及城堡；視航線選左右側。",
+    "time": "2/4 20:40–約 21:40 已預訂",
+    "lens": "X100VI 單機手持；夜景提高 ISO、船動時提高快門速度",
+    "note": "依票面確認報到，通常不需腳架；隔玻璃靠近窗戶減少反光，不觸碰玻璃或越出護欄。",
+    "source": "https://legenda.hu/en/directions"
   },
   {
     "id": "szentendre-square",
@@ -4002,27 +4020,28 @@ const TRIP_DATA = {
     "lat": 47.6678,
     "lng": 19.0761,
     "direction": "從廣場邊緣以石板路作前景，拍彩色立面與教堂塔尖。",
-    "time": "原行程上午",
-    "lens": "X100VI；XF16–55mm",
+    "time": "2/5 10:00–12:00",
+    "lens": "X100VI 街拍；XF16–55mm 拍廣場",
     "note": "站位可沿廣場邊緣微調，避免擋住商店入口。",
     "source": "https://iranyszentendre.hu/en/"
   },
   {
-    "id": "castle-terrace",
+    "id": "parliament-across",
     "city": "Budapest",
     "dates": [
       "2/5"
     ],
     "placeKeys": [
-      "Buda Castle"
+      "Parliament",
+      "Batthyany"
     ],
-    "name": "布達城堡｜東側觀景區",
-    "lat": 47.4963,
-    "lng": 19.0404,
-    "direction": "從王宮東側往北至東北拍國會、鏈橋與河岸。到薩伏依露台一帶的哈布斯堡階梯確認視線。",
-    "time": "2/5 16:35–17:35 左右，拍國會亮燈",
-    "lens": "XF16–55mm；Sigma 50–120mm拍河岸細節",
-    "note": "標記為東側觀景區約略位置；施工圍籬或入口開放以現場為準。",
+    "name": "國會大廈｜Batthyány tér 對岸河岸",
+    "lat": 47.507,
+    "lng": 19.0395,
+    "direction": "從布達側河岸往東拍國會全貌，以河面作前景。",
+    "time": "2/5 約 13:45–14:00 白天",
+    "lens": "X‑T50＋XF16–55mm 拍完整立面；Sigma 50–120mm 拍圓頂、塔樓",
+    "note": "聖安德烈回程在此拍日景，2/5 傍晚另從王宮側拍亮燈。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
@@ -4038,8 +4057,8 @@ const TRIP_DATA = {
     "lat": 47.5016,
     "lng": 19.0328,
     "direction": "由教堂西側廣場往東拍正面、尖塔與彩色屋瓦。",
-    "time": "原行程下午",
-    "lens": "XF16–55mm",
+    "time": "2/5 14:20–15:00，外觀短拍後優先入內",
+    "lens": "XF16–55mm；Sigma 12mm 遇站位不足時",
     "note": "廣角保持相機水平；室內攝影與腳架另依教堂規定。",
     "source": "https://www.budapestinfo.hu/"
   },
@@ -4057,27 +4076,45 @@ const TRIP_DATA = {
     "lng": 19.0345,
     "direction": "沿面向多瑙河的拱廊，往東至東北以石拱框住國會大廈。",
     "time": "2/5 15:00–15:30 白天走拍；拱門構圖可彈性延至 15:40–15:45",
-    "lens": "XF16–55mm；Sigma 50–120mm拍國會細節",
+    "lens": "XF16–55mm 石拱框景；Sigma 50–120mm 拍國會細節",
     "note": "圖釘為拱廊區域；選可合法進入的露台，部分區域可能收費。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
-    "id": "parliament-across",
+    "id": "castle-terrace",
     "city": "Budapest",
     "dates": [
       "2/5"
     ],
     "placeKeys": [
-      "Parliament"
+      "Buda Castle"
     ],
-    "name": "國會大廈｜Batthyány tér 對岸河岸",
-    "lat": 47.507,
-    "lng": 19.0395,
-    "direction": "從布達側河岸往東拍國會全貌，以河面作前景。",
-    "time": "2/5 約 13:45–14:00 白天",
-    "lens": "XF16–55mm；Sigma 50–120mm壓縮立面",
-    "note": "聖安德烈回程在此拍日景，2/5 傍晚另從王宮側拍亮燈。",
+    "name": "布達城堡｜東側觀景區",
+    "lat": 47.4963,
+    "lng": 19.0404,
+    "direction": "從王宮東側往北至東北拍國會、鏈橋與河岸。到薩伏依露台一帶的哈布斯堡階梯確認視線。",
+    "time": "2/5 16:35–17:35 左右，拍國會亮燈",
+    "lens": "XF16–55mm；Sigma 50–120mm拍河岸細節",
+    "note": "約 16:50 日落、17:05–17:15 亮燈為估計；現場施工遮擋時，提早下山到鏈橋北側布達河岸，勿再走回漁人堡。",
     "source": "https://www.budapestinfo.hu/"
+  },
+  {
+    "id": "chain-buda",
+    "city": "Budapest",
+    "dates": [
+      "2/5"
+    ],
+    "placeKeys": [
+      "ChainBridge"
+    ],
+    "name": "鏈橋｜Clark Ádám tér 布達側橋頭",
+    "lat": 47.497888,
+    "lng": 19.04026,
+    "direction": "從 0 公里石附近的人行區依開放範圍移向橋頭，朝東北拍橋塔、石獅和佩斯側燈光。",
+    "time": "2/5 王宮亮燈拍完下山後，約 18:00 前後",
+    "lens": "XF16–55mm；X100VI 手持夜景",
+    "note": "不站圓環、車道或電車軌道；若結冰或施工，選合法人行處，拍完就近晚餐。",
+    "source": "https://visitbudavar.com/en/attractions/clark-adam-square-and-the-0-km-stone/"
   },
   {
     "id": "kosice-cathedral",
@@ -4085,12 +4122,14 @@ const TRIP_DATA = {
     "dates": [
       "2/6"
     ],
-    "placeKeys": ["Kosice"],
+    "placeKeys": [
+      "Kosice"
+    ],
     "name": "科西策｜聖米迦勒禮拜堂旁",
     "lat": 48.7202,
     "lng": 21.2581,
     "direction": "在大教堂南側、禮拜堂附近的行人區，往北拍聖伊莉莎白大教堂。",
-    "time": "午餐休息時順拍",
+    "time": "2/6 13:15–14:15 午餐，僅有餘裕時順拍",
     "lens": "XF16–55mm；X100VI",
     "note": "只在午餐停留時間與停車位置允許時順拍；不另加教堂參觀行程。",
     "source": "https://visitkosice.org/en/vidiet-a-zazit/st-elisabeths-cathedral"
@@ -4101,7 +4140,9 @@ const TRIP_DATA = {
     "dates": [
       "2/6"
     ],
-    "placeKeys": ["SpisCastle"],
+    "placeKeys": [
+      "SpisCastle"
+    ],
     "name": "斯皮什城堡｜Mestský úrad 市公所旁",
     "lat": 48.999804,
     "lng": 20.751894,
@@ -4125,10 +4166,26 @@ const TRIP_DATA = {
     "lat": 49.119782,
     "lng": 20.058144,
     "direction": "從南岸往北拍湖面、雪山與湖畔建築；用岸邊樹木作前景。",
-    "time": "2/7 早餐前若有餘裕；2/6 視到達天色",
+    "time": "2/7 早餐前選拍；2/6 預計 16:55 抵達，可能已暗",
     "lens": "XF16–55mm；Sigma 50–120mm取雪峰",
-    "note": "2/6 原定傍晚抵達，可能已暗；晨拍不延後 2/7 出發。只走開放步道，不踏上冰湖。",
+    "note": "2/7 09:00 開始退房裝車、09:30 出發，晨拍不延後移動。2/6 如略過城堡並提早抵達可先拍。只走開放步道，不踏上冰湖。",
     "source": "https://www.outdooractive.com/en/poi/slovakia/view-to-the-strbske-pleso-lake/31493722/"
+  },
+  {
+    "id": "love-ponds",
+    "city": "Štrbské Pleso",
+    "dates": [
+      "2/7"
+    ],
+    "placeKeys": [],
+    "name": "愛之湖 Jazierka lásky｜林間小湖（備選）",
+    "lat": 49.1208087,
+    "lng": 20.0665583,
+    "direction": "沿標示林間步道至岸邊，拍樹木、雪地和湖面；利用近處樹幹作前景，不必走完整圈。",
+    "time": "2/7 早餐前備選；主湖與小湖擇一即可",
+    "lens": "X100VI；XF16–55mm",
+    "note": "圖釘為小湖周邊參考位置。若步道結冰、積雪深或時間不足即省略；不踏冰、不延後 09:30 出發。",
+    "source": "https://www.strbskepleso.sk/things-to-enjoy/hiking/from-strbske-pleso-to-jazierka-lasky-and-back"
   },
   {
     "id": "jas-chapel",
@@ -4143,7 +4200,7 @@ const TRIP_DATA = {
     "lat": 49.284355,
     "lng": 20.001141,
     "direction": "沿入口步道拍木造教堂與樹林，用斜側角度呈現屋頂層次。",
-    "time": "原行程中午",
+    "time": "2/7 12:00–12:30；延誤時縮短",
     "lens": "XF16–55mm；X100VI",
     "note": "站位參考攝影座標；不用道路當機位，尊重宗教活動，樓梯結冰時改在較低處拍。",
     "source": "https://malopolska.szlaki.pttk.pl/3074-pttk-malopolska-kaplica-najswietszego-serca-pana-jezusa"
@@ -4162,9 +4219,9 @@ const TRIP_DATA = {
     "lat": 49.306807,
     "lng": 19.933019,
     "direction": "在上站旁面山的觀景步道往南拍 Zakopane 與塔特拉山群峰。",
-    "time": "原行程下午",
-    "lens": "XF16–55mm 拍全景；Sigma 50–120mm取山峰",
-    "note": "圖釘靠近上站，沿面山步道選不被商攤遮擋的位置；不要進入滑雪道。",
+    "time": "2/7 14:00–15:30，含往返纜車與排隊",
+    "lens": "XF16–55mm 拍三人與山景；Sigma 50–120mm 拍市區屋頂、山峰壓縮層次",
+    "note": "先保留日光與山景；沿面山步道選不被商攤遮擋的位置，不進滑雪道。風雪或能見度不足時不勉強。",
     "source": "https://www.sklep.pkl.pl/en/resorts/details%2C4%2Cgubalowka.html"
   },
   {
@@ -4180,7 +4237,7 @@ const TRIP_DATA = {
     "lat": 49.2937,
     "lng": 19.952,
     "direction": "沿街道軸線拍燈光、木屋與行人；換方向找較少遮擋的背景。",
-    "time": "原行程黃昏／夜景",
+    "time": "2/7 15:30–17:00，日落約 16:45；不另排 2/8 重走",
     "lens": "X100VI；XF16–55mm",
     "note": "機位為步行街中段區域；留意人潮、積雪與車輛出入口。",
     "source": "https://www.sklep.pkl.pl/en/resorts/details%2C4%2Cgubalowka.html"
@@ -4199,8 +4256,8 @@ const TRIP_DATA = {
     "lat": 49.232,
     "lng": 19.9817,
     "direction": "在上站外開放觀景範圍拍周邊塔特拉群峰，依能見度選方向。",
-    "time": "原行程上午",
-    "lens": "XF16–55mm；Sigma 50–120mm取雪峰",
+    "time": "2/8 10:30–約 12:30（依購票時段及營運）",
+    "lens": "XF16–55mm 山景全貌；Sigma 50–120mm 雪峰細節；X100VI 合照",
     "note": "標記為上站周邊，不是稜線登山路線；風雪時服從工作人員指示。",
     "source": "https://mapakasprowy.pkl.pl/203-pkl-jeden-bilet-dwie-atrakcje"
   },
@@ -4236,10 +4293,28 @@ const TRIP_DATA = {
     "lat": 50.0558,
     "lng": 19.9375,
     "direction": "沿石板街向南拍通往瓦維爾的街景，或用門框與立面細節構圖。",
-    "time": "原行程下午／黃昏",
+    "time": "2/9 15:00–16:00，沿路至聖母聖殿售票處",
     "lens": "X100VI；XF16–55mm",
     "note": "選街邊站位，不擋通行；不進入私人庭院。",
     "source": "https://www.krakow.com/guides/krakow-photography-guide"
+  },
+  {
+    "id": "grodzka-square",
+    "city": "Kraków",
+    "dates": [
+      "2/9"
+    ],
+    "placeKeys": [
+      "Grodzka"
+    ],
+    "name": "Grodzka｜聖瑪利亞瑪達肋納廣場",
+    "lat": 50.056808,
+    "lng": 19.937878,
+    "direction": "站廣場靠街一側，往東拍聖伯多祿聖保祿教堂巴洛克立面與十二宗徒雕像；也可用街角作前景。",
+    "time": "2/9 15:00–16:00，瓦維爾往聖母聖殿路上順拍",
+    "lens": "XF16–55mm；X100VI 街景；Sigma 12mm 視空間",
+    "note": "只拍外觀，不加參觀，16:00 前抵達聖母聖殿。",
+    "source": "https://www.krakow.pl/instcbi/1357/inst/12024/1121/Kosciol-Swietych-Apostolow-Piotra-i-Pawla.html"
   },
   {
     "id": "market-mary",
@@ -4255,7 +4330,7 @@ const TRIP_DATA = {
     "lat": 50.0614,
     "lng": 19.9383,
     "direction": "由紡織會館東側往東拍聖母聖殿雙塔，以廣場行人作尺度。",
-    "time": "黃昏／夜景",
+    "time": "2/9 約 16:45 後，聖母聖殿參觀結束至晚餐前",
     "lens": "XF16–55mm；X100VI",
     "note": "標記為廣場站位區域；腳架不要堵住拱廊入口。",
     "source": "https://www.krakow.com/guides/krakow-photography-guide"
@@ -4273,7 +4348,7 @@ const TRIP_DATA = {
     "lat": 50.0615,
     "lng": 19.9367,
     "direction": "沿拱廊外緣斜拍柱列，或退到廣場拍會館長立面。",
-    "time": "黃昏／夜景",
+    "time": "2/9 約 16:45 後，順路夜景",
     "lens": "XF16–55mm；X100VI",
     "note": "商店營業與人潮會影響站位，可沿廣場微調。",
     "source": "https://www.krakow.com/guides/krakow-photography-guide"
@@ -4291,27 +4366,9 @@ const TRIP_DATA = {
     "lat": 47.4873,
     "lng": 19.0573,
     "direction": "由市場西側廣場往東拍正面與彩色屋頂。",
-    "time": "原行程上午",
+    "time": "2/11 09:30–10:30",
     "lens": "XF16–55mm",
-    "note": "圖釘在市場外廣場；室內另依現場允許範圍拍攝。",
-    "source": "https://www.budapestinfo.hu/"
-  },
-  {
-    "id": "vaci-street",
-    "city": "Budapest",
-    "dates": [
-      "2/11"
-    ],
-    "placeKeys": [
-      "Vaci"
-    ],
-    "name": "瓦茨街｜南段步行街",
-    "lat": 47.4891,
-    "lng": 19.056,
-    "direction": "以街道消失點、櫥窗與行人拍城市生活，順行程向北移動。",
-    "time": "原行程上午",
-    "lens": "X100VI；XF16–55mm",
-    "note": "不要為拍人像阻擋行人；近距離拍攝人物先取得同意。",
+    "note": "先在外廣場拍市場建築，室內依規定；逛完搭電車，不另走 Váci utca。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
@@ -4327,9 +4384,9 @@ const TRIP_DATA = {
     "lat": 47.5008,
     "lng": 19.0524,
     "direction": "從教堂西側廣場往東拍雙塔與圓頂；走到中軸取對稱構圖。",
-    "time": "原行程白天",
-    "lens": "XF16–55mm",
-    "note": "先在廣場拍外觀；圓頂登高與室內拍攝依票務及規定。",
+    "time": "2/11 11:15–12:00，外觀加主堂",
+    "lens": "XF16–55mm；Sigma 12mm 若廣場站位受限",
+    "note": "觀景台不排；室內遵守拍照規定，禮拜時不打擾。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
@@ -4345,9 +4402,9 @@ const TRIP_DATA = {
     "lat": 47.5067,
     "lng": 19.047,
     "direction": "由國會東側廣場往西拍正面與圓頂，選較寬的視角容納立面。",
-    "time": "原行程下午",
+    "time": "2/11 13:20–14:20 有餘裕短拍；14:35–14:40 到北側 Visitor Centre",
     "lens": "XF16–55mm",
-    "note": "與對岸河岸機位不同；留意警戒線及臨時封閉區。",
+    "note": "15:00 室內導覽已購票，先確保報到。若等候時間不足，省略外觀或導覽後快速拍；勿跨警戒線。",
     "source": "https://www.budapestinfo.hu/"
   },
   {
@@ -4363,10 +4420,42 @@ const TRIP_DATA = {
     "lat": 47.5038,
     "lng": 19.0448,
     "direction": "在紀念碑旁步道低角度拍鞋雕塑，以河面與布達側作背景。",
-    "time": "原行程下午",
+    "time": "2/11 約 15:55–16:20，之後往自由廣場",
     "lens": "X100VI；XF16–55mm",
     "note": "以安靜方式拍攝，不踩踏雕塑，不跨越河岸邊緣。",
     "source": "https://www.budapestinfo.hu/"
+  },
+  {
+    "id": "liberty-square",
+    "city": "Budapest",
+    "dates": [
+      "2/11"
+    ],
+    "placeKeys": [],
+    "name": "自由廣場｜Szabadság tér",
+    "lat": 47.50392,
+    "lng": 19.0507,
+    "direction": "從廣場中段往東拍匈牙利國家銀行歷史立面；轉向西側可拍廣場與周邊建築，行人作比例。",
+    "time": "2/11 約 16:30–17:00，日落前後",
+    "lens": "XF16–55mm；X100VI",
+    "note": "河畔之鞋後往內陸順走；不用再走鏈橋或 Váci utca。尊重紀念地與使館警戒範圍。",
+    "source": "https://mapcarta.com/W544527749"
+  },
+  {
+    "id": "karlskirche-resselpark",
+    "city": "Vienna",
+    "dates": [
+      "2/12"
+    ],
+    "placeKeys": [],
+    "name": "卡爾教堂 Karlskirche｜Resselpark（備選）",
+    "lat": 48.19919,
+    "lng": 16.37125,
+    "direction": "在池畔開放步道朝東南拍巴洛克圓頂與兩柱，沿人行區微調中軸；冬季不以倒影為必要條件。",
+    "time": "2/12 14:45–15:10，午餐後有餘裕才順拍",
+    "lens": "XF16–55mm；Sigma 12mm 遇距離不足時",
+    "note": "僅外觀，維持 16:00 前往 Stephansdom 的計畫；官方觀光資訊提到水池夏季注水，冬天不保證倒影。",
+    "source": "https://www.wien.info/en/see-do/sights-from-a-to-z/st-charles-church-359636"
   },
   {
     "id": "stephansplatz",
@@ -4381,9 +4470,9 @@ const TRIP_DATA = {
     "lat": 48.2081,
     "lng": 16.372,
     "direction": "從西側廣場拍正面；移到西南側可將南塔與屋瓦一起入鏡。",
-    "time": "原行程下午",
-    "lens": "XF16–55mm；X100VI",
-    "note": "站在廣場可通行範圍，室內拍攝規定另依教堂公告。",
+    "time": "2/12 16:00–17:00（日光至日落前）",
+    "lens": "XF16–55mm；Sigma 12mm 完整立面；X100VI 街拍",
+    "note": "若想拍屋瓦與完整尖塔，先在天黑前處理；西側人行廣場微調，留意施工與禮拜。",
     "source": "https://www.wien.info/en/see-do/sights-from-a-to-z"
   },
   {
@@ -4399,7 +4488,7 @@ const TRIP_DATA = {
     "lat": 48.2086,
     "lng": 16.3694,
     "direction": "從步行街側邊斜拍紀念柱與街道立面，夜景保留店面燈光。",
-    "time": "原行程下午／夜景",
+    "time": "2/12 17:00–18:00，藍調至入夜",
     "lens": "X100VI；XF16–55mm",
     "note": "機位為紀念柱附近區域，不擋住步行街主要動線。",
     "source": "https://www.wien.info/en/see-do/sights-from-a-to-z"
@@ -4417,7 +4506,7 @@ const TRIP_DATA = {
     "lat": 48.2086,
     "lng": 16.3673,
     "direction": "沿街道往西南拍霍夫堡圓頂與精品櫥窗。",
-    "time": "原行程下午／夜景",
+    "time": "2/12 17:00–18:00，與 Graben 同一段散步",
     "lens": "X100VI；XF16–55mm",
     "note": "站在行人區安全位置，不堵商店入口。",
     "source": "https://www.wien.info/en/see-do/sights-from-a-to-z"
@@ -4435,7 +4524,7 @@ const TRIP_DATA = {
     "lat": 48.1855,
     "lng": 16.313,
     "direction": "從宮殿北側前庭沿中軸往南拍黃色正面與對稱窗列。",
-    "time": "原行程上午",
+    "time": "2/13 09:30–12:00，外觀短拍配合室內參觀",
     "lens": "XF16–55mm",
     "note": "標記為前庭區域；不另加登高點，避免壓縮室內參觀時間。",
     "source": "https://www.wien.info/en/livable-vienna/parks-green-spaces/baroque-gardens-palace-parks-340340"
@@ -4453,9 +4542,9 @@ const TRIP_DATA = {
     "lat": 48.1908,
     "lng": 16.3805,
     "direction": "由上宮南側池畔往北拍宮殿正面，水面平靜時取倒影。",
-    "time": "原行程下午",
+    "time": "2/13 13:45–15:30，約 14:00 上宮入場為規劃",
     "lens": "XF16–55mm",
-    "note": "二月池水可能結冰、排空或圍閉，不保證倒影；以開放步道站位。",
+    "note": "先配合票面入場時間；二月池水可能結冰、排空或圍閉，不保證倒影。只在開放步道取景。",
     "source": "https://www.belvedere.at/en/belvedere/gardens"
   },
   {
@@ -4471,10 +4560,26 @@ const TRIP_DATA = {
     "lat": 48.2076,
     "lng": 16.366,
     "direction": "從廣場往西南拍米迦勒翼圓頂與弧形立面。",
-    "time": "原行程下午",
+    "time": "2/13 16:00–16:45，天黑前",
     "lens": "XF16–55mm；X100VI",
-    "note": "圖釘為廣場站位區域；留意馬車與行人動線。",
+    "note": "圖釘為廣場站位區域；留意馬車與行人。若想加拍 Votivkirche ∞，16:45 左右離開。",
     "source": "https://www.wien.info/en/see-do/sights-from-a-to-z"
+  },
+  {
+    "id": "votivkirche-infinity",
+    "city": "Vienna",
+    "dates": [
+      "2/13"
+    ],
+    "placeKeys": [],
+    "name": "沃蒂夫教堂 Votivkirche｜Sigmund-Freud-Park ∞（備選）",
+    "lat": 48.21489,
+    "lng": 16.36047,
+    "direction": "在教堂東南方公園往西北拍正面雙塔和 ∞ 光雕，沿公園中軸微調；不進車道。",
+    "time": "2/13 17:05–17:25 藍調時段，霍夫堡後順拍",
+    "lens": "XF16–55mm 完整雙塔；Sigma 50–120mm 取 ∞ 與尖塔細節；X100VI 手持",
+    "note": "教區公告光雕延長至 2027 年 5 月底；實際亮燈時間、能見度及臨時施工依現場。若行程延遲或太累可以省略。",
+    "source": "https://www.erzdioezese-wien.at/141290/lichtinstallation-auf-votivkirche-bis-mai-2027-verlaengert"
   }
 ],
   places: [
